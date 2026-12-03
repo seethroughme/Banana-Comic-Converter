@@ -624,7 +624,35 @@ html{overscroll-behavior-y:none}
 #tour .tBtns .btn2{height:34px;padding:0 14px;font-size:.88rem}
 #tour .tPri{background:var(--acc);color:var(--onacc)}
 .tourRow{padding:10px 14px 0;text-align:right}.tourRow .btn2{height:32px;padding:0 12px;font-size:.84rem}
-html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:root #newDlg ul.nl li{margin:0 0 6px;padding:0;border:0!important;box-shadow:none!important;background:none!important;border-radius:0;font-size:.92rem}html:root #newDlg ul.nl li b{display:inline;margin:0}
+html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:root #newDlg ul.nl li{margin:0 0 6px;padding:0;border:0!important;box-shadow:none!important;background:none!important;border-radius:0;font-size:.92rem}html:root #newDlg ul.nl li b{display:inline;margin:0}:root[data-ui=new][data-ui=new] #newDlg ul.nl,:root:not([data-ui=new]):not([data-ui=new]) #newDlg ul.nl{list-style:disc;padding:0 0 0 1.3em;margin:12px 0 4px}:root[data-ui=new][data-ui=new] #newDlg ul.nl li,:root:not([data-ui=new]):not([data-ui=new]) #newDlg ul.nl li{margin:0 0 11px!important;padding:0 0 0 .2em!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;line-height:1.5;font-size:.92rem}:root[data-ui=new][data-ui=new] #newDlg ul.nl li::marker{color:var(--mut)}
+.topBtns .dd{min-width:7.5em;width:auto;margin:0}.topBtns .ddBtn{box-sizing:border-box;height:34px;padding:0 10px;font-size:.84rem;margin:0}
+@media (max-width:560px){.topBtns .dd{width:100%;min-width:0;display:block}.topBtns .ddBtn{height:32px;font-size:.78rem;padding:0 6px}}
+:root[data-ui=new][data-ui=new] .topBtns{gap:5px!important}:root[data-ui=new][data-ui=new] .topBtns .btn2,:root[data-ui=new][data-ui=new] .topBtns .kofi{padding:0 8px!important;font-size:.78rem!important}:root[data-ui=new][data-ui=new] .topBtns .dd{width:6.8em;min-width:0}:root[data-ui=new][data-ui=new] .topBtns .ddBtn{font-size:.78rem}:root[data-ui=new][data-ui=new] .pgTabs .btn2{font-size:.95rem!important;padding:6px 8px!important}
+/* ===== Recommended page ===== */
+:root[data-ui=new][data-ui=new] .wsTabs button[data-t=rec]{flex:1.5 1 0}
+:root[data-ui=new][data-ui=new] .wsTabs button[data-t=rec] span{font-size:.64rem;letter-spacing:-.02em;white-space:nowrap}
+#recBox{display:flex;flex-direction:column;gap:8px;min-width:0}
+#recBox .recHead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+#recBox .recHead b{font-size:1rem}
+#recBox .recTag{font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--acc);color:var(--onacc);border:1.5px solid var(--ink)}
+#recBox .recWhy{margin:0;font-size:.88rem;line-height:1.45}
+#recBox .recWhy small{display:block;margin-top:3px;color:var(--mut)}
+#recBox .recAlt{font-size:.82rem;padding:6px 10px;border:1.5px dashed var(--line);border-radius:10px;color:var(--mut)}
+#recBox .recAct{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#recBox .recAct button{width:auto;flex:0 0 auto;padding:8px 16px}
+#recBox .recCount{color:var(--mut)}
+#recBox .recMsg{font-weight:700;color:var(--fg)}
+#recBox .recTbl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 4.2em;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;font-size:.84rem}
+#recBox .recTbl>div{padding:6px 9px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#recBox .recTbl>.h{border-top:0;background:var(--card);font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+#recBox .recTbl>.h:nth-child(2){color:var(--fg)}
+#recBox .recTbl>.recOk{color:#1a7f37;font-weight:800;text-align:center}
+#recBox .recTbl>.recNo{color:var(--mut);font-size:.76rem}
+@media (prefers-color-scheme:dark){#recBox .recTbl>.recOk{color:#6fdc8c}}
+#recBox .recTips{margin:0;padding-left:1.1em;font-size:.84rem;line-height:1.45}
+#recBox .recNote{color:var(--mut)}
+#recBox .recDisc{font-size:.84rem;line-height:1.45;padding:9px 12px;border:1.5px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;background:var(--field)}
+#recBox .recDisc b{display:block;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -632,7 +660,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <div class="top">
   <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNmZmY2ZDEiLz48cGF0aCBkPSJNMTcgMTNjLTMgMTkgNiAzNiAyNyA0MSA2IDEgMTEtMSAxNC02LTEyIDEtMjUtNS0zMC0xOS0yLTYtNS0xMC01LTE2eiIgZmlsbD0iI2Y3Y2YyZSIgc3Ryb2tlPSIjOWE3NDEwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNy41IDEzLjUwMGw1LjUwMC0uNS0uNS03LTUuNTAwIDF6IiBmaWxsPSIjN2E1ZjFkIiBzdHJva2U9IiM1YTQ1MTAiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI0IDIyYzIgOSA3IDE3IDE1IDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYzYTgiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNNTIgNTBjMi0xIDQtMyA2LTQtMiA0LTUgNy04IDh6IiBmaWxsPSIjNWE0NTEwIi8+PC9zdmc+Cg==" alt="">
   <div class="topT"><h1>Banana Converter</h1><small>Comics, manga, books and PDFs &rarr; pages made for e-ink readers. Private: everything runs in your browser.</small></div>
-  <div class="topBtns"><button type="button" class="btn2" id="uiBtn" title="Switch between the Classic look and the Desktop mode. Same features either way.">Desktop mode</button><button type="button" class="btn2" id="themeBtn" aria-label="Colour theme">Theme: Auto</button><a class="kofi" id="kofi" href="https://ko-fi.com/curseofthebanana" target="_blank" rel="noopener noreferrer" title="Buy me a coffee on Ko-fi">&#9749; Buy me a coffee</a><button type="button" class="btn2" id="helpOpen" data-help="start">How to use</button><button type="button" class="btn2" id="tipsOpen" data-help="tips">Tips and fixes</button><button type="button" class="btn2" id="newOpen">What's new</button></div>
+  <div class="topBtns"><button type="button" class="btn2" id="uiBtn" title="Switch between the Classic look and the Desktop mode. Same features either way.">Desktop mode</button><button type="button" class="btn2" id="themeBtn" aria-label="Colour theme">Theme: Auto</button><a class="kofi" id="kofi" href="https://ko-fi.com/curseofthebanana" target="_blank" rel="noopener noreferrer" title="Buy me a coffee on Ko-fi">&#9749; Buy me a coffee</a><button type="button" class="btn2" id="helpOpen" data-help="start">How to use</button><button type="button" class="btn2" id="tipsOpen" data-help="tips">Tips and fixes</button><button type="button" class="btn2" id="newOpen">What's new</button><select id="langSel" aria-label="Language" title="Language"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="ja">日本語</option></select></div>
 </div>
 
 <div class="pgTabs"><button type="button" class="btn2 on" data-pg="comics">Comics and manga</button><button type="button" class="btn2" data-pg="books">Books</button><button type="button" class="btn2" data-pg="papers">Scientific papers <small class="exp">Experimental</small></button></div>
@@ -693,7 +721,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <section class="step" id="stDevice"><div class="stH" data-help="Device and reading"><span class="num">2</span><span class="stitle">Choose your reader</span><span class="ssum" id="sumDevice"></span></div>
 <div class="stBody">
   <div class="f"><label for="preset">Which reader do you have?</label>
-    <select id="preset" hidden><optgroup label="Xteink"><option selected value="480,800" data-col="bw" data-in="4.26">Xteink X4 / X4 Pro (480&times;800)</option><option value="528,792" data-col="bw" data-in="3.68">Xteink X3 (528&times;792)</option></optgroup><optgroup label="Kindle"><option value="1072,1448" data-col="bw" data-in="6">Kindle 6" basic (1072&times;1448)</option><option value="1236,1648" data-col="bw" data-in="6.8">Kindle Paperwhite 6.8" (1236&times;1648)</option><option value="1264,1680" data-col="bw" data-in="7">Kindle Oasis 7" (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kindle Colorsoft 7" (1264&times;1680, colour)</option><option value="1860,2480" data-col="bw" data-in="10.2">Kindle Scribe 10.2" (1860&times;2480)</option></optgroup><optgroup label="Kobo"><option value="1072,1448" data-col="bw" data-in="6">Kobo Clara BW (1072&times;1448)</option><option value="1072,1448" data-col="color" data-in="6">Kobo Clara Colour (1072&times;1448, colour)</option><option value="1264,1680" data-col="bw" data-in="7">Kobo Libra 2 (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kobo Libra Colour (1264&times;1680, colour)</option><option value="1440,1920" data-col="bw" data-in="8">Kobo Sage 8" (1440&times;1920)</option><option value="1404,1872" data-col="bw" data-in="10.3">Kobo Elipsa 10.3" (1404&times;1872)</option></optgroup><optgroup label="Boox"><option value="1072,1448" data-col="bw" data-in="6">Boox Go 6 (1072&times;1448)</option><option value="824,1648" data-col="bw" data-in="6.13">Boox Palma (824&times;1648)</option><option value="1404,1872" data-col="bw" data-in="10.3">Boox Note Air 10.3" (1404&times;1872)</option><option value="1860,2480" data-col="bw" data-in="10.3">Boox Tab Ultra (1860&times;2480)</option><option value="1264,1680" data-col="color" data-in="7">Boox Go Color 7 (1264&times;1680, colour)</option><option value="1860,2480" data-col="color" data-in="10.3">Boox Tab Ultra C (1860&times;2480, colour)</option></optgroup><optgroup label="PocketBook"><option value="758,1024" data-col="bw" data-in="6">PocketBook Verse / Basic Lux (758&times;1024)</option><option value="1072,1448" data-col="bw" data-in="6">PocketBook Verse Pro / Touch HD 3 (1072&times;1448)</option><option value="1264,1680" data-col="bw" data-in="7">PocketBook Era (1264&times;1680)</option><option value="1404,1872" data-col="bw" data-in="7.8">PocketBook InkPad 4 (1404&times;1872)</option><option value="825,1200" data-col="bw" data-in="9.7">PocketBook InkPad Lite (825&times;1200)</option><option value="1404,1872" data-col="bw" data-in="10.3">PocketBook InkPad X (1404&times;1872)</option><option value="1072,1448" data-col="color" data-in="6">PocketBook Color / Verse Pro Color (1072&times;1448, colour)</option><option value="1264,1680" data-col="color" data-in="7">PocketBook Era Color (1264&times;1680, colour)</option><option value="1404,1872" data-col="color" data-in="7.8">PocketBook InkPad Color 3 (1404&times;1872, colour)</option></optgroup><optgroup label="Phone, tablet and other"><option value="1080,1920" data-col="color" data-in="6">Phone or tablet screen (1080&times;1920, colour)</option><option value="758,1024" data-col="bw" data-in="6">Older 6" e-ink (758&times;1024)</option><option value="">Custom (enter size)</option></optgroup></select>
+    <select id="preset" hidden><optgroup label="Micro eReader"><option selected value="480,800" data-col="bw" data-in="4.26">Xteink X4 / X4 Pro (480&times;800)</option><option value="528,792" data-col="bw" data-in="3.68">Xteink X3 (528&times;792)</option><option value="480,800" data-col="bw" data-in="3.97">Boox Picco (480&times;800)</option><option value="480,800" data-col="bw" data-in="3.97">Metalio E Ink 4 (480&times;800)</option><option value="684,1216" data-col="bw" data-in="4.7">Metalio E Ink 4 Plus (684&times;1216)</option><option value="552,768" data-col="bw" data-in="3.98">Eegoread A4 (552&times;768)</option></optgroup><optgroup label="Kindle"><option value="1072,1448" data-col="bw" data-in="6">Kindle 6" basic (1072&times;1448)</option><option value="1236,1648" data-col="bw" data-in="6.8">Kindle Paperwhite 6.8" (1236&times;1648)</option><option value="1264,1680" data-col="bw" data-in="7">Kindle Oasis 7" (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kindle Colorsoft 7" (1264&times;1680, colour)</option><option value="1860,2480" data-col="bw" data-in="10.2">Kindle Scribe 10.2" (1860&times;2480)</option></optgroup><optgroup label="Kobo"><option value="1072,1448" data-col="bw" data-in="6">Kobo Clara BW (1072&times;1448)</option><option value="1072,1448" data-col="color" data-in="6">Kobo Clara Colour (1072&times;1448, colour)</option><option value="1264,1680" data-col="bw" data-in="7">Kobo Libra 2 (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kobo Libra Colour (1264&times;1680, colour)</option><option value="1440,1920" data-col="bw" data-in="8">Kobo Sage 8" (1440&times;1920)</option><option value="1404,1872" data-col="bw" data-in="10.3">Kobo Elipsa 10.3" (1404&times;1872)</option></optgroup><optgroup label="Boox"><option value="1072,1448" data-col="bw" data-in="6">Boox Go 6 (1072&times;1448)</option><option value="824,1648" data-col="bw" data-in="6.13">Boox Palma (824&times;1648)</option><option value="1404,1872" data-col="bw" data-in="10.3">Boox Note Air 10.3" (1404&times;1872)</option><option value="1860,2480" data-col="bw" data-in="10.3">Boox Tab Ultra (1860&times;2480)</option><option value="1264,1680" data-col="color" data-in="7">Boox Go Color 7 (1264&times;1680, colour)</option><option value="1860,2480" data-col="color" data-in="10.3">Boox Tab Ultra C (1860&times;2480, colour)</option></optgroup><optgroup label="PocketBook"><option value="758,1024" data-col="bw" data-in="6">PocketBook Verse / Basic Lux (758&times;1024)</option><option value="1072,1448" data-col="bw" data-in="6">PocketBook Verse Pro / Touch HD 3 (1072&times;1448)</option><option value="1264,1680" data-col="bw" data-in="7">PocketBook Era (1264&times;1680)</option><option value="1404,1872" data-col="bw" data-in="7.8">PocketBook InkPad 4 (1404&times;1872)</option><option value="825,1200" data-col="bw" data-in="9.7">PocketBook InkPad Lite (825&times;1200)</option><option value="1404,1872" data-col="bw" data-in="10.3">PocketBook InkPad X (1404&times;1872)</option><option value="1072,1448" data-col="color" data-in="6">PocketBook Color / Verse Pro Color (1072&times;1448, colour)</option><option value="1264,1680" data-col="color" data-in="7">PocketBook Era Color (1264&times;1680, colour)</option><option value="1404,1872" data-col="color" data-in="7.8">PocketBook InkPad Color 3 (1404&times;1872, colour)</option></optgroup><optgroup label="Phone, tablet and other"><option value="1080,1920" data-col="color" data-in="6">Phone or tablet screen (1080&times;1920, colour)</option><option value="758,1024" data-col="bw" data-in="6">Older 6" e-ink (758&times;1024)</option><option value="">Custom (enter size)</option></optgroup></select>
 <div id="devGrid"></div></div>
 
   <div class="f" id="sizeRow"><span>Screen size (portrait W &times; H)</span><span class="inl"><input type="number" id="cw" value="480" min="200"> &times; <input type="number" id="ch" value="800" min="200"></span> <label>Diagonal <input type="number" id="cin" value="6" min="2" max="14" step="0.1" style="width:4.5em"> in</label></div>
@@ -797,6 +825,9 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <div class="secBody">
   <div class="sub2">Detection</div>
   <div class="f"><label for="gutterMode">Gap colour between panels</label><select id="gutterMode"><option value="auto" selected>Auto (spot black gutters)</option><option value="light">White gaps only</option><option value="dark">Black gaps on every page</option></select></div>
+  <div class="sub2">Long strips (webtoons)</div>
+  <label class="chk"><input type="checkbox" id="stripOn"><span>Slice long webtoon strips to fit the screen, cutting between artwork</span></label>
+  <small>Pages much taller than one screen are cut into screen-sized slices at blank gaps, so artwork and speech bubbles are not cut through. Each slice is shown whole. Slices follow your first screen shape: portrait, or landscape if only landscape is ticked.</small>
   <div class="sub2">Zoom and splitting <span class="hint">show a screen whole, then enlarged parts</span></div>
   <label class="chk"><input type="checkbox" id="splitTall"><span><b>Long panels:</b> show whole, then as two enlarged halves</span></label>
   <div class="f"><label for="splitAsp">&nbsp;&nbsp;Split when long &divide; short side is at least</label><input type="number" id="splitAsp" value="1.3" step="0.1" min="1.1" max="3"></div>
@@ -883,6 +914,8 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div><button type="button" class="btn2" id="cfgLoad">Load</button><button type="button" class="btn2" id="cfgDel">Delete</button></div>
   <div class="f"><label for="cfgName">Save current settings as</label><input type="text" id="cfgName" placeholder="e.g. X4 portrait" autocomplete="off"></div>
   <div><button type="button" class="btn2" id="cfgSave">Save preset</button> <small id="cfgMsg"></small></div>
+  <div class="f"><label for="cfgCode">Share settings</label><textarea id="cfgCode" rows="2" spellcheck="false" autocomplete="off" placeholder="Paste a settings code here"></textarea></div>
+  <div><button type="button" class="btn2" id="cfgCopy">Copy my settings code</button><button type="button" class="btn2" id="cfgUse">Use this code</button> <small id="cfgCodeMsg"></small></div>
   <div style="margin-top:8px"><button type="button" class="btn2" id="cfgExport">Export presets to a file</button><button type="button" class="btn2" id="cfgImport">Import presets from a file</button><input type="file" id="cfgFile" accept=".json,application/json" hidden></div>
 </div></details>
 
@@ -1063,7 +1096,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <dialog id="newDlg">
   <h2>&#127820; What's new</h2>
   <small>Recent updates to Banana Converter. You can open this again from the What's new button at the top.</small>
-  <ul class="nl"><li><b>Desktop mode (optional)</b> – a photo-editor style workspace: the preview in the middle, settings in tabs on the right, and the panel editor and page grids open in place of the preview. On a phone the tabs sit at the bottom. Options start switched off and remember what you used last. Switch with the <b>Desktop mode</b> / <b>Classic look</b> button at the top. Every setting works the same in both.</li><li><b>Keep panel size, black gutters, edits file</b> – new options to leave panels at their original size instead of enlarging them, Dark mode with black gutters (good for OLED and reading in the dark), and save your edits as a file to move to another device.</li><li><b>New (experimental): Scientific papers</b> – papers keep columns, figures, tables and equations whole, with the text reflowed for your screen.</li><li><b>Quick tour</b> – a short walkthrough of every step on each page. Replay it from How to use.</li><li><b>More comic formats</b> – CBR and EPUB comics can be added alongside CBZ, ZIP and PDF.</li><li><b>Files follow you</b> – a file you add shows up in every mode that can read it.</li><li><b>Upright cover in landscape books</b> – keep the cover portrait while the other pages are landscape.</li><li><b>Hideable preview, +/- buttons</b> – both previews can be hidden, and number fields have minus and plus buttons.</li><li><b>Preview on the left for comics</b> – see the real screens before you convert, and it follows your panel edits.</li></ul>
+  <ul class="nl"><li><b>Interface languages</b> – pick Español, Português, Français or 日本語 from the language box at the top. Menus, step names, buttons and the Recommended page are translated; longer help text and tips are still in English for now. Your choice is remembered, and switching back to English changes nothing else.</li><li><b>Share your settings</b> – in Export, under Saved presets, <b>Copy my settings code</b> makes a short code for all your settings. Paste someone else&rsquo;s code and press <b>Use this code</b> to match their setup. It replaces your current settings, and files, metadata and panel edits are not included.</li><li><b>Recommended settings</b> – a new <b>Recommended</b> page (a tab in Desktop mode, a step after Reader in Classic) suggests settings for the reader you picked: file type, colour, cutting, panels per screen, sharpening, tones and more. It shows what is suggested next to what you have now, and <b>Use as presets</b> applies them in one tap, with <b>Undo</b> if you change your mind. Readers are grouped by size and screen type, and there is a new <b>Micro eReader</b> group (Xteink, Boox Picco, Metalio, Eegoread A4) in the reader list. File types follow what each reader can open: XTC for Xteink, EPUB for Kindles, Boox Picco, Metalio and Eegoread, and CBZ for the rest. These are only suggestions, so try different settings; every manga and every reader is a little different.</li><li><b>Downloads now live in Export</b> – finished files appear in a <b>Downloads</b> section in the Export step (both looks) instead of at the bottom of the page. The bottom bar is now a small Convert bar, and its <b>Downloads</b> button jumps to the list. With several files you can <b>rename the ZIP</b> before downloading it; it starts as the comic&rsquo;s name, or a dated name for several comics.</li><li><b>Desktop mode (optional)</b> – a photo-editor style workspace: the preview in the middle, settings in tabs on the right, and the panel editor and page grids open in place of the preview. On a phone the tabs sit at the bottom. Options start switched off and remember what you used last. Switch with the <b>Desktop mode</b> / <b>Classic look</b> button at the top. Every setting works the same in both.</li><li><b>Keep panel size, black gutters, edits file</b> – new options to leave panels at their original size instead of enlarging them, Dark mode with black gutters (good for OLED and reading in the dark), and save your edits as a file to move to another device.</li></ul>
   <div class="nbar"><button type="button" class="btn2" id="newClose">Got it</button></div>
 </dialog>
 <dialog id="helpDlg">
@@ -1273,7 +1306,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div id="tab-settings" class="tabBody" hidden>
     <h2>All settings, section by section</h2>
     <h3>Files</h3><p>CBZ, CBR, EPUB, ZIP, PDF; drag and drop or browse; batches get their own outputs; unreadable pages are skipped and counted in the summary.</p>
-    <h3>Device and reading</h3><p>Reading direction and your reader, chosen from a collapsible list grouped by brand (Xteink, Kindle, Kobo, Boox, PocketBook, phone and other), or Custom with portrait width &times; height and screen diagonal.</p>
+    <h3>Device and reading</h3><p>Reading direction and your reader, chosen from a collapsible list grouped by brand (Micro eReader, Kindle, Kobo, Boox, PocketBook, phone and other), or Custom with portrait width &times; height and screen diagonal.</p>
     <h3>Output</h3><p>File formats, screen shapes, colour or black and white, the option to add the shape to file names, and a file size estimate. Nothing is ticked on first use; later visits restore your last choices.</p>
     <h3>Step 3 and More options</h3><p><b>Step 3</b> now groups file types by where they are used (Xteink readers, any reader, phones). The screen orientation only shows when a screen-sized format is ticked. <b>Look of the pages</b> has Dark mode (black gutters) and Keep panel size, and <b>File names</b> and the size estimate sit below.</p><p><b>More options</b>, in this order: Format options (XTCH and XTC, one image per panel, webtoon PDF, mixed shape and covers), Panel detection and packing, Image quality, Metadata, Memory, parts and downloads (splitting, parallel processing, ZIP layout), Saved presets.</p>
     <h3>Panels</h3><p>Conversion mode (Smart panels or Simple page split); in Smart mode the panel editor buttons, gap colour, long-panel split and threshold, dense page zoom, overlap, max panels per screen (up to 6 on larger screens), arrangement, auto-rotate and minimum scale kept; in Simple mode parts per page, overlap and show-whole-page-first.</p>
@@ -1444,10 +1477,12 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 
 
 <div id="runDock">
+  <div class="dlZip" id="dlZip" hidden><label for="zipName">ZIP name</label><input type="text" id="zipName" maxlength="80" spellcheck="false" autocomplete="off" placeholder="banana-comic-converter"><span>.zip</span></div>
   <div id="links"></div>
   <div class="dockBar">
     <label class="chk consentL"><input type="checkbox" id="consent"><span>I own these files, or have the right to convert them for personal use.</span></label>
     <span id="runSummary"></span>
+    <button type="button" class="btn2" id="dlBtn" title="Go to the downloads in Export" hidden>Downloads <b id="dlCount">0</b></button>
     <button id="go" disabled>Convert</button>
   </div>
   <div id="prog" hidden>
@@ -2036,6 +2071,93 @@ details.sec>summary{padding:7px 12px}details.sec .stitle{font-size:.98rem!import
 :root[data-ui=new][data-ui=new] .wsGb .f>label,:root[data-ui=new][data-ui=new] .wsGb .f>span:first-child,:root[data-ui=new][data-ui=new] .wsGb .ordSlot>label{font-size:.86rem!important;font-weight:600!important;margin-bottom:3px!important}
 :root[data-ui=new][data-ui=new] .wsGb label.chk,:root[data-ui=new][data-ui=new] .wsGb label.opt{font-size:.9rem}
 :root[data-ui=new][data-ui=new] .wsGrp>.wsGh{padding:10px 14px 0}
+
+/* ===== Classic look: step by step, with the same regrouped settings and i help as Desktop mode ===== */
+.wsPh,.wsNext{display:none}
+:root:not([data-ui=new]):not([data-ui=new]) .wsTabs{display:none}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh,:root:not([data-ui=new]):not([data-ui=new]) .wsNext{display:flex}
+:root:not([data-ui=new]):not([data-ui=new]) .bkRight{counter-reset:wsn}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPane{display:block;margin:0 4px 12px 2px;border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--hard);background:var(--surface);overflow:hidden;scroll-margin-top:var(--wsTop,0px)}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPane.wsEmpty,:root:not([data-ui=new]):not([data-ui=new]) .wsGrp.wsEmpty{display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPane:not(.wsOpen)>:not(.wsPh){display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsSearching .wsPane>:not(.wsPh):not(.wsNext):not(.srcHide):not(.wsEmpty){display:block!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsSearching .wsPane>.wsPh,:root:not([data-ui=new]):not([data-ui=new]) .wsSearching .wsNext{display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .srcHide{display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh{align-items:center;gap:10px;width:100%;margin:0;padding:8px 12px;border:0!important;border-radius:0!important;background:var(--acc)!important;color:var(--onacc)!important;box-shadow:none!important;text-align:left;font:800 1rem var(--cf)!important;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh:hover:not(:disabled){transform:none;filter:brightness(1.04)}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh .num::before{counter-increment:wsn;content:counter(wsn)}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--onacc);color:var(--acc);font-size:.9rem;letter-spacing:0;flex:none}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh .stitle{flex:1;min-width:0;color:var(--onacc);text-shadow:none}
+:root[data-mode=books]:not([data-ui=new]):not([data-ui=new]) .wsPh{font-family:var(--cf)!important;font-variant:small-caps;text-transform:none;font-weight:700!important;font-size:1.1rem!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPh .chev{width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
+:root:not([data-ui=new]):not([data-ui=new]) .wsOpen>.wsPh .chev{transform:rotate(-135deg);margin-top:4px}
+:root:not([data-ui=new]):not([data-ui=new]) .wsOpen>.wsPh{border-bottom:2.5px solid var(--ink)!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGrp{background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGrp+.wsGrp,:root:not([data-ui=new]):not([data-ui=new]) .wsPane>.step+.wsGrp{border-top:2px dashed var(--line)}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGh{display:flex;align-items:center;gap:6px;padding:9px 12px 0}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGt{margin:0;font:800 .78rem var(--cf);letter-spacing:.09em;text-transform:uppercase;color:var(--head)}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGrp>.help{margin:8px 12px 0}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGb{display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGb>*{margin-top:0!important;margin-bottom:0!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGb>.sub2{margin-top:6px!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGh .info{margin-left:auto}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPane>.step{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;margin:0!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPane>.step>.stH{display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsPane>.step>.stBody{padding:10px 12px 12px!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsShell{display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsNext{width:auto;margin:2px 12px 12px auto;padding:8px 16px;font-size:.9rem}
+:root:not([data-ui=new]):not([data-ui=new]) .wsSearch{padding:0 4px 10px 2px}
+:root:not([data-ui=new]):not([data-ui=new]) .wsSearch input[type=search]{width:100%;box-sizing:border-box;padding:9px 12px!important;border:2.5px solid var(--ink)!important;border-radius:12px!important;background:var(--surface)!important;color:var(--fg)!important;box-shadow:2px 2px 0 var(--hard);font-size:.92rem}
+:root:not([data-ui=new]):not([data-ui=new]) .wsSearch small{display:block;margin:4px 4px 0;color:var(--mut)}
+:root:not([data-ui=new]):not([data-ui=new]) .wsSearch small:empty{display:none}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGb small:not([id]),:root:not([data-ui=new]):not([data-ui=new]) #bkRight #bkDevice small:not([id]),:root:not([data-ui=new]):not([data-ui=new]) #bkRight #bkCoverSec small:not([id]),:root:not([data-ui=new]):not([data-ui=new]) #bkRight #bkPaper small:not([id]),:root:not([data-ui=new]):not([data-ui=new]) #bkRight #bkMetaSec small:not([id]),:root:not([data-ui=new]):not([data-ui=new]) #splitNote,:root:not([data-ui=new]):not([data-ui=new]) #grpNote,:root:not([data-ui=new]):not([data-ui=new]) #presetNote,:root:not([data-ui=new]):not([data-ui=new]) #orderNote,:root:not([data-ui=new]):not([data-ui=new]) #bkPdfBox small{display:none!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsGb .f>label,:root:not([data-ui=new]):not([data-ui=new]) .wsGb .f>span:first-child,:root:not([data-ui=new]):not([data-ui=new]) .wsGb .ordSlot>label{font-weight:700}
+:root:not([data-ui=new]):not([data-ui=new]) .wsI{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-width:18px;padding:0!important;margin:0 0 0 7px!important;border-radius:50%!important;border:2px solid var(--ink)!important;background:var(--surface)!important;color:var(--ink)!important;font:italic 700 .7rem/1 Georgia,serif!important;vertical-align:middle;cursor:help;box-shadow:none!important;transform:none!important;text-transform:none;letter-spacing:0}
+:root:not([data-ui=new]):not([data-ui=new]) .wsI:hover,:root:not([data-ui=new]):not([data-ui=new]) .wsI[aria-expanded=true],:root:not([data-ui=new]):not([data-ui=new]) .wsI:focus-visible{background:var(--acc)!important;color:var(--onacc)!important}
+:root:not([data-ui=new]):not([data-ui=new]) .wsTip{position:fixed;z-index:3600;max-width:min(340px,92vw);background:var(--surface);color:var(--fg);border:2.5px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--hard);padding:10px 13px 9px;font-size:.84rem;line-height:1.45;pointer-events:none}
+:root:not([data-ui=new]):not([data-ui=new]) .wsTip b{display:block;margin-bottom:3px;font-size:.86rem}
+:root:not([data-ui=new]):not([data-ui=new]) .wsTip p{margin:0 0 5px}:root:not([data-ui=new]):not([data-ui=new]) .wsTip p:last-child{margin:0}
+:root:not([data-ui=new]):not([data-ui=new]) #bkRight #bkRun .stH{display:none}
+@media (max-width:720px){
+  :root:not([data-ui=new]):not([data-ui=new]) .wsPane{margin:0 0 10px}
+  :root:not([data-ui=new]):not([data-ui=new]) .wsSearch{padding:0 0 8px}
+  :root:not([data-ui=new]):not([data-ui=new]) .bkRight{--wsTop:calc(34vh + 6px)}
+}
+/* ===== Compact convert bar and downloads popup (both looks) ===== */
+.dlZip{display:flex;align-items:center;gap:6px;margin:0}
+.dlZip[hidden]{display:none}
+.dlZip label{font-size:.85rem;font-weight:600;white-space:nowrap}
+.dlZip input{flex:1;min-width:0;width:auto;padding:7px 10px}
+.dlZip span{color:var(--mut);font-size:.9rem}
+.wsGrp #links:not(:empty){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-height:none!important;overflow:visible!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;position:static!important}
+.wsGrp #links:empty{display:none}
+.wsGrp #links:not(:empty)::before{content:none!important}
+#runDock #dlBtn{margin:0!important;padding:7px 14px!important;white-space:nowrap;flex:0 0 auto}
+#runDock #dlBtn[hidden]{display:none}
+#runDock #dlBtn b{display:inline-block;min-width:1.4em;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--acc);color:var(--onacc);font-size:.78rem;text-align:center}
+#runDock .dockBar{padding:6px 10px;gap:10px}
+#runDock .consentL{font-size:.8rem;line-height:1.25}
+#runDock #runSummary{font-size:.78rem}
+#runDock #prog{padding:7px 12px;margin-top:6px}
+#runDock .progTop{font-size:.88rem}
+#runDock progress{height:12px;margin:5px 0 0}
+#runDock .progRow{min-height:0}
+:root:not([data-ui=new]):not([data-ui=new]) #runDock #go{width:122px;height:48px;padding:0 0 14px 4px;font-size:.9rem}
+:root[data-ui=new][data-ui=new] #runDock #go{min-width:120px;padding:9px 22px!important;font-size:.96rem!important}
+@media (max-width:720px){
+  #runDock .dockBar{align-items:center;gap:6px 10px}
+  #runDock .consentL{order:1;flex:1 1 0;min-width:0}
+  #runDock #go{order:2;flex:0 0 auto}
+  #runDock #dlBtn{order:3;flex:1 1 100%;margin:0!important}
+  #runDock #runSummary{order:4;flex:1 1 100%;max-width:none;text-align:left}
+  #runDock #runSummary:empty{display:none}
+  :root:not([data-ui=new]):not([data-ui=new]) #runDock #go{width:122px;height:48px}
+  #runDock #go{width:auto}
+}
+:root:not([data-ui=new]):not([data-ui=new]) #runDock{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;margin:12px 0 0}
+:root:not([data-ui=new]):not([data-ui=new]) #pgComics .cvRight{padding-bottom:20px}
+:root:not([data-ui=new]):not([data-ui=new]) #pgComics .cvLeft{padding-bottom:12px}
+:root:not([data-ui=new]):not([data-ui=new]) body{padding-bottom:18px}
 </style>
 <script>
 "use strict";
@@ -3270,12 +3392,126 @@ function parseComicInfo(xml){
   const t = n => { const e = doc.getElementsByTagName(n)[0]; const v = e && e.textContent.trim(); return v || undefined; };
   return {title: t('Title'), series: t('Series'), volume: t('Number') || t('Volume'), author: t('Writer'), publisher: t('Publisher'), desc: t('Summary'), year: t('Year'), lang: t('LanguageISO')};
 }
+/* ---------- long webtoon strips: cut into screen-sized slices between the artwork ---------- */
+const STRIP = {flags: new Map(), plans: new Map()};
+STRIP.on = () => { const e = document.getElementById('stripOn'); return !!(e && e.checked); };
+STRIP.aspect = () => {
+  const a = parseInt($('cw').value), b = parseInt($('ch').value), hi = a && b ? Math.max(a, b) : 800, lo = a && b ? Math.min(a, b) : 480;
+  return ($('oLand').checked && !$('oPort').checked && !$('oMix').checked) ? lo / hi : hi / lo;
+};
+STRIP.sfx = () => STRIP.on() ? '~s' + Math.round(STRIP.aspect() * 100) : '';
+STRIP.isSlice = (f, i) => { const fl = STRIP.flags.get(edFileKey(f)); return !!(fl && fl[i]); };
+// Rows where nothing crosses the page (blank, black or flat colour) are cut candidates. T is the wanted slice height.
+function stripCuts(g, W, H, T){
+  const flat = new Uint8Array(H), act = new Float32Array(H), med = new Uint8Array(H), hist = new Uint16Array(256);
+  const step = W > 700 ? 2 : 1, n = Math.ceil(W / step), tol = 24, lim = Math.max(2, Math.round(n * 0.004));
+  for(let y = 0; y < H; y++){
+    hist.fill(0); const o = y * W;
+    for(let x = 0; x < W; x += step) hist[g[o + x]]++;
+    let c = 0, m = 0; const half = n >> 1;
+    for(; m < 255; m++){ c += hist[m]; if(c > half) break; }
+    const lo = m - tol, hi = m + tol; let out = 0;
+    for(let v = 0; v < 256; v++) if(v < lo || v > hi) out += hist[v];
+    med[y] = m; act[y] = out / n; flat[y] = out <= lim ? 1 : 0;
+  }
+  // The page's usual gap colour (white or black): blank rows of that colour are the best places to cut.
+  const tones = new Uint32Array(256); for(let y = 0; y < H; y++) if(flat[y]) tones[med[y]]++;
+  let gt = 255, gc = -1; for(let v = 0; v < 256; v++){ let s = 0; for(let d = -8; d <= 8; d++) s += tones[Math.min(255, Math.max(0, v + d))]; if(s > gc){ gc = s; gt = v; } }
+  const gap = new Uint8Array(H); for(let y = 0; y < H; y++) gap[y] = flat[y] && Math.abs(med[y] - gt) <= 12 ? 1 : 0;
+  const cuts = [0], minRun = Math.max(3, Math.round(W * 0.005)); let y0 = 0;
+  const scan = (mask, lo, hi, ideal) => {   // best run of `mask` rows in [lo, hi], the middle of the run closest to the ideal row
+    let best = -1, bs = 1e9;
+    for(let y = lo; y <= hi;){
+      if(!mask[y]){ y++; continue; }
+      let e = y; while(e + 1 <= hi && mask[e + 1]) e++;
+      const len = e - y + 1;
+      if(len >= minRun){
+        const c = (y + e) >> 1, sc = Math.abs(c - ideal) / T - Math.min(len / (W * 0.04), 1) * 0.12;
+        if(sc < bs){ bs = sc; best = c; }
+      }
+      y = e + 1;
+    }
+    return best;
+  };
+  for(;;){
+    const rem = H - y0, k = Math.ceil(rem / (1.08 * T));
+    if(k <= 1) break;
+    const ideal = rem / k, cap = Math.min(H - 1, Math.round(Math.min(y0 + ideal * 1.2, y0 + 1.1 * T)));
+    let best = scan(gap, Math.round(y0 + ideal * 0.5), cap, y0 + ideal);
+    if(best < 0) best = scan(flat, Math.round(y0 + ideal * 0.7), cap, y0 + ideal);
+    const lo = Math.round(y0 + ideal * 0.7), hi = cap;
+    if(best < 0){   // no clean gap: the quietest row near the ideal spot
+      let bv = 1e9;
+      for(let y = lo; y <= hi; y++){
+        let s = 0; for(let d = -3; d <= 3; d++) s += act[Math.min(H - 1, Math.max(0, y + d))];
+        s += Math.abs(y - (y0 + ideal)) / T * 0.02;
+        if(s < bv){ bv = s; best = y; }
+      }
+    }
+    if(best <= y0) best = Math.min(H - 1, y0 + Math.round(ideal));
+    cuts.push(best); y0 = best;
+  }
+  cuts.push(H); return cuts;
+}
+function imgSize(bytes){
+  const b = bytes, u16 = p => (b[p] << 8) | b[p + 1], u32 = p => ((b[p] << 24) | (b[p + 1] << 16) | (b[p + 2] << 8) | b[p + 3]) >>> 0;
+  if(b[0] === 0x89 && b[1] === 0x50) return {w: u32(16), h: u32(20)};
+  if(b[0] === 0xFF && b[1] === 0xD8){
+    let p = 2;
+    while(p + 9 < b.length){
+      if(b[p] !== 0xFF){ p++; continue; }
+      const m = b[p + 1];
+      if(m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return {h: u16(p + 5), w: u16(p + 7)};
+      if(m === 0xFF){ p++; continue; }
+      p += 2 + u16(p + 2);
+    }
+    return null;
+  }
+  if(b[0] === 0x52 && b[8] === 0x57 && b[9] === 0x45){   // WebP
+    const t = String.fromCharCode(b[12], b[13], b[14], b[15]);
+    if(t === 'VP8X') return {w: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), h: 1 + (b[27] | (b[28] << 8) | (b[29] << 16))};
+    if(t === 'VP8 ') return {w: (b[26] | (b[27] << 8)) & 0x3fff, h: (b[28] | (b[29] << 8)) & 0x3fff};
+    if(t === 'VP8L'){ const v = (b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24)) >>> 0; return {w: 1 + (v & 0x3fff), h: 1 + ((v >>> 14) & 0x3fff)}; }
+  }
+  return null;
+}
+function grayOnly(cv){
+  const W = cv.width, H = cv.height, px = cv.getContext('2d', {willReadFrequently: true}).getImageData(0, 0, W, H).data, g = new Uint8Array(W * H);
+  for(let p = 0, j = 0; p < g.length; p++, j += 4) g[p] = (px[j] * 299 + px[j + 1] * 587 + px[j + 2] * 114) / 1000;
+  return g;
+}
+async function stripPlan(file, s){
+  const asp = STRIP.aspect(), key = file.name + '|' + file.size + '|' + Math.round(asp * 100);
+  if(STRIP.plans.has(key)) return STRIP.plans.get(key);
+  const plan = [];
+  for(let i = 0; i < s.count; i++){
+    if(i % 5 === 0){ try{ setLabel(`Finding cut points in long strips... ${i + 1} of ${s.count}`); }catch(e){} await new Promise(r => setTimeout(r, 0)); }
+    let d = null; try{ d = await s.strip.info(i); }catch(e){}
+    if(!d || !d.w || d.h <= d.w * asp * 1.5){ plan.push({p: i}); continue; }
+    let cuts = null;
+    try{ const a = await s.strip.gray(i); cuts = stripCuts(a.g, a.W, a.H, a.W * asp).map(y => y / a.H); }catch(e){ console.warn('Strip analysis failed for page', i + 1, e); }
+    if(!cuts || cuts.length < 3){ plan.push({p: i}); continue; }
+    for(let k = 0; k + 1 < cuts.length; k++) plan.push({p: i, a: cuts[k], b: k + 2 === cuts.length ? 1 : cuts[k + 1], strip: true});
+  }
+  STRIP.plans.set(key, plan); return plan;
+}
 async function openCbz(file, pre){
   const allEnts = pre || await readZip(file);
   const ciEnt = allEnts.find(e => /(^|\/)ComicInfo\.xml$/i.test(e.name));
   const ents = allEnts.filter(e => !e.name.endsWith('/') && /\.(png|jpe?g|webp|gif|bmp)$/i.test(e.name) && !/(^|\/)__MACOSX\//.test(e.name));
   if(!ents.length) throw new Error('No images found in this file.');
   sortEntries(ents);
+  const bc = new Map();   // the last two long strips stay decoded while their slices are cut
+  const useBmp = async (i, fn) => {
+    let e = bc.get(i);
+    if(!e){ e = {p: extract(file, ents[i]).then(b => createImageBitmap(b)), refs: 0}; bc.set(i, e); e.p.catch(() => bc.delete(i)); }
+    e.refs++;
+    try{ return await fn(await e.p); }
+    finally{
+      e.refs--;
+      for(const [k, v] of bc){ if(bc.size <= 2) break; if(k !== i && v.refs === 0){ bc.delete(k); v.p.then(b => b.close && b.close()).catch(() => {}); } }
+    }
+  };
   return {
     count: ents.length,
     async getMeta(){
@@ -3283,6 +3519,32 @@ async function openCbz(file, pre){
       try{ return parseComicInfo(await (await extract(file, ciEnt)).text()); }catch(e){ return {}; }
     },
     chapterOf: i => chapterOf(ents[i].name),
+    strip: {
+      async info(i){
+        const blob = await extract(file, ents[i]);
+        const sz = imgSize(new Uint8Array(await blob.slice(0, 131072).arrayBuffer()));
+        if(sz && sz.w && sz.h) return sz;
+        const bmp = await createImageBitmap(blob), r = {w: bmp.width, h: bmp.height}; bmp.close && bmp.close(); return r;
+      },
+      gray: i => useBmp(i, async bmp => {
+        const W = bmp.width, H = bmp.height, g = new Uint8Array(W * H), band = Math.max(1, Math.floor(4e6 / W));
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = Math.min(band, H);
+        const cx = cv.getContext('2d', {willReadFrequently: true});
+        for(let y0 = 0; y0 < H; y0 += band){
+          const h = Math.min(band, H - y0);
+          cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, cv.height); cx.drawImage(bmp, 0, y0, W, h, 0, 0, W, h);
+          const px = cx.getImageData(0, 0, W, h).data;
+          for(let p = 0, j = 0, o = y0 * W; p < W * h; p++, j += 4) g[o + p] = (px[j] * 299 + px[j + 1] * 587 + px[j + 2] * 114) / 1000;
+        }
+        return {g, W, H};
+      }),
+      region: (i, a, b) => useBmp(i, async bmp => {
+        const W = bmp.width, H = bmp.height, y0 = Math.round(a * H), y1 = b >= 1 ? H : Math.round(b * H), h = Math.max(1, y1 - y0);
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = h;
+        const cx = cv.getContext('2d', {willReadFrequently: true}); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, h); cx.drawImage(bmp, 0, y0, W, h, 0, 0, W, h);
+        return grayFromCanvas(cv);
+      })
+    },
     async getPage(i){
       const bmp = await createImageBitmap(await extract(file, ents[i]));
       const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
@@ -3342,6 +3604,25 @@ async function openPdf(file){
       }catch(e){ return {}; }
     },
     count: pdf.numPages,
+    strip: {
+      async info(i){ const page = await pdf.getPage(i + 1), v = page.getViewport({scale: 1}); return {w: v.width, h: v.height}; },
+      async gray(i){
+        const page = await pdf.getPage(i + 1), v0 = page.getViewport({scale: 1});
+        let sc = Math.min(500, v0.width) / v0.width; if(v0.height * sc > 16000) sc = 16000 / v0.height;
+        const vp = page.getViewport({scale: sc}), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(vp.width)); cv.height = Math.max(1, Math.round(vp.height));
+        const ctx = cv.getContext('2d', {willReadFrequently: true}); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        await page.render({canvasContext: ctx, viewport: vp, background: '#ffffff'}).promise;
+        return {g: grayOnly(cv), W: cv.width, H: cv.height};
+      },
+      async region(i, a, b){
+        const page = await pdf.getPage(i + 1), v0 = page.getViewport({scale: 1}), vp = page.getViewport({scale: Math.max(1, 900 / v0.width)});
+        const y0 = Math.round(a * vp.height), y1 = b >= 1 ? Math.round(vp.height) : Math.round(b * vp.height);
+        const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.max(1, y1 - y0);
+        const ctx = cv.getContext('2d', {willReadFrequently: true}); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        await page.render({canvasContext: ctx, viewport: vp, transform: [1, 0, 0, 1, 0, -y0], background: '#ffffff'}).promise;
+        return grayFromCanvas(cv);
+      }
+    },
     chapterOf: i => {
       let cur = null; for(const s of starts) if(s.page <= i) cur = s;
       return cur ? {key: 'o' + cur.page, title: cur.title || 'Chapter'} : {key: 'start', title: 'Start'};
@@ -3359,8 +3640,14 @@ async function openPdf(file){
     }
   };
 }
-async function openSource(file){
-  const s = await openSource0(file), g0 = s.getPage.bind(s);
+async function openSource(file, metaOnly){
+  let s = await openSource0(file);
+  if(!metaOnly && STRIP.on() && s.strip){
+    const plan = await stripPlan(file, s), s0 = s;
+    s = {...s0, count: plan.length, chapterOf: j => s0.chapterOf(plan[j].p), getPage: j => plan[j].strip ? s0.strip.region(plan[j].p, plan[j].a, plan[j].b) : s0.getPage(plan[j].p)};
+    STRIP.flags.set(edFileKey(file), plan.map(it => !!it.strip));
+  }
+  const g0 = s.getPage.bind(s);
   s.getPage = async i => { const p = await g0(i), q = (pgRot.get(edKey(file, i)) || 0) & 3; return q ? rotPg(p, q) : p; };
   return s;
 }
@@ -3506,7 +3793,7 @@ async function convertFile(file, idx, total, S){
     const {g, W, H} = pg;
     const coverModes = (keepCover && kk === 0 && H >= W) ? modes.filter(m => m.land || m.mixed) : [];
     for(const m of coverModes) await emitCover(m, {g, c: pg.c, w: W, h: H, chap: curIdx, solo: true}, pw, ph, q);
-    if(S.simple){
+    if(S.simple && !STRIP.isSlice(file, i)){
       for(const m of modes){
         if(coverModes.includes(m)) continue;
         if(S.simple.auto) await emitAuto(m, {g, c: pg.c, w: W, h: H, chap: curIdx, solo: true, cut: pgCutOf(file, i)}, q);
@@ -3569,6 +3856,15 @@ function updateEta(f){
   const s = Math.round((Date.now() - runStart) * (1 - f) / f / 1000);
   el.textContent = `About ${s >= 90 ? Math.round(s / 60) + ' min' : Math.max(1, s) + ' s'} left`;
 }
+let zipDirty = false;
+function zipDefault(){
+  const files = Array.from($('file').files), d = new Date(), p2 = v => String(v).padStart(2, '0');
+  return files.length === 1 ? files[0].name.replace(/\.[^.]+$/, '') : `banana-comic-converter-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}`;
+}
+function zipFileName(){
+  const v = ($('zipName').value || '').replace(/\.zip$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').trim().replace(/^\.+|\.+$/g, '');
+  return (v || zipDefault()) + '.zip';
+}
 async function run(){
   const files = Array.from($('file').files);
   if(!files.length){ log('Choose at least one CBZ or PDF file first.'); return; }
@@ -3621,7 +3917,7 @@ async function run(){
           }
           const d = new Date(), p2 = v => String(v).padStart(2, '0');
           const a = document.createElement('a'); a.href = URL.createObjectURL(z.blob('application/zip'));
-          a.download = `banana-comic-converter-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.zip`;
+          a.download = zipFileName();
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000);
         }catch(e){ log('ZIP failed: ' + e.message); }
         zb.disabled = false; zb.textContent = label;
@@ -3631,6 +3927,7 @@ async function run(){
       each.onclick = async () => { for(const a of $('links').querySelectorAll('a')){ a.click(); await new Promise(r => setTimeout(r, 600)); } };
       $('links').prepend(each); $('links').prepend(zb);
     }
+    if(window.__outs.length && window.__dl) window.__dl.open(true);
   }catch(err){
     log('Error: ' + err.message); console.error(err);
   }
@@ -3672,7 +3969,7 @@ async function fillMeta(){
       d.append(g); box.append(d);
     });
     for(let i = 0; i < files.length; i++){
-      let m = {}; try{ m = await (await openSource(files[i])).getMeta(); }catch(e){ console.warn('Could not read metadata', e); }
+      let m = {}; try{ m = await (await openSource(files[i], true)).getMeta(); }catch(e){ console.warn('Could not read metadata', e); }
       if(token !== metaToken) return;
       for(const k in META_KEYS){ const e = $('bm_' + k + '_' + i); if(e && !e.value) e.value = m[k] || ''; }
       const t = $('bm_title_' + i); if(t && !t.value) t.value = files[i].name.replace(/\.[^.]+$/, '');
@@ -3681,7 +3978,7 @@ async function fillMeta(){
   }
   if(files.length !== 1) return;
   const f = files[0]; let m = {};
-  try{ m = await (await openSource(f)).getMeta(); }catch(e){ console.warn('Could not read metadata', e); }
+  try{ m = await (await openSource(f, true)).getMeta(); }catch(e){ console.warn('Could not read metadata', e); }
   if(token !== metaToken) return;
   for(const k in META_KEYS) $(META_KEYS[k]).value = m[k] || '';
   if(!m.title) $('mTitle').value = f.name.replace(/\.[^.]+$/, '');
@@ -3785,8 +4082,8 @@ $('cancel').addEventListener('click', () => { cancelFlag = true; $('cancel').dis
 
 /* ---------- panel editor ---------- */
 const edits = new Map(), edSrcs = new Map(), edScans = new Map(), edSeen = new Set();
-const edKey = (f, i) => f.name + '|' + f.size + '#' + i;
-const edFileKey = f => f.name + '|' + f.size;
+const edKey = (f, i) => edFileKey(f) + '#' + i;
+const edFileKey = f => f.name + '|' + f.size + STRIP.sfx();
 const ed = {file: null, src: null, page: 0, W: 0, H: 0, g: null, boxes: [], sel: -1, draw: false, act: null, hist: [], tok: 0, pageCv: null, edited: false, flagOnly: false, jumped: false, note: ''};
 const edRtl = () => document.querySelector('input[name=dir]:checked').value === 'rtl';
 function edCountText(){ const n = edits.size; $('edCount').textContent = n ? `${n} page${n > 1 ? 's' : ''} edited` : ''; }
@@ -4338,7 +4635,7 @@ function pgSeq(f, n){
   return st.order.filter(i => !st.hidden.has(i));
 }
 const pgCutOf = (f, i) => { const st = pgState.get(edFileKey(f)); return st && st.cut ? st.cut.get(i) : undefined; };
-const pgIsWhole = (f, i) => { const st = pgState.get(edFileKey(f)); return !!(st && st.whole.has(i)); };
+const pgIsWhole = (f, i) => { if(STRIP.isSlice(f, i)) return true; const st = pgState.get(edFileKey(f)); return !!(st && st.whole.has(i)); };
 const pgp = {file: null, src: null, sel: new Set(), last: -1, q: [], busy: false, tok: 0};
 async function pgSrc(f){
   const k = edFileKey(f);
@@ -4672,6 +4969,32 @@ $('edLoadIn').addEventListener('change', async () => {
 $('file').addEventListener('change', edIOShow);
 setInterval(edIOShow, 2000);
 
+/* ---------- downloads live in the Export step; the bar button jumps there ---------- */
+(function(){
+  const btn = $('dlBtn'), links = $('links'), zip = $('dlZip'), zn = $('zipName');
+  const count = () => links.querySelectorAll('a').length;
+  function show(){
+    const box = $('cvRight'); if(box && box._pick) box._pick('info');
+    const g = links.closest('.wsGrp'); if(g) setTimeout(() => g.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 80);
+  }
+  function sync(){
+    const k = count(); btn.hidden = !k; $('dlCount').textContent = k; zip.hidden = k < 2;
+    if(!k){ if(!zipDirty) zn.value = ''; }
+    else if(k > 1 && !zipDirty && !zn.value) zn.value = zipDefault();
+  }
+  new MutationObserver(sync).observe(links, {childList: true});
+  btn.addEventListener('click', show);
+  zn.addEventListener('input', () => { zipDirty = zn.value.trim() !== ''; });
+  window.__dl = {open: v => { if(v) show(); }};
+  sync();
+})();
+/* ---------- long strips: a change of the toggle reloads pages from the new source ---------- */
+$('stripOn').addEventListener('change', () => {
+  try{ detCache.clear(); }catch(e){}
+  for(const id of ['edDlg', 'rvDlg', 'cgDlg', 'cutDlg']){ const d = $(id); if(d && d.open) d.close(); }
+  ed.file = null; pgp.file = null;
+  try{ updateGo(); }catch(e){}
+});
 /* ---------- Classic / Desktop mode switch, settings search, step ticks ---------- */
 (function(){
   const root = document.documentElement, btn = document.getElementById('uiBtn');
@@ -4725,6 +5048,7 @@ setInterval(edIOShow, 2000);
     reader:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
     output:'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg>',
     cut:'<svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></svg>',
+    rec:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
     image:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none" opacity=".35"/></svg>',
     info:'<svg viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>',
     text:'<svg viewBox="0 0 24 24"><path d="M5 5h14M5 9h14M5 13h9M5 17h14"/></svg>',
@@ -4733,7 +5057,7 @@ setInterval(edIOShow, 2000);
     papers:'<svg viewBox="0 0 24 24"><path d="M18 5H7l6 7-6 7h11"/></svg>',
     convert:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
   };
-  const L = {files:'Files', reader:'Reader', output:'Output', cut:'Panels', image:'Image', info:'Export', text:'Text', pics:'Pictures', cover:'Cover', papers:'Papers', convert:'Convert'};
+  const L = {files:'Files', reader:'Reader', rec:'Recommended', output:'Output', cut:'Panels', image:'Image', info:'Export', text:'Text', pics:'Pictures', cover:'Cover', papers:'Papers', convert:'Convert'};
   let moves = [], shells = [], boxes = [], timer = 0;
   /* ---------- 'i' help next to every setting ---------- */
   const HELP = {
@@ -4768,6 +5092,7 @@ setInterval(edIOShow, 2000);
     spOv: "How much neighbouring parts overlap so nothing is lost at the cut: small (8% of the page), medium (15%) or large (25%).",
     spWhole: "Shows each whole page first, then its enlarged parts.",
     gutterMode: "The colour of the gaps between panels, used to find the panels. Auto spots black gutters by itself. Choose White gaps only or Black gaps on every page when a comic is not detected properly.\nThis is not the same as Dark mode, which changes the colour of the output.",
+    stripOn: "For webtoons and other very long vertical images. A page much taller than one screen is cut into screen-sized slices, one per screen, and each slice is shown whole.\nCuts are placed in blank, black or flat-colour rows where no artwork or lettering crosses, as close to a full screen as possible. If a strip has no clean gap in reach, the quietest row is used instead.\nSlices follow your first screen shape: portrait, or landscape if only landscape is ticked. Normal comic pages are left alone, and only pages more than 1.5 screens tall are sliced.\nYour page edits, hidden pages and order are saved separately for sliced files. Works with CBZ and PDF.",
     splitTall: "A very long panel is first shown whole, then again as two enlarged halves so the text stays readable.",
     splitAsp: "How long a panel must be before it is split: its long side divided by its short side. Lower values split more panels.",
     denseMode: "Handles crowded pages where many small panels share a page. Off leaves them alone, Auto applies a dense page zoom when a page looks multi-panel, Always applies it to every page.",
@@ -4790,6 +5115,7 @@ setInterval(edIOShow, 2000);
     cSat: "How strong colours look: softer, as scanned, richer or vivid. Used when Colour is chosen for EPUB, CBZ or PDF. Sharpen, contrast and auto-levels apply to colour too.",
     cGamma: "Darkens the mid tones of colour pages. Used when Colour is chosen.",
     cQual: "JPEG quality for colour output, from 50 to 95. Higher looks better and makes bigger files.",
+    cfgCode: "A short code that holds all your settings (not files, metadata or panel edits). Copy yours to share it, for example on Reddit or in a message. To use someone else's, paste it here and press Use this code. It replaces your current settings, so save a preset first if you want to keep them.",
     cfgList: "Saved presets bring back all your settings in one tap. Files, metadata and panel edits are not included. Pick one, then press Load or Delete.",
     cfgName: "Type a name and press Save preset to store all your current settings.",
     nmShape: "Adds portrait / landscape / mixed to the file names. When off, your original file name is kept. With several shapes ticked it is added anyway so files do not overwrite each other.",
@@ -4836,7 +5162,7 @@ setInterval(edIOShow, 2000);
     bkCovFit: "Fit the whole cover, or fill the screen and crop the edges.", bkCovBg: "The colour around the cover when it does not fill the screen.", bkCovDm: "How the cover's shades are converted for the screen.",
     bkName: "How output files are named: keep the original file name, or build it from the metadata (title, author, series, volume)."
   };
-  const SHORT = {blackBg:'Dark mode (black gutters)', keepSize:'Keep panel size', nmShape:'Add shape to file names', mRename:'Rename from metadata', saveEditsWith:'Save my edits with the downloads', parOn:'Parallel processing', keepCover:'Keep cover in portrait', splitTall:'Long panels: whole, then halves', denseMode:'Crowded screens', splitOv:'Smart cut overlap', rotAuto:'Rotate large panels', pkGrid:'Arrangement', ratio:'Minimum scale when packing', splitAsp:'Split long panels at', mixAsp:'Mixed: switch to landscape at', panelMinW:'Scale up narrow panels', pdfW:'Webtoon PDF width', pdfMode:'Webtoon PDF content', xDither:'Dither style', xtcThr:'XTC black and white cutoff', splitParts:'Split into parts', eSharp:'Sharpen', eContrast:'E-ink contrast', eAuto:'Auto-levels', sharpAmt:'Sharpen strength', gamma:'Darken midtones', moire:'Reduce moiré', qual:'JPEG quality', cQual:'JPEG quality', cGamma:'Darken midtones', spOv:'Overlap', spN:'Parts per page', spWhole:'Whole page first', gutterMode:'Gap colour', cfgName:'Save as', zipLayout:'ZIP layout', xRot:'Landscape rotation', xThumb:'Cover thumbnail', bkFontFile:'Your own font', bkStroke:'Text darkness', bkImg:'Pictures', bkThr:'XTC cutoff', bkCovPort:'Keep cover upright', bkCovText:'Title page if no cover', bkCovAuto:'Auto levels', bkCovInv:'Negative', bkPdfTrim:'Trim white margins', ppRot:'Turn wide figures sideways', ppMath:'Formulas', ppCap:'Captions'};
+  const SHORT = {stripOn:'Slice long strips (webtoons)', blackBg:'Dark mode (black gutters)', keepSize:'Keep panel size', nmShape:'Add shape to file names', mRename:'Rename from metadata', saveEditsWith:'Save my edits with the downloads', parOn:'Parallel processing', keepCover:'Keep cover in portrait', splitTall:'Long panels: whole, then halves', denseMode:'Crowded screens', splitOv:'Smart cut overlap', rotAuto:'Rotate large panels', pkGrid:'Arrangement', ratio:'Minimum scale when packing', splitAsp:'Split long panels at', mixAsp:'Mixed: switch to landscape at', panelMinW:'Scale up narrow panels', pdfW:'Webtoon PDF width', pdfMode:'Webtoon PDF content', xDither:'Dither style', xtcThr:'XTC black and white cutoff', splitParts:'Split into parts', eSharp:'Sharpen', eContrast:'E-ink contrast', eAuto:'Auto-levels', sharpAmt:'Sharpen strength', gamma:'Darken midtones', moire:'Reduce moiré', qual:'JPEG quality', cQual:'JPEG quality', cGamma:'Darken midtones', spOv:'Overlap', spN:'Parts per page', spWhole:'Whole page first', gutterMode:'Gap colour', cfgName:'Save as', zipLayout:'ZIP layout', xRot:'Landscape rotation', xThumb:'Cover thumbnail', bkFontFile:'Your own font', bkStroke:'Text darkness', bkImg:'Pictures', bkThr:'XTC cutoff', bkCovPort:'Keep cover upright', bkCovText:'Title page if no cover', bkCovAuto:'Auto levels', bkCovInv:'Negative', bkPdfTrim:'Trim white margins', ppRot:'Turn wide figures sideways', ppMath:'Formulas', ppCap:'Captions'};
   let texts = [];
   function retext(el, s){
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest('small,option,select,button,.wsI') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
@@ -4908,7 +5234,30 @@ setInterval(edIOShow, 2000);
     }
     return out;
   }
-  function pane(box, key){ const p = document.createElement('div'); p.className = 'wsPane'; p.dataset.pane = key; box.appendChild(p); return p; }
+  function pane(box, key){
+    const p = document.createElement('div'); p.className = 'wsPane'; p.dataset.pane = key;
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'wsPh'; h.setAttribute('aria-expanded', 'false');
+    h.innerHTML = '<span class="num"></span><span class="stitle">' + L[key] + '</span><span class="chev" aria-hidden="true"></span>'; p.appendChild(h);
+    box.appendChild(p); return p;
+  }
+  function addNext(box, order){
+    order.forEach((k, i) => {
+      if(i === order.length - 1) return;
+      const p = $('.wsPane[data-pane="' + k + '"]', box); if(!p) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'wsNext btn2'; b.textContent = 'Next step \u203A'; p.appendChild(b);
+    });
+  }
+  document.addEventListener('click', e => {
+    const h = e.target.closest && e.target.closest('.wsPh'), n = e.target.closest && e.target.closest('.wsNext');
+    if(h){
+      const p = h.parentElement, box = p.parentElement;
+      if(p.classList.contains('wsOpen')){ p.classList.remove('wsOpen'); h.setAttribute('aria-expanded', 'false'); }
+      else if(box._pick) box._pick(p.dataset.pane);
+    } else if(n){
+      const p = n.parentElement, box = p.parentElement, ps = $$('.wsPane', box).filter(x => !x.classList.contains('wsEmpty')), nx = ps[ps.indexOf(p) + 1];
+      if(nx && box._pick) box._pick(nx.dataset.pane);
+    }
+  });
   function group(p, title, nodes, helpSel){
     nodes = nodes.filter(Boolean); if(!nodes.length) return null;
     const g = document.createElement('div'); g.className = 'wsGrp';
@@ -4926,9 +5275,9 @@ setInterval(edIOShow, 2000);
     function pick(t, scroll){
       if(!$('.wsPane[data-pane="' + t + '"]', box) || ($('[data-t="' + t + '"]', bar) || {}).hidden) t = order[0];
       hide(); box.dataset.tab = t; box.dataset.last = t; box.classList.remove('wsSearching'); inp.value = ''; msg.textContent = ''; $$('.srcHide', box).forEach(e => e.classList.remove('srcHide'));
-      $$('.wsPane', box).forEach(p => p.classList.toggle('wsOn', p.dataset.pane === t));
+      $$('.wsPane', box).forEach(p => { const on = p.dataset.pane === t; p.classList.toggle('wsOn', on); p.classList.toggle('wsOpen', on); const ph = $(':scope > .wsPh', p); if(ph) ph.setAttribute('aria-expanded', on ? 'true' : 'false'); });
       $$('button', bar).forEach(b => { const on = b.dataset.t === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      if(scroll !== false) try{ box.scrollTop = 0; }catch(e){}
+      if(scroll !== false){ const pn = $('.wsPane[data-pane="' + t + '"]', box); try{ if(root.dataset.ui !== 'new' && pn) pn.scrollIntoView({block: 'start', behavior: 'smooth'}); else box.scrollTop = 0; }catch(e){} }
       refresh();
     }
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if(b) pick(b.dataset.t); });
@@ -4943,7 +5292,7 @@ setInterval(edIOShow, 2000);
       if(!q){ pick(box.dataset.last, false); return; }
       box.dataset.tab = 'all'; box.classList.add('wsSearching'); let hits = 0;
       for(const p of $$('.wsPane', box)){
-        if(p.dataset.pane === 'files' || p.dataset.pane === 'convert' && !$('.wsGrp', p)){ p.classList.add('srcHide'); continue; }
+        if(p.dataset.pane === 'files' || p.dataset.pane === 'rec' || p.dataset.pane === 'convert' && !$('.wsGrp', p)){ p.classList.add('srcHide'); continue; }
         let any = false;
         for(const g of $$(':scope > .wsGrp, :scope > .step', p)){
           const isG = g.classList.contains('wsGrp'), tm = isG && $('.wsGt', g).textContent.toLowerCase().includes(q), units = isG ? Array.from($('.wsGb', g).children) : [g]; let gh = 0;
@@ -4967,13 +5316,136 @@ setInterval(edIOShow, 2000);
       g.classList.toggle('wsEmpty', !any);
     }
     const pp = $('#bkPaper'), pb = $('#bkRight .wsTabs [data-t=papers]');
-    if(pp && pb){ pb.hidden = pp.hidden; const bx = $('#bkRight'); if(pp.hidden && bx.dataset.last === 'papers' && bx._pick) bx._pick('reader', false); }
+    if(pp && pb){ pb.hidden = pp.hidden; const pn = pp.closest('.wsPane'); if(pn) pn.classList.toggle('wsEmpty', pp.hidden); const bx = $('#bkRight'); if(pp.hidden && bx.dataset.last === 'papers' && bx._pick) bx._pick('reader', false); }
   }
+
+  /* ---------- Recommended page: a settings guide for the chosen reader, with "Use as presets" ---------- */
+  const RG = {
+    A:{n:'Micro eReader', who:'Xteink X4 / X4 Pro and X3, Boox Picco, Metalio E Ink 4 and 4 Plus, Eegoread A4, and other screens under 5 in',
+       why:'A small screen with few pixels and 4 greys. It gains the most from careful cutting, sharpening and pre-darkened tones, and it needs small files.',
+       grp:'2', ratio:'0.85', sharp:'0.6', contrast:1, auto:1, gamma:'1.5', moire:'0.35', qual:'80', keep:0, strip:1,
+       tips:['Xteink: XTC is black and white and small. XTCH keeps 4 greys for smoother shading, in a bigger file.','Wide panels? Tick Mixed under screen orientation as well.','Xteink dither: Floyd-Steinberg suits shaded art, Atkinson is crisper for line art.','Boox Picco, Metalio and Eegoread list EPUB (and TXT) as their comic-capable formats, so they get EPUB here. Try one short sample first to check that picture pages show.','Big volumes: use Split into parts (about 150 screens per file) if the reader runs out of memory.']},
+    B:{n:'6 in sharp mono', who:'Kindle 6 in and Paperwhite, Kobo Clara BW, Boox Go 6, PocketBook Verse Pro',
+       why:'A sharp 300 ppi screen that is still small. Panels stay readable with up to 3 to a screen, and light sharpening is enough.',
+       grp:'3', ratio:'0.75', sharp:'0.5', contrast:1, auto:0, gamma:'1.25', moire:'0', qual:'80', keep:0, strip:1,
+       tips:['Kindles open EPUB best. Kobo, Boox and PocketBook open CBZ directly.','Faded or yellowed scans: turn on Auto-levels.']},
+    C:{n:'7 to 8 in sharp mono', who:'Kindle Oasis, Kobo Libra 2, Kobo Sage, PocketBook Era',
+       why:'Sharp and bigger, so more panels fit on a screen and little sharpening is needed.',
+       grp:'4', ratio:'0.7', sharp:'0.3', contrast:1, auto:0, gamma:'1.25', moire:'0', qual:'80', keep:0, strip:1,
+       tips:['Keep panel size is worth trying here if you like pages left at their natural size.','Kindles open EPUB best. Kobo and PocketBook open CBZ directly.']},
+    D:{n:'10 in and larger mono', who:'Kindle Scribe, Kobo Elipsa, Boox Note Air and Tab Ultra, PocketBook InkPad 4 and InkPad X',
+       why:'A big screen shows almost a whole manga page at a readable size, so pages are packed up to 6 panels and kept at their natural size.',
+       grp:'6', ratio:'0.7', sharp:'0', contrast:1, auto:0, gamma:'1.25', moire:'0', qual:'80', keep:1, strip:0,
+       tips:['Pages stay close to whole. If a page looks too small, turn Keep panel size off.','Kindle Scribe opens EPUB best. The others open CBZ directly.']},
+    E:{n:'Low-resolution 6 to 10 in', who:'Older 6 in e-ink, PocketBook Verse / Basic Lux, PocketBook InkPad Lite',
+       why:'Fewer pixels for the screen size, so it behaves like a small screen: more sharpening and darker tones, and a smaller JPEG quality to keep files light.',
+       grp:'3', ratio:'0.8', sharp:'0.5', contrast:1, auto:1, gamma:'1.5', moire:'0.35', qual:'75', keep:0, strip:1,
+       tips:['If fine lines look broken, raise Max panels per screen only after trying Reduce moiré on Strong.']},
+    F:{n:'Colour e-ink', who:'Kindle Colorsoft, Kobo Clara Colour and Libra Colour, Boox Go Color and Tab Ultra C, PocketBook colour models',
+       why:'Colour e-ink is paler and lower in resolution than mono. A light contrast boost helps, and strong sharpening does not.',
+       grp:'3', ratio:'0.75', sharp:'0.5', contrast:1, auto:0, gamma:'1.25', cgamma:'1.15', moire:'0', qual:'80', cqual:'85', keep:0, strip:1, col:1,
+       tips:['Turn colour off for black and white manga. It makes smaller files and sharper lines.','Kindles open EPUB best. Kobo, Boox and PocketBook open CBZ directly.']},
+    G:{n:'Tall phone-shaped e-ink', who:'Boox Palma',
+       why:'A narrow, tall screen. Portrait panels suit it, but more than 3 on a screen looks cramped.',
+       grp:'3', ratio:'0.8', sharp:'0.5', contrast:1, auto:1, gamma:'1.25', moire:'0', qual:'80', keep:0, strip:1,
+       tips:['Webtoon strips fit this screen well, so keep Slice long strips on.']},
+    H:{n:'Phone or tablet screen', who:'Any phone or tablet (backlit colour)',
+       why:'A bright colour screen needs almost none of the e-ink tuning. Keep images natural and files reasonably small.',
+       grp:'4', ratio:'0.7', sharp:'0', contrast:0, auto:0, gamma:'1', cgamma:'1', moire:'0', qual:'80', cqual:'85', keep:0, strip:1, col:1,
+       tips:['OLED phone? Dark mode (black gutters) saves battery and is easy on the eyes. It is left as you have it here.','Phone comic apps with panel-by-panel reading can use CBZ: one image per panel.']}
+  };
+  let recView = '', recUndo = null, recMsg = '';
+  const rEl = id => document.getElementById(id);
+  function recDev(){
+    const sel = rEl('preset'), o = sel.options[sel.selectedIndex], og = o && o.parentElement.tagName === 'OPTGROUP' ? o.parentElement : null, lbl = og ? (og.dataset.en || og.label) : '';
+    const name = o && o.value ? (o.dataset.en || o.textContent).replace(/\s*\(.*$/, '').trim() : 'Custom size';
+    const inch = typeof devIn === 'function' ? devIn() : 6, w = o && o.value ? parseInt(o.value) : (+rEl('cw').value || 480), col = o && o.value ? o.dataset.col === 'color' : rEl('colorCol').checked;
+    let g;
+    if(/^Phone/.test(name)) g = 'H'; else if(lbl === 'Micro eReader' || (!(o && o.value) && inch <= 5)) g = 'A'; else if(/Palma/.test(name)) g = 'G'; else if(col) g = 'F';
+    else if(w < 900) g = 'E'; else if(inch >= 9 || /InkPad 4/.test(name)) g = 'D'; else if(inch >= 6.9) g = 'C'; else g = 'B';
+    return {g, name, brand: /^Xteink/.test(name) || (g === 'A' && !(o && o.value)) ? 'x' : /Kindle/.test(name) ? 'k' : /Picco|Metalio|Eegoread/.test(name) ? 'e' : 'c'};
+  }
+  const lv = {'1':'Off','1.25':'Light','1.5':'Medium','1.65':'Medium-strong','1.8':'Strong','1.15':'Light','1.3':'Medium','0':'Off','0.35':'Light','0.6':'Strong'};
+  function recRows(g, dv){
+    const d = RG[g], col = !!d.col, fmt = dv.brand === 'x' ? 'fXtc' : dv.brand === 'k' || dv.brand === 'e' ? 'fEpub' : 'fCbz', fn = {fXtc:'XTC', fEpub:'EPUB', fCbz:'CBZ'}[fmt], R = [];
+    R.push({l:'File type', t:fn + (fmt === 'fXtc' ? ' (XTCH for better greyscale)' : fmt === 'fEpub' ? (dv.brand === 'e' ? (/Picco/.test(dv.name) ? ' (the safe choice; CBZ and PDF are not listed)' : ' (their firmware reads EPUB, not CBZ)') : ' (Kindles read EPUB best)') : ' (EPUB also works)'), set:{fX:false, fXtc:fmt === 'fXtc', fEpub:fmt === 'fEpub', fCbz:fmt === 'fCbz', fPanelImg:false, fPdf:false}});
+    R.push({l:'Colour', t:col ? 'Colour' : 'Black and white', set:{colorBw:!col, colorCol:col}});
+    R.push({l:'Screen orientation', t:'Portrait' + (g === 'A' ? ' (Mixed for wide panels)' : ''), set:{oPort:true, oLand:false, oMix:false}});
+    R.push({l:'Cutting method', t:'Smart panels', set:{modeSmart:true}});
+    R.push({l:'Max panels per screen', t:d.grp, set:{maxGroup:d.grp}});
+    R.push({l:'Minimum scale when packing', t:d.ratio, set:{ratio:d.ratio}});
+    R.push({l:'Sharpen', t:+d.sharp ? 'On, ' + d.sharp : 'Off', set:+d.sharp ? {eSharp:true, sharpAmt:d.sharp} : {eSharp:false}});
+    R.push({l:'E-ink contrast', t:d.contrast ? 'On' : 'Off', set:{eContrast:!!d.contrast}});
+    R.push(d.auto ? {l:'Auto-levels', t:'On', set:{eAuto:true}} : {l:'Auto-levels', t:'Your choice (on for faded scans)'});
+    R.push({l:'Darken midtones', t:lv[d.gamma] + (d.cgamma ? ' (colour: ' + lv[d.cgamma] + ')' : ''), set:Object.assign({gamma:d.gamma}, d.cgamma ? {cGamma:d.cgamma} : {})});
+    R.push({l:'Reduce screentone moiré', t:lv[d.moire], set:{moire:d.moire}});
+    R.push(d.qual && dv.brand !== 'x' ? {l:'JPEG quality', t:d.qual + (d.cqual ? ' (colour: ' + d.cqual + ')' : ''), set:Object.assign({qual:d.qual}, d.cqual ? {cQual:d.cqual} : {})} : {l:'JPEG quality', t:'Not used (XTC and XTCH are not JPEG)'});
+    R.push(g === 'H' ? {l:'Dark mode (black gutters)', t:'Optional on OLED'} : {l:'Dark mode (black gutters)', t:'Off', set:{blackBg:false}});
+    R.push({l:'Keep panel size', t:d.keep ? 'On' : 'Off', set:{keepSize:!!d.keep}});
+    R.push({l:'Slice long strips', t:d.strip ? 'On' : 'Off', set:{stripOn:!!d.strip}});
+    R.push({l:'Split into parts', t:dv.brand === 'x' ? 'Off, or about 150 screens per file for big volumes' : 'Off unless the reader runs out of memory'});
+    return R;
+  }
+  function recSame(id, v){
+    const e = rEl(id); if(!e) return true;
+    if(e.type === 'checkbox' || e.type === 'radio') return e.checked === !!v;
+    const a = parseFloat(e.value), b = parseFloat(v); return isFinite(a) && isFinite(b) ? Math.abs(a - b) < 1e-6 : String(e.value) === String(v);
+  }
+  function recSet(id, v){
+    const e = rEl(id); if(!e) return;
+    if(e.type === 'radio'){ if(v){ e.checked = true; e.dispatchEvent(new Event('change', {bubbles:true})); } return; }
+    if(e.type === 'checkbox'){ if(e.checked !== !!v){ e.checked = !!v; e.dispatchEvent(new Event('change', {bubbles:true})); } return; }
+    if(e.tagName === 'SELECT' && !Array.from(e.options).some(o => o.value === String(v))) return;
+    if(String(e.value) !== String(v)){ e.value = v; e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); }
+  }
+  function recAfter(){
+    try{ if(typeof syncOutputs === 'function') syncOutputs(); if(typeof pkSync === 'function') pkSync(); if(typeof updateGo === 'function') updateGo(); if(typeof lastSave === 'function') lastSave(); }catch(e){}
+  }
+  function recApply(g){
+    const rows = recRows(g, recDev()), snap = {};
+    rows.forEach(r => r.set && Object.keys(r.set).forEach(id => { const e = rEl(id); if(e) snap[id] = (e.type === 'checkbox' || e.type === 'radio') ? e.checked : e.value; }));
+    recUndo = snap;
+    let n = 0; rows.forEach(r => { if(r.set){ n++; Object.keys(r.set).forEach(id => recSet(id, r.set[id])); } });
+    recAfter(); recMsg = 'Done. ' + n + ' settings now follow the ' + RG[g].n + ' guide. Everything else is unchanged.'; recRender();
+  }
+  function recBack(){
+    if(!recUndo) return; Object.keys(recUndo).forEach(id => recSet(id, recUndo[id])); recUndo = null; recAfter(); recMsg = 'Put your settings back the way they were.'; recRender();
+  }
+  const rEsc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function recRender(){
+    const box = rEl('recBox'); if(!box) return;
+    const dv = recDev(), g = recView || dv.g, d = RG[g], rows = recRows(g, dv);
+    let ok = 0, tot = 0; rows.forEach(r => { if(r.set){ tot++; if(Object.keys(r.set).every(id => recSame(id, r.set[id]))) ok++; } });
+    box.innerHTML =
+      '<div class="recDisc"><b>Just suggestions</b>These are friendly starting points based on your reader&rsquo;s screen, not rules. Every manga is drawn and scanned differently, and everyone likes their pages a little differently, so please try a few settings and keep whatever looks best to you.</div>' +
+      '<div class="recHead"><b>' + rEsc(dv.name) + '</b><span class="recTag">Group ' + dv.g + ': ' + rEsc(RG[dv.g].n) + '</span></div>' +
+      (recView && recView !== dv.g ? '<div class="recAlt">Showing the guide for group ' + g + ': ' + rEsc(d.n) + '. Your reader is in group ' + dv.g + '.</div>' : '') +
+      '<p class="recWhy">' + rEsc(d.why) + ' <small>Covers: ' + rEsc(d.who) + '.</small></p>' +
+      '<div class="recAct"><button type="button" data-rec="apply">Use as presets</button><button type="button" class="btn2" data-rec="undo"' + (recUndo ? '' : ' hidden') + '>Undo</button><small class="recCount">' + ok + ' of ' + tot + ' already match</small></div>' +
+      (recMsg ? '<small class="recMsg" role="status">' + rEsc(recMsg) + '</small>' : '') +
+      '<div class="recTbl" role="table"><div class="h">Setting</div><div class="h">Recommended</div><div class="h">You</div>' +
+      rows.map(r => { const m = r.set ? Object.keys(r.set).every(id => recSame(id, r.set[id])) : null; return '<div>' + rEsc(r.l) + '</div><div><b>' + rEsc(r.t) + '</b></div><div class="' + (m === true ? 'recOk' : 'recNo') + '">' + (m === true ? '✓' : m === false ? 'differs' : 'your call') + '</div>'; }).join('') + '</div>' +
+      (d.tips.length ? '<ul class="recTips">' + d.tips.map(t => '<li>' + rEsc(t) + '</li>').join('') + '</ul>' : '') +
+      '<small class="recNote">Reading direction, file names and metadata are never changed.</small>';
+  }
+  function recBuild(p){
+    const g = document.createElement('div'); g.className = 'wsGrp'; const h = document.createElement('div'); h.className = 'wsGh'; const t = document.createElement('h3'); t.className = 'wsGt'; t.textContent = 'Recommended for your reader'; h.appendChild(t); g.appendChild(h);
+    const b = document.createElement('div'); b.className = 'wsGb'; const bx = document.createElement('div'); bx.id = 'recBox'; b.appendChild(bx); g.appendChild(b); p.appendChild(g); recRender();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('#recBox [data-rec], #recBox [data-rg]'); if(!a) return;
+    if(a.dataset.rec === 'apply') recApply(recView || recDev().g);
+    else if(a.dataset.rec === 'undo') recBack();
+    else if('rg' in a.dataset){ recView = a.dataset.rg; recMsg = ''; recRender(); }
+  });
+  let recT = 0; const recSoon = e => { if(e && e.target && e.target.closest && e.target.closest('#recBox')) return; clearTimeout(recT); recT = setTimeout(() => { if(e && e.target && (e.target.id === 'preset' || e.target.id === 'cw' || e.target.id === 'cin')){ recMsg = ''; } recRender(); }, 80); };
+  document.addEventListener('change', recSoon, true); document.addEventListener('input', recSoon, true);
   function buildComics(){
     const box = $('#cvRight'); if(!box) return;
-    const order = ['files', 'reader', 'output', 'cut', 'image', 'info'], pick = tabs(box, order), P = {};
+    const order = ['files', 'reader', 'rec', 'output', 'cut', 'image', 'info'], pick = tabs(box, order), P = {};
     order.forEach(k => P[k] = pane(box, k));
     mv($('#stFiles'), P.files);
+    recBuild(P.rec);
     group(P.reader, 'Your reader', $$('#stDevice .stBody > *'), '#stDevice');
     group(P.reader, 'Screen shapes', [$('#shapeBox'), $('#mixRow'), lab('keepCover')]);
     const sb = $('#stOutput .stBody'), ch = Array.from(sb.children);
@@ -4985,13 +5457,14 @@ setInterval(edIOShow, 2000);
     group(P.image, 'Preview quality', [$('#qpBox')], '#secQuality');
     group(P.image, 'Enhance', [lab('eSharp'), row('sharpAmt'), lab('eContrast'), lab('eAuto')]);
     group(P.image, 'Tone and quality', [$('#bwQ'), $('#colorQ')]);
+    group(P.info, 'Downloads', [$('#dlZip'), $('#links')]);
     group(P.info, 'Saved presets', $$('#cfgBox .secBody > *'), '#cfgBox');
     group(P.info, 'File names', [lab('nmShape'), lab('mRename'), $('#orderRow'), $('#orderNote')]);
     group(P.info, 'Metadata', $$('#metaBox .secBody > *'), '#metaBox');
     group(P.info, 'Delivery', $$('#secDelivery .secBody > *'), '#secDelivery');
     const est = $('#estBox'); group(P.info, 'Before you convert', [lab('saveEditsWith'), est && est.previousElementSibling, est]);
     ['#stDevice', '#stOutput', '#stPanels', '.moreH', '.moreSearch', '#secOutMore', '#secPanelSet', '#secQuality', '#metaBox', '#secDelivery', '#cfgBox'].forEach(s => shell('#cvRight > ' + s));
-    pick(order[0], false);
+    addNext(box, order); pick(order[0], false);
   }
   function buildBooks(){
     const box = $('#bkRight'); if(!box) return;
@@ -5004,11 +5477,11 @@ setInterval(edIOShow, 2000);
     if(P.pics.firstChild && pdf) P.pics.insertBefore(P.pics.lastChild, P.pics.firstChild);
     mv($('#bkMetaSec'), P.convert); mv($('#bkRun'), P.convert);
     shell('#bkRight > #bkLayout');
-    pick(order[0], false);
+    addNext(box, order); pick(order[0], false);
   }
   function build(){ if(boxes.length) return; buildComics(); buildBooks(); addInfo(); refresh(); clearInterval(timer); timer = setInterval(refresh, 900); }
   function teardown(){ clearInterval(timer); undo(); }
-  const sync = () => { if(root.dataset.ui === 'new') build(); else teardown(); };
+  const sync = () => build();
   new MutationObserver(sync).observe(root, {attributes: true, attributeFilter: ['data-ui']});
   document.addEventListener('change', () => setTimeout(refresh, 60), true);
   document.addEventListener('click', () => setTimeout(refresh, 120), true);
@@ -5046,7 +5519,7 @@ setInterval(edIOShow, 2000);
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-11-24a', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-03a', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -5059,7 +5532,7 @@ window.__wnShow = () => { if(window.__wnPending && !document.querySelector('dial
 setTimeout(window.__wnShow, 600);
 
 /* ---------- device: remember last, profiles, direction test, size estimate ---------- */
-const LASTK = 'bcc_last', LAST_C = ['splitTall', 'eSharp', 'eContrast', 'parOn', 'fPanelImg', 'keepSize', 'blackBg', 'saveEditsWith', 'fX', 'fXtc', 'fEpub', 'fCbz', 'fPdf', 'oPort', 'oLand', 'oMix', 'nmShape', 'mRename', 'keepCover'], LAST_V = ['panelMinW', 'mOrd1', 'mOrd2', 'mOrd3', 'mOrd4', 'pkGrid', 'rotAuto', 'cSat', 'cGamma', 'cQual', 'xRot', 'splitParts', 'zipLayout', 'cin'];
+const LASTK = 'bcc_last', LAST_C = ['stripOn', 'splitTall', 'eSharp', 'eContrast', 'parOn', 'fPanelImg', 'keepSize', 'blackBg', 'saveEditsWith', 'fX', 'fXtc', 'fEpub', 'fCbz', 'fPdf', 'oPort', 'oLand', 'oMix', 'nmShape', 'mRename', 'keepCover'], LAST_V = ['panelMinW', 'mOrd1', 'mOrd2', 'mOrd3', 'mOrd4', 'pkGrid', 'rotAuto', 'cSat', 'cGamma', 'cQual', 'xRot', 'splitParts', 'zipLayout', 'cin'];
 function devIn(){ const o = $('preset').options[$('preset').selectedIndex]; return parseFloat(o && o.dataset.in) || parseFloat($('cin').value) || 6; }
 function grpUpdate(keep){   // screens over 5 inches may share up to 6 panels; smaller ones stay at 3
   const big = devIn() > 5, sel = $('maxGroup'), cur = keep || sel.value, vals = big ? [6, 5, 4, 3, 2, 1] : [3, 2, 1];
@@ -5849,7 +6322,7 @@ document.addEventListener('input', updateSummaries); document.addEventListener('
 const _edCT = edCountText; edCountText = function(){ _edCT(); updateSummaries(); };
 
 /* ---------- saved presets ---------- */
-const CFG_SKIP = new Set(['qpColor', 'cgBlur', 'cgBlurAmt', 'cutBlur', 'cutBlurAmt', 'pgBlur', 'pgBlurAmt', 'cutFile', 'cutNum', 'cgFile', 'cgKind', 'edBlur', 'edBlurAmt', 'rvBlur', 'rvBlurAmt', 'qpPage', 'qpView', 'cfgFile', 'rvFile', 'devProf', 'pgFile', 'file', 'pick', 'consent', 'cfgName', 'cfgList', 'edPage', 'edFile', 'edLock', 'edSens', 'edShow', 'edView', 'edMode', 'edMin', 'edMax', 'edKGroup', 'edKBig', 'edKTall', 'edKBusy', 'edKOv', 'mTitle', 'mAuthor', 'mSeries', 'mVol', 'mPub', 'mYear', 'mLang', 'mDesc']);
+const CFG_SKIP = new Set(['qpColor', 'cgBlur', 'cgBlurAmt', 'cutBlur', 'cutBlurAmt', 'pgBlur', 'pgBlurAmt', 'cutFile', 'cutNum', 'cgFile', 'cgKind', 'edBlur', 'edBlurAmt', 'rvBlur', 'rvBlurAmt', 'qpPage', 'qpView', 'cfgFile', 'rvFile', 'devProf', 'pgFile', 'file', 'pick', 'consent', 'cfgName', 'cfgList', 'edPage', 'edFile', 'edLock', 'edSens', 'edShow', 'edView', 'edMode', 'edMin', 'edMax', 'edKGroup', 'edKBig', 'edKTall', 'edKBusy', 'edKOv', 'mTitle', 'mAuthor', 'mSeries', 'mVol', 'mPub', 'mYear', 'mLang', 'mDesc', 'cfgCode', 'zipName', 'langSel']);
 const cfgControls = () => Array.from(document.querySelectorAll('input[id],select[id],textarea[id]')).filter(e => e.type !== 'file' && !CFG_SKIP.has(e.id) && !/^bm[TV]\d+$/.test(e.id));
 const cfgGet = () => { try{ return JSON.parse(localStorage.getItem('bcc_presets') || '{}'); }catch(e){ return {}; } };
 const cfgPut = o => { try{ localStorage.setItem('bcc_presets', JSON.stringify(o)); return true; }catch(e){ return false; } };
@@ -7124,7 +7597,8 @@ function fitBooks(){
   document.querySelectorAll('.bkLayout').forEach(L => {
     if(L.closest('[hidden]')) return;
     if(innerWidth <= 720){ L.style.removeProperty('--bkH'); return; }
-    L.style.setProperty('--bkH', Math.max(540, innerHeight - (L.getBoundingClientRect().top + scrollY) - 16) + 'px');
+    const dk = document.documentElement.dataset.ui !== 'new' && L.closest('#pgComics') ? 96 : 0;
+    L.style.setProperty('--bkH', Math.max(500, innerHeight - (L.getBoundingClientRect().top + scrollY) - 16 - dk) + 'px');
   });
 }
 addEventListener('resize', fitBooks);
@@ -7338,6 +7812,131 @@ window.__cv = {build, cv};
   }
   document.querySelectorAll('input[type=number]').forEach(enhance);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType === 1){ if(n.matches && n.matches('input[type=number]')) enhance(n); else if(n.querySelectorAll) n.querySelectorAll('input[type=number]').forEach(enhance); } }))).observe(document.body, {childList: true, subtree: true});
+})();
+
+(function(){   // share settings as a short code
+  const msg = t => { $('cfgCodeMsg').textContent = t; };
+  const b64 = u8 => { let s = ''; for(let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64 = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while(t.length % 4) t += '='; const s = atob(t), u = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  const pipe = async (u8, S) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(S)).arrayBuffer());
+  const defOf = el => el.type === 'checkbox' || el.type === 'radio' ? el.defaultChecked : el.tagName === 'SELECT' ? ((el.querySelector('option[selected]') || el.options[0] || {}).value) : el.defaultValue;
+  const valOf = el => el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
+  const ctl = () => cfgControls().filter(e => e.id !== 'preset');
+  const pre = $('preset'), preDef = Math.max(0, Array.from(pre.options).findIndex(o => o.defaultSelected));
+  async function make(){
+    const s = {}; ctl().forEach(el => { if(valOf(el) !== defOf(el)) s[el.id] = valOf(el); });
+    if(pre.selectedIndex !== preDef) s.__preset = pre.selectedIndex;
+    const d = document.querySelector('input[name=dir]:checked'); if(d && d.value !== 'rtl') s.__dir = d.value;
+    const raw = new TextEncoder().encode(JSON.stringify({v: 1, s}));
+    if(window.CompressionStream) return 'BC1z.' + b64(await pipe(raw, new CompressionStream('deflate-raw')));
+    return 'BC1r.' + b64(raw);
+  }
+  async function read(code){
+    const m = /^BC1([zr])\.([A-Za-z0-9_-]+)$/.exec(code.trim().replace(/\s+/g, ''));
+    if(!m) throw 0;
+    let u = unb64(m[2]); if(m[1] === 'z'){ if(!window.DecompressionStream) throw 1; u = await pipe(u, new DecompressionStream('deflate-raw')); }
+    if(u.length > 60000) throw 0;
+    const o = JSON.parse(new TextDecoder().decode(u)); if(!o || o.v !== 1 || typeof o.s !== 'object') throw 0; return o.s;
+  }
+  function put(el, v){
+    if(el.type === 'radio'){ if(v && !el.checked){ el.checked = true; el.dispatchEvent(new Event('change', {bubbles: true})); } return; }
+    if(el.type === 'checkbox'){ if(el.checked !== !!v){ el.checked = !!v; el.dispatchEvent(new Event('change', {bubbles: true})); } return; }
+    v = String(v); if(el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === v)) return;
+    if(el.value !== v){ el.value = v; el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); }
+  }
+  async function use(code){
+    const s = await read(code);
+    const i = Number.isInteger(s.__preset) && s.__preset >= 0 && s.__preset < pre.options.length ? s.__preset : preDef;
+    if(pre.selectedIndex !== i){ pre.selectedIndex = i; pre.dispatchEvent(new Event('change', {bubbles: true})); }
+    let n = 0; ctl().forEach(el => { const k = el.id in s ? s[el.id] : defOf(el); if(valOf(el) !== k){ n++; } put(el, k); });
+    const r = document.querySelector('input[name=dir][value="' + (s.__dir || 'rtl') + '"]'); if(r && !r.checked){ r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }
+    try{ syncOutputs(); updateGo(); if(typeof lastSave === 'function') lastSave(); }catch(e){}
+    return n;
+  }
+  $('cfgCopy').addEventListener('click', async () => {
+    try{
+      const c = await make(); $('cfgCode').value = c;
+      try{ await navigator.clipboard.writeText(c); msg('Code copied. Paste it anywhere to share.'); }
+      catch(e){ $('cfgCode').select(); document.execCommand && document.execCommand('copy'); msg('Code ready. Copy it from the box.'); }
+    }catch(e){ msg('Could not make a code in this browser.'); }
+  });
+  $('cfgUse').addEventListener('click', async () => {
+    const c = $('cfgCode').value; if(!c.trim()){ msg('Paste a code first.'); return; }
+    try{ const n = await use(c); msg('Done. Your settings now match the code.'); }
+    catch(e){ msg(e === 1 ? 'This browser cannot read that code.' : 'That does not look like a settings code.'); }
+  });
+  window.__share = {make, use};
+})();
+
+(function(){   // interface language: swaps visible labels, falls back to English for anything not translated
+  const LN = ['en', 'es', 'pt', 'fr', 'ja'], ROWS = [["Classic look","Vista clásica","Visual clássico","Vue classique","クラシック表示"],["Desktop mode","Modo escritorio","Modo desktop","Mode bureau","デスクトップモード"],["Theme: Auto","Tema: Auto","Tema: Auto","Thème : Auto","テーマ: 自動"],["Theme: Light","Tema: Claro","Tema: Claro","Thème : Clair","テーマ: ライト"],["Theme: Dark","Tema: Oscuro","Tema: Escuro","Thème : Sombre","テーマ: ダーク"],["☕ Buy me a coffee","☕ Invítame un café","☕ Me pague um café","☕ Offrez-moi un café","☕ コーヒーをおごる"],["How to use","Cómo se usa","Como usar","Mode d'emploi","使い方"],["Tips and fixes","Consejos y soluciones","Dicas e soluções","Astuces et dépannage","ヒントと対処法"],["What's new","Novedades","Novidades","Nouveautés","新機能"],["Comics and manga","Cómics y manga","Quadrinhos e mangá","BD et manga","コミック・マンガ"],["Books","Libros","Livros","Livres","本"],["Scientific papers","Artículos científicos","Artigos científicos","Articles scientifiques","学術論文"],["Experimental","Experimental","Experimental","Expérimental","試験的"],["Hide preview","Ocultar vista previa","Ocultar prévia","Masquer l'aperçu","プレビューを隠す"],["Show preview","Mostrar vista previa","Mostrar prévia","Afficher l'aperçu","プレビューを表示"],["← Back","← Atrás","← Voltar","← Retour","← 戻る"],["Next →","Siguiente →","Próximo →","Suivant →","次へ →"],["No preview yet","Aún sin vista previa","Ainda sem prévia","Pas encore d'aperçu","まだプレビューはありません"],["Preview options","Opciones de vista previa","Opções de prévia","Options d'aperçu","プレビュー設定"],["Start at page","Empezar en la página","Começar na página","Commencer à la page","開始ページ"],["Portrait","Vertical","Retrato","Portrait","縦向き"],["Landscape","Horizontal","Paisagem","Paysage","横向き"],["Mixed","Mixto","Misto","Mixte","混在"],["Refresh preview","Actualizar vista previa","Atualizar prévia","Actualiser l'aperçu","プレビューを更新"],["Files","Archivos","Arquivos","Fichiers","ファイル"],["Reader","Lector","Leitor","Liseuse","リーダー"],["Recommended","Recomendado","Recomendado","Recommandé","おすすめ"],["Output","Salida","Saída","Sortie","出力"],["Panels","Viñetas","Quadros","Cases","コマ"],["Image","Imagen","Imagem","Image","画像"],["Export","Exportar","Exportar","Exporter","書き出し"],["Choose your reader","Elige tu lector","Escolha seu leitor","Choisissez votre liseuse","リーダーを選ぶ"],["Test direction on my page","Probar la dirección en mi página","Testar a direção na minha página","Tester le sens sur ma page","自分のページで読む向きを試す"],["Reading direction","Dirección de lectura","Direção de leitura","Sens de lecture","読む向き"],["Screen preset","Ajuste de pantalla","Predefinição de tela","Préréglage d'écran","画面プリセット"],["Choose what to make","Elige qué crear","Escolha o que criar","Choisissez quoi créer","作成する形式を選ぶ"],["Colour or black and white","Color o blanco y negro","Cor ou preto e branco","Couleur ou noir et blanc","カラーか白黒か"],["Split into parts","Dividir en partes","Dividir em partes","Diviser en parties","分割する"],["Look of the pages","Aspecto de las páginas","Aparência das páginas","Aspect des pages","ページの見た目"],["File names","Nombres de archivo","Nomes de arquivo","Noms de fichier","ファイル名"],["Before you convert","Antes de convertir","Antes de converter","Avant de convertir","変換の前に"],["Smart panels","Viñetas inteligentes","Quadros inteligentes","Cases intelligentes","スマートコマ"],["Smart halves and thirds","Mitades y tercios inteligentes","Metades e terços inteligentes","Moitiés et tiers intelligents","スマート2分割・3分割"],["Simple page split","División simple de página","Divisão simples de página","Découpe simple de page","シンプルなページ分割"],["Review all pages (grid)","Revisar todas las páginas (cuadrícula)","Revisar todas as páginas (grade)","Revoir toutes les pages (grille)","全ページを確認(グリッド)"],["Spoiler blur","Difuminar spoilers","Desfocar spoilers","Flouter les spoilers","ネタバレぼかし"],["More options","Más opciones","Mais opções","Plus d'options","その他のオプション"],["All optional. The defaults work well.","Todo es opcional. Los valores por defecto funcionan bien.","Tudo é opcional. Os padrões funcionam bem.","Tout est facultatif. Les réglages par défaut conviennent bien.","すべて任意です。初期設定で十分使えます。"],["Expand all","Expandir todo","Expandir tudo","Tout développer","すべて開く"],["Collapse all","Contraer todo","Recolher tudo","Tout réduire","すべて閉じる"],["Detection","Detección","Detecção","Détection","検出"],["Long strips (webtoons)","Tiras largas (webtoons)","Tiras longas (webtoons)","Longues bandes (webtoons)","長いストリップ(ウェブトゥーン)"],["Image quality","Calidad de imagen","Qualidade da imagem","Qualité d'image","画質"],["Metadata","Metadatos","Metadados","Métadonnées","メタデータ"],["Choose cover page","Elegir portada","Escolher capa","Choisir la couverture","表紙ページを選ぶ"],["More fields","Más campos","Mais campos","Plus de champs","その他の項目"],["Parallel processing","Procesamiento en paralelo","Processamento paralelo","Traitement parallèle","並列処理"],["Saved presets","Ajustes guardados","Predefinições salvas","Préréglages enregistrés","保存したプリセット"],["Import","Importar","Importar","Importer","読み込み"],["Add your comics","Añade tus cómics","Adicione seus quadrinhos","Ajoutez vos BD","コミックを追加"],["Drop files here, or click to browse","Suelta los archivos aquí o haz clic para buscar","Solte os arquivos aqui ou clique para procurar","Déposez les fichiers ici ou cliquez pour parcourir","ここにファイルをドロップ、またはクリックして選択"],["Clear all","Borrar todo","Limpar tudo","Tout effacer","すべてクリア"],["Save edits file","Guardar archivo de ediciones","Salvar arquivo de edições","Enregistrer le fichier de modifications","編集ファイルを保存"],["Load edits file","Cargar archivo de ediciones","Carregar arquivo de edições","Charger le fichier de modifications","編集ファイルを読み込む"],["Forget saved edits","Olvidar ediciones guardadas","Esquecer edições salvas","Oublier les modifications enregistrées","保存した編集を削除"],["Pages","Páginas","Páginas","Pages","ページ"],["No zoom","Sin zoom","Sem zoom","Sans zoom","ズームなし"],["Halves","Mitades","Metades","Moitiés","2分割"],["Thirds","Tercios","Terços","Tiers","3分割"],["Preview cuts","Vista previa de cortes","Prévia dos cortes","Aperçu des découpes","カットをプレビュー"],["Find blank pages","Buscar páginas en blanco","Encontrar páginas em branco","Trouver les pages vides","白紙ページを探す"],["File","Archivo","Arquivo","Fichier","ファイル"],["← Earlier","← Anterior","← Anteriores","← Précédent","← 前へ"],["Later →","Siguiente →","Próximo →","Suivant →","次へ →"],["Clear selection","Borrar selección","Limpar seleção","Effacer la sélection","選択を解除"],["Select all","Seleccionar todo","Selecionar tudo","Tout sélectionner","すべて選択"],["Reset this file","Restablecer este archivo","Redefinir este arquivo","Réinitialiser ce fichier","このファイルをリセット"],["Next step ›","Siguiente paso ›","Próximo passo ›","Étape suivante ›","次のステップ ›"],["Your reader","Tu lector","Seu leitor","Votre liseuse","あなたのリーダー"],["Which reader do you have?","¿Qué lector tienes?","Qual leitor você tem?","Quelle liseuse avez-vous ?","お使いのリーダーは?"],["Custom (enter size)","Personalizado (introduce el tamaño)","Personalizado (digite o tamanho)","Personnalisé (saisir la taille)","カスタム(サイズを入力)"],["Micro eReader","Micro lector","Micro leitor","Micro-liseuse","マイクロ電子書籍リーダー"],["Phone, tablet and other","Teléfono, tableta y otros","Celular, tablet e outros","Téléphone, tablette et autres","スマホ・タブレット・その他"],["Phone or tablet screen","Pantalla de teléfono o tableta","Tela de celular ou tablet","Écran de téléphone ou tablette","スマホ/タブレット画面"],["Older 6\" e-ink","E-ink antiguo de 6\"","E-ink antigo de 6\"","Ancien e-ink 6\"","旧型6インチE Ink"],["Custom","Personalizado","Personalizado","Personnalisé","カスタム"],["Diagonal","Diagonal","Diagonal","Diagonale","対角"],["Which way do you read?","¿En qué sentido lees?","Em que sentido você lê?","Dans quel sens lisez-vous ?","読む向きは?"],["Right-to-left (manga)","De derecha a izquierda (manga)","Da direita para a esquerda (mangá)","De droite à gauche (manga)","右から左(マンガ)"],["Left-to-right (western)","De izquierda a derecha (occidental)","Da esquerda para a direita (ocidental)","De gauche à droite (occidental)","左から右(洋書)"],["Screen shapes","Formas de pantalla","Formatos de tela","Formes d'écran","画面の向き"],["Screen orientation","Orientación de pantalla","Orientação da tela","Orientation de l'écran","画面の向き"],["Keep cover in portrait","Mantener la portada en vertical","Manter a capa em retrato","Garder la couverture en portrait","表紙は縦向きのまま"],["Search all settings","Buscar en todos los ajustes","Pesquisar em todas as configurações","Rechercher dans tous les réglages","すべての設定を検索"],["Recommended for your reader","Recomendado para tu lector","Recomendado para seu leitor","Recommandé pour votre liseuse","お使いのリーダーのおすすめ"],["Just suggestions","Solo sugerencias","Apenas sugestões","Simples suggestions","あくまで提案です"],["These are friendly starting points based on your reader’s screen, not rules. Every manga is drawn and scanned differently, and everyone likes their pages a little differently, so please try a few settings and keep whatever looks best to you.","Son puntos de partida amables según la pantalla de tu lector, no reglas. Cada manga se dibuja y se escanea de forma distinta, y a cada persona le gustan las páginas a su manera, así que prueba varios ajustes y quédate con lo que mejor se vea para ti.","São pontos de partida amigáveis, baseados na tela do seu leitor, não regras. Cada mangá é desenhado e escaneado de um jeito, e cada pessoa gosta das páginas de um modo, então experimente alguns ajustes e fique com o que ficar melhor para você.","Ce sont des points de départ amicaux, basés sur l'écran de votre liseuse, pas des règles. Chaque manga est dessiné et numérisé différemment, et chacun aime ses pages à sa façon : essayez plusieurs réglages et gardez celui qui vous plaît le plus.","これはお使いのリーダーの画面をもとにした目安で、決まりではありません。マンガは作品ごとに描き方もスキャンの状態も違い、好みも人それぞれです。いろいろな設定を試して、いちばん見やすいものを選んでください。"],["Use as presets","Usar como ajustes","Usar como predefinições","Utiliser comme préréglages","プリセットとして使う"],["Undo","Deshacer","Desfazer","Annuler","元に戻す"],["Setting","Ajuste","Configuração","Réglage","設定"],["You","Tú","Você","Vous","現在"],["File type","Tipo de archivo","Tipo de arquivo","Type de fichier","ファイル形式"],["differs","difiere","difere","diffère","異なる"],["your call","tú decides","você decide","à vous de voir","お好みで"],["Cutting method","Método de corte","Método de corte","Méthode de découpe","カット方法"],["Max panels per screen","Máx. de viñetas por pantalla","Máx. de quadros por tela","Max. de cases par écran","1画面の最大コマ数"],["Minimum scale when packing","Escala mínima al agrupar","Escala mínima ao agrupar","Échelle minimale au regroupement","まとめる時の最小倍率"],["Sharpen","Nitidez","Nitidez","Netteté","シャープ化"],["E-ink contrast","Contraste e-ink","Contraste e-ink","Contraste e-ink","E Inkコントラスト"],["Auto-levels","Niveles automáticos","Níveis automáticos","Niveaux auto","自動レベル補正"],["Darken midtones","Oscurecer tonos medios","Escurecer meios-tons","Assombrir les tons moyens","中間調を暗く"],["Reduce screentone moiré","Reducir moiré de tramas","Reduzir moiré das retículas","Réduire le moiré des trames","トーンのモアレを軽減"],["JPEG quality","Calidad JPEG","Qualidade JPEG","Qualité JPEG","JPEG画質"],["Dark mode (black gutters)","Modo oscuro (márgenes negros)","Modo escuro (margens pretas)","Mode sombre (marges noires)","ダークモード(黒い余白)"],["Keep panel size","Mantener tamaño de viñeta","Manter tamanho do quadro","Garder la taille des cases","コマの大きさを保つ"],["Slice long strips","Cortar tiras largas","Cortar tiras longas","Découper les longues bandes","長いストリップを分割"],["Colour","Color","Cor","Couleur","カラー"],["Black and white","Blanco y negro","Preto e branco","Noir et blanc","白黒"],["On","Activado","Ligado","Activé","オン"],["Off","Desactivado","Desligado","Désactivé","オフ"],["Light","Ligero","Leve","Léger","弱"],["Medium","Medio","Médio","Moyen","中"],["Strong","Fuerte","Forte","Fort","強"],["Reading direction, file names and metadata are never changed.","La dirección de lectura, los nombres de archivo y los metadatos nunca se modifican.","A direção de leitura, os nomes de arquivo e os metadados nunca são alterados.","Le sens de lecture, les noms de fichier et les métadonnées ne sont jamais modifiés.","読む向き、ファイル名、メタデータは変更されません。"],["I own these files, or have the right to convert them for personal use.","Soy dueño de estos archivos o tengo derecho a convertirlos para uso personal.","Sou dono destes arquivos ou tenho o direito de convertê-los para uso pessoal.","Je possède ces fichiers ou j'ai le droit de les convertir pour un usage personnel.","これらのファイルは自分のものであるか、個人利用のために変換する権利があります。"],["Convert","Convertir","Converter","Convertir","変換"],["Formats","Formatos","Formatos","Formats","形式"],["File types","Tipos de archivo","Tipos de arquivo","Types de fichier","ファイル形式"],["Landscape rotation","Rotación horizontal","Rotação em paisagem","Rotation paysage","横向きの回転"],["Clockwise","Sentido horario","Sentido horário","Sens horaire","時計回り"],["Counter-clockwise","Sentido antihorario","Sentido anti-horário","Sens antihoraire","反時計回り"],["Dither style","Estilo de tramado","Estilo de pontilhado","Style de tramage","ディザの種類"],["Floyd-Steinberg (smooth)","Floyd-Steinberg (suave)","Floyd-Steinberg (suave)","Floyd-Steinberg (doux)","Floyd-Steinberg(なめらか)"],["Atkinson (crisper)","Atkinson (más nítido)","Atkinson (mais nítido)","Atkinson (plus net)","Atkinson(くっきり)"],["Ordered pattern","Patrón ordenado","Padrão ordenado","Motif ordonné","規則パターン"],["None (hard levels)","Ninguno (niveles duros)","Nenhum (níveis duros)","Aucun (niveaux durs)","なし(ハード階調)"],["Scale up narrow panels","Ampliar viñetas estrechas","Ampliar quadros estreitos","Agrandir les cases étroites","細いコマを拡大"],["Never: exact original crop size","Nunca: tamaño de recorte original","Nunca: tamanho original do recorte","Jamais : taille de découpe d'origine","しない: 元の切り抜きサイズ"],["Cover thumbnail","Miniatura de portada","Miniatura da capa","Vignette de couverture","表紙サムネイル"],["Method and review","Método y revisión","Método e revisão","Méthode et vérification","方法と確認"],["Smart panels (recommended)","Viñetas inteligentes (recomendado)","Quadros inteligentes (recomendado)","Cases intelligentes (recommandé)","スマートコマ(おすすめ)"],["Fixed halves or thirds","Mitades o tercios fijos","Metades ou terços fixos","Moitiés ou tiers fixes","固定の2分割・3分割"],["Parts per page","Partes por página","Partes por página","Parties par page","ページあたりの分割数"],["2 (halves)","2 (mitades)","2 (metades)","2 (moitiés)","2(2分割)"],["3 (thirds)","3 (tercios)","3 (terços)","3 (tiers)","3(3分割)"],["Overlap","Solapamiento","Sobreposição","Chevauchement","重なり"],["Whole page first","Página completa primero","Página inteira primeiro","Page entière d'abord","最初にページ全体"],["Gap colour","Color del hueco","Cor do espaço","Couleur de l'espace","余白の色"],["Auto (spot black gutters)","Auto (detecta márgenes negros)","Auto (detecta margens pretas)","Auto (détecte les marges noires)","自動(黒い余白を検出)"],["White gaps only","Solo huecos blancos","Apenas espaços brancos","Espaces blancs uniquement","白い余白のみ"],["Black gaps on every page","Huecos negros en todas las páginas","Espaços pretos em todas as páginas","Espaces noirs sur chaque page","すべてのページで黒い余白"],["Crowded screens","Pantallas saturadas","Telas cheias","Écrans chargés","混み合った画面"],["Auto (looks multi-panel)","Auto (parece de varias viñetas)","Auto (parece ter vários quadros)","Auto (semble multi-cases)","自動(複数コマに見える場合)"],["Always","Siempre","Sempre","Toujours","常に"],["Small","Pequeño","Pequeno","Petit","小"],["Large","Grande","Grande","Grand","大"],["Fit to screen","Ajustar a pantalla","Ajustar à tela","Ajuster à l'écran","画面に合わせる"],["Arrangement","Disposición","Disposição","Disposition","配置"],["Stack (one after another)","Apilar (una tras otra)","Empilhar (uma após a outra)","Empiler (l'une après l'autre)","縦に並べる(順番に)"],["Grid (two columns, reading order)","Cuadrícula (dos columnas, orden de lectura)","Grade (duas colunas, ordem de leitura)","Grille (deux colonnes, ordre de lecture)","グリッド(2列、読む順)"],["Rotate large panels","Girar viñetas grandes","Girar quadros grandes","Pivoter les grandes cases","大きなコマを回転"],["Page look","Aspecto de página","Aparência da página","Aspect de la page","ページの見た目"],["Preview quality","Calidad de vista previa","Qualidade da prévia","Qualité de l'aperçu","プレビュー画質"],["Enhance","Mejorar","Melhorar","Améliorer","補正"],["Sharpen strength","Intensidad de nitidez","Intensidade da nitidez","Intensité de netteté","シャープ化の強さ"],["Tone and quality","Tono y calidad","Tom e qualidade","Tons et qualité","階調と画質"],["Reduce moiré","Reducir moiré","Reduzir moiré","Réduire le moiré","モアレを軽減"],["Colour strength","Intensidad del color","Intensidade da cor","Intensité des couleurs","色の強さ"],["Softer","Más suave","Mais suave","Plus doux","やわらかく"],["As scanned","Tal como se escaneó","Como escaneado","Comme numérisé","スキャンのまま"],["Richer","Más rico","Mais rico","Plus riche","濃いめ"],["Vivid","Vívido","Vívido","Éclatant","鮮やか"],["Downloads","Descargas","Downloads","Téléchargements","ダウンロード"],["ZIP name","Nombre del ZIP","Nome do ZIP","Nom du ZIP","ZIPの名前"],["Preset","Ajuste","Predefinição","Préréglage","プリセット"],["Load","Cargar","Carregar","Charger","読み込む"],["Delete","Eliminar","Excluir","Supprimer","削除"],["Save as","Guardar como","Salvar como","Enregistrer sous","名前を付けて保存"],["Save preset","Guardar ajuste","Salvar predefinição","Enregistrer le préréglage","プリセットを保存"],["Export presets to a file","Exportar ajustes a un archivo","Exportar predefinições para um arquivo","Exporter les préréglages dans un fichier","プリセットをファイルに書き出す"],["Import presets from a file","Importar ajustes desde un archivo","Importar predefinições de um arquivo","Importer des préréglages depuis un fichier","ファイルからプリセットを読み込む"],["Share settings","Compartir ajustes","Compartilhar configurações","Partager les réglages","設定を共有"],["Copy my settings code","Copiar mi código de ajustes","Copiar meu código de configurações","Copier mon code de réglages","自分の設定コードをコピー"],["Use this code","Usar este código","Usar este código","Utiliser ce code","このコードを使う"],["Paste a settings code here","Pega aquí un código de ajustes","Cole aqui um código de configurações","Collez ici un code de réglages","ここに設定コードを貼り付け"],["Code copied. Paste it anywhere to share.","Código copiado. Pégalo donde quieras para compartirlo.","Código copiado. Cole em qualquer lugar para compartilhar.","Code copié. Collez-le où vous voulez pour le partager.","コードをコピーしました。どこにでも貼り付けて共有できます。"],["Done. Your settings now match the code.","Listo. Tus ajustes ahora coinciden con el código.","Pronto. Suas configurações agora seguem o código.","Terminé. Vos réglages correspondent maintenant au code.","完了しました。設定がコードの内容になりました。"],["That does not look like a settings code.","Eso no parece un código de ajustes.","Isso não parece um código de configurações.","Cela ne ressemble pas à un code de réglages.","設定コードではないようです。"],["Paste a code first.","Pega primero un código.","Cole um código primeiro.","Collez d'abord un code.","先にコードを貼り付けてください。"],["Rename from metadata","Renombrar según metadatos","Renomear pelos metadados","Renommer d'après les métadonnées","メタデータから名前を付ける"],["None","Ninguno","Nenhum","Aucun","なし"],["Title","Título","Título","Titre","タイトル"],["Volume","Volumen","Volume","Volume","巻"],["Author","Autor","Autor","Auteur","著者"],["Series","Serie","Série","Série","シリーズ"],["Volume / number","Volumen / número","Volume / número","Volume / numéro","巻 / 番号"],["Publisher","Editorial","Editora","Éditeur","出版社"],["Year","Año","Ano","Année","年"],["Language code","Código de idioma","Código de idioma","Code de langue","言語コード"],["Description","Descripción","Descrição","Description","説明"],["Delivery","Entrega","Entrega","Livraison","出力方法"],["Off (one file)","Desactivado (un archivo)","Desligado (um arquivo)","Désactivé (un fichier)","オフ(1ファイル)"],["All files together","Todos los archivos juntos","Todos os arquivos juntos","Tous les fichiers ensemble","すべてのファイルをまとめる"],["One folder per book","Una carpeta por libro","Uma pasta por livro","Un dossier par livre","本ごとにフォルダ"],["Save my edits with the downloads","Guardar mis ediciones con las descargas","Salvar minhas edições com os downloads","Enregistrer mes modifications avec les téléchargements","ダウンロードと一緒に編集を保存"],["Estimate file size","Estimar tamaño de archivo","Estimar tamanho do arquivo","Estimer la taille du fichier","ファイルサイズを見積もる"],["All pages (grid)","Todas las páginas (cuadrícula)","Todas as páginas (grade)","Toutes les pages (grille)","全ページ(グリッド)"],["Book and chapter","Libro y capítulo","Livro e capítulo","Livre et chapitre","本と章"],["Book","Libro","Livro","Livre","本"],["Jump to chapter","Ir al capítulo","Ir para o capítulo","Aller au chapitre","章へ移動"],["Text","Texto","Texto","Texte","テキスト"],["Pictures","Imágenes","Imagens","Images","画像"],["Cover","Portada","Capa","Couverture","表紙"],["Papers","Artículos","Artigos","Articles","論文"],["Add your books","Añade tus libros","Adicione seus livros","Ajoutez vos livres","本を追加"],["Drop books here, or click to browse","Suelta los libros aquí o haz clic para buscar","Solte os livros aqui ou clique para procurar","Déposez les livres ici ou cliquez pour parcourir","ここに本をドロップ、またはクリックして選択"],["Font","Fuente","Fonte","Police","フォント"],["Font size (pixels)","Tamaño de fuente (píxeles)","Tamanho da fonte (pixels)","Taille de police (pixels)","フォントサイズ(ピクセル)"],["Line spacing","Interlineado","Espaçamento entre linhas","Interligne","行間"],["Weight","Grosor","Peso","Graisse","太さ"],["Normal","Normal","Normal","Normal","標準"],["Bold","Negrita","Negrito","Gras","太字"],["Text darkness","Oscuridad del texto","Escuridão do texto","Intensité du texte","文字の濃さ"],["Darker","Más oscuro","Mais escuro","Plus sombre","濃く"],["Darkest","El más oscuro","O mais escuro","Le plus sombre","いちばん濃く"],["Alignment","Alineación","Alinhamento","Alignement","配置"],["Justified","Justificado","Justificado","Justifié","両端揃え"],["Left","Izquierda","Esquerda","Gauche","左揃え"],["Hyphenation","Separación silábica","Hifenização","Césure","ハイフネーション"],["Margins","Márgenes","Margens","Marges","余白"],["Header and footer","Encabezado y pie","Cabeçalho e rodapé","En-tête et pied de page","ヘッダーとフッター"],["Header","Encabezado","Cabeçalho","En-tête","ヘッダー"],["Footer","Pie de página","Rodapé","Pied de page","フッター"],["Page number","Número de página","Número da página","Numéro de page","ページ番号"],["Cover page","Página de portada","Página de capa","Page de couverture","表紙ページ"],["Brightness","Brillo","Brilho","Luminosité","明るさ"],["Contrast","Contraste","Contraste","Contraste","コントラスト"],["Midtones","Tonos medios","Meios-tons","Tons moyens","中間調"],["Negative","Negativo","Negativo","Négatif","ネガ"],["White","Blanco","Branco","Blanc","白"],["Black","Negro","Preto","Noir","黒"],["Light grey","Gris claro","Cinza claro","Gris clair","明るいグレー"],["Cancel","Cancelar","Cancelar","Annuler","キャンセル"],["What do you want to convert?","¿Qué quieres convertir?","O que você quer converter?","Que voulez-vous convertir ?","何を変換しますか?"],["Manga / Comics","Manga / Cómics","Mangá / Quadrinhos","Manga / BD","マンガ / コミック"],["All pages","Todas las páginas","Todas as páginas","Toutes les pages","すべてのページ"],["Close","Cerrar","Fechar","Fermer","閉じる"],["Done","Listo","Concluído","Terminé","完了"],["Got it","Entendido","Entendi","Compris","OK"],["Take the quick tour","Hacer el recorrido rápido","Fazer o tour rápido","Faire la visite rapide","クイックツアーを見る"],["Getting started","Primeros pasos","Primeiros passos","Pour commencer","はじめに"],["Panel editor","Editor de viñetas","Editor de quadros","Éditeur de cases","コマエディタ"],["All settings","Todos los ajustes","Todas as configurações","Tous les réglages","すべての設定"],["Quick start","Inicio rápido","Início rápido","Démarrage rapide","クイックスタート"],["Reflow","Reflujo","Reflow","Reflow","リフロー"],["Language","Idioma","Idioma","Langue","言語"],["Screen shape to preview","Forma de pantalla a previsualizar","Formato de tela para a prévia","Forme d'écran à prévisualiser","プレビューする画面の向き"],["Show it as","Mostrar como","Mostrar como","Afficher comme","表示形式"],["Auto (your first ticked shape)","Auto (la primera forma marcada)","Auto (o primeiro formato marcado)","Auto (la première forme cochée)","自動(最初にチェックした向き)"],["Auto (your first file type)","Auto (el primer tipo de archivo)","Auto (o primeiro tipo de arquivo)","Auto (le premier type de fichier)","自動(最初のファイル形式)"],["Add a file in step 1 to see how the screens will look.","Añade un archivo en el paso 1 para ver cómo quedarán las pantallas.","Adicione um arquivo no passo 1 para ver como as telas ficarão.","Ajoutez un fichier à l'étape 1 pour voir à quoi ressembleront les écrans.","ステップ1でファイルを追加すると、画面の見た目が確認できます。"],["Add a comic to start","Añade un cómic para empezar","Adicione um quadrinho para começar","Ajoutez une BD pour commencer","始めるにはコミックを追加"],["Portrait (Mixed for wide panels)","Vertical (Mixto para viñetas anchas)","Retrato (Misto para quadros largos)","Portrait (Mixte pour les cases larges)","縦向き(幅広コマには混在)"],["XTC (XTCH for better greyscale)","XTC (XTCH para mejor escala de grises)","XTC (XTCH para melhor escala de cinza)","XTC (XTCH pour de meilleurs niveaux de gris)","XTC(階調を良くするならXTCH)"],["CBZ (EPUB also works)","CBZ (EPUB también sirve)","CBZ (EPUB também funciona)","CBZ (EPUB convient aussi)","CBZ(EPUBも可)"],["EPUB (Kindles read EPUB best)","EPUB (los Kindle leen mejor EPUB)","EPUB (Kindles leem melhor EPUB)","EPUB (les Kindle lisent mieux l'EPUB)","EPUB(KindleはEPUBが最適)"],["Your choice (on for faded scans)","Tú eliges (activar para escaneos desvaídos)","Sua escolha (ligue para escaneamentos desbotados)","Votre choix (activé pour les scans pâlis)","お好みで(色あせたスキャンならオン)"],["Not used (XTC and XTCH are not JPEG)","No se usa (XTC y XTCH no son JPEG)","Não usado (XTC e XTCH não são JPEG)","Non utilisé (XTC et XTCH ne sont pas en JPEG)","使用しません(XTC・XTCHはJPEGではありません)"],["Off, or about 150 screens per file for big volumes","Desactivado, o unas 150 pantallas por archivo en volúmenes grandes","Desligado, ou cerca de 150 telas por arquivo em volumes grandes","Désactivé, ou environ 150 écrans par fichier pour les gros volumes","オフ。大きな巻は1ファイル約150画面に"],["Off unless the reader runs out of memory","Desactivado salvo que el lector se quede sin memoria","Desligado, a menos que o leitor fique sem memória","Désactivé sauf si la liseuse manque de mémoire","オフ(リーダーのメモリが足りない場合のみ)"],["Optional on OLED","Opcional en OLED","Opcional em OLED","Facultatif sur OLED","OLEDではお好みで"],["Put your settings back the way they were.","Tus ajustes han vuelto a como estaban.","Suas configurações voltaram como estavam.","Vos réglages sont revenus comme avant.","設定を元に戻しました。"],["6 in sharp mono","Mono nítido de 6\"","Mono nítido de 6\"","Mono net de 6\"","6インチ高精細モノクロ"],["7 to 8 in sharp mono","Mono nítido de 7 a 8\"","Mono nítido de 7 a 8\"","Mono net de 7 à 8\"","7〜8インチ高精細モノクロ"],["10 in and larger mono","Mono de 10\" o más","Mono de 10\" ou mais","Mono de 10\" et plus","10インチ以上モノクロ"],["Low-resolution 6 to 10 in","Baja resolución de 6 a 10\"","Baixa resolução de 6 a 10\"","Basse résolution de 6 à 10\"","低解像度6〜10インチ"],["Colour e-ink","E-ink en color","E-ink colorido","E-ink couleur","カラーE Ink"],["Tall phone-shaped e-ink","E-ink alargado tipo teléfono","E-ink alongado tipo celular","E-ink allongé format téléphone","スマホ型の縦長E Ink"],["EPUB (the safe choice; CBZ and PDF are not listed)","EPUB (la opción segura; CBZ y PDF no figuran)","EPUB (a opção segura; CBZ e PDF não constam)","EPUB (le choix sûr ; CBZ et PDF ne sont pas indiqués)","EPUB(確実な選択。CBZ・PDFは記載なし)"],["EPUB (their firmware reads EPUB, not CBZ)","EPUB (su firmware lee EPUB, no CBZ)","EPUB (o firmware lê EPUB, não CBZ)","EPUB (leur firmware lit l'EPUB, pas le CBZ)","EPUB(ファームウェアはEPUBのみ対応、CBZは不可)"]], D = {es:{}, pt:{}, fr:{}, ja:{}};
+  ROWS.forEach(r => { for(let i = 1; i < 5; i++) D[LN[i]][r[0]] = r[i]; });
+  const GW = {es:'Grupo', pt:'Grupo', fr:'Groupe', ja:'グループ'};
+  const PAT = [
+    [/^(\d+) of (\d+) already match$/, (m, l) => ({es:m[1] + ' de ' + m[2] + ' ya coinciden', pt:m[1] + ' de ' + m[2] + ' já correspondem', fr:m[1] + ' sur ' + m[2] + ' correspondent déjà', ja:m[2] + '件中' + m[1] + '件がすでに一致'})[l]],
+    [/^On, ([\d.]+)$/, (m, l) => ({es:'Activado', pt:'Ligado', fr:'Activé', ja:'オン'})[l] + ', ' + m[1]],
+    [/^Done\. (\d+) settings now follow the (.+) guide\. Everything else is unchanged\.$/, (m, l) => { const g = D[l][m[2]] || m[2]; return ({es:'Listo. ' + m[1] + ' ajustes siguen ahora la guía «' + g + '». Todo lo demás queda igual.', pt:'Pronto. ' + m[1] + ' configurações agora seguem o guia «' + g + '». O resto não mudou.', fr:'Terminé. ' + m[1] + ' réglages suivent maintenant le guide « ' + g + ' ». Le reste est inchangé.', ja:'完了。' + m[1] + '個の設定が「' + g + '」のガイドになりました。ほかは変更していません。'})[l]; }],
+    [/^Group ([A-H]): (.+)$/, (m, l) => GW[l] + ' ' + m[1] + (l === 'fr' ? ' : ' : ': ') + (D[l][m[2]] || m[2])]
+  ];
+  let lang = 'en'; try{ lang = localStorage.getItem('bcc_lang') || 'en'; }catch(e){} if(!D[lang]) lang = 'en';
+  const oT = new WeakMap(), oA = new WeakMap(), ATT = ['title', 'placeholder', 'aria-label'];
+  function tr(text){
+    const core = text.trim().replace(/\s+/g, ' '); if(!core || lang === 'en') return null;
+    let r = D[lang][core];
+    if(r === undefined) for(const [re, f] of PAT){ const m = re.exec(core); if(m){ r = f(m, lang); break; } }
+    if(r === undefined) return null;
+    return text.match(/^\s*/)[0] + r + text.match(/\s*$/)[0];
+  }
+  function doText(n){
+    const pe = n.parentElement; if(!pe || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(pe.tagName)) return;
+    const cur = n.nodeValue, rec = oT.get(n);
+    if(pe.tagName === 'OPTION' && !pe.dataset.en && !rec) pe.dataset.en = cur.trim();
+    if(rec && cur === rec.t){
+      const t = tr(rec.o);
+      if(t === null){ n.nodeValue = rec.o; oT.delete(n); } else if(t !== cur){ n.nodeValue = t; rec.t = t; }
+      return;
+    }
+    const t = tr(cur); if(t !== null){ oT.set(n, {o:cur, t}); n.nodeValue = t; } else oT.delete(n);
+  }
+  function doAttr(el, a){
+    let m = oA.get(el); if(!m){ m = {}; oA.set(el, m); }
+    const cur = el.getAttribute(a); if(cur === null) return; const rec = m[a];
+    if(el.tagName === 'OPTGROUP' && a === 'label' && !el.dataset.en && !rec) el.dataset.en = cur;
+    if(rec && cur === rec.t){
+      const t = tr(rec.o); if(t === null){ el.setAttribute(a, rec.o); delete m[a]; } else if(t !== cur){ el.setAttribute(a, t); rec.t = t; }
+      return;
+    }
+    const t = tr(cur); if(t !== null){ m[a] = {o:cur, t}; el.setAttribute(a, t); } else delete m[a];
+  }
+  function walk(root){
+    if(root.nodeType === 3){ doText(root); return; }
+    if(root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while((n = w.nextNode())) doText(n);
+    const els = root.matches && root.matches('[title],[placeholder],[aria-label]') ? [root] : []; root.querySelectorAll('[title],[placeholder],[aria-label],optgroup[label]').forEach(e => els.push(e));
+    els.forEach(e => { ATT.forEach(a => { if(e.hasAttribute(a)) doAttr(e, a); }); if(e.tagName === 'OPTGROUP') doAttr(e, 'label'); });
+    if(root.tagName === 'OPTGROUP') doAttr(root, 'label');
+  }
+  const obs = new MutationObserver(ms => ms.forEach(m => {
+    if(m.type === 'characterData') doText(m.target);
+    else if(m.type === 'attributes') doAttr(m.target, m.attributeName);
+    else m.addedNodes.forEach(walk);
+  }));
+  let setLang = function(l, save){
+    if(!D[l] && l !== 'en') return; lang = l; document.documentElement.lang = l;
+    if(save){ try{ localStorage.setItem('bcc_lang', l); }catch(e){} }
+    walk(document.body); document.dispatchEvent(new Event('change'));
+  };
+  const sel = $('langSel'); if(sel){ sel.value = lang; sel.addEventListener('change', () => setLang(sel.value, true)); }
+  obs.observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:ATT.concat(['label'])});
+  if(lang !== 'en') setLang(lang, false);
+  function fitTabs(){
+    const t = document.querySelector('.pgTabs'), b = document.querySelector('.topBtns'); if(!t || !b) return;
+    if(getComputedStyle(t).position !== 'absolute'){ t.style.maxWidth = ''; return; }
+    const room = b.getBoundingClientRect().left - t.getBoundingClientRect().left - 8; t.style.maxWidth = room > 150 ? room + 'px' : '';
+  }
+  addEventListener('resize', fitTabs); new MutationObserver(() => setTimeout(fitTabs, 30)).observe(document.body, {attributes:true, attributeFilter:['data-ui', 'data-mode'], subtree:false});
+  const _sl = setLang; setLang = function(l, save){ _sl(l, save); setTimeout(fitTabs, 60); }; setTimeout(fitTabs, 400); setInterval(fitTabs, 1500);
+  window.__lang = {set: l => { if(sel) sel.value = l; setLang(l, true); }, get: () => lang};
 })();
 </script>
 </body>
