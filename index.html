@@ -936,7 +936,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <div class="bkLayout">
 <aside class="bkLeft" aria-label="Page preview">
 <div class="bkDevice"><canvas id="bkPrev" width="480" height="800"></canvas></div>
-<div class="bkGridRow"><button type="button" class="btn2" id="bkGrid" disabled>All pages (grid)</button></div>
+<div class="bkGridRow"><button type="button" class="btn2" id="bkGrid" disabled>All pages (grid)</button><button type="button" class="btn2" id="bkChapBtn" disabled title="Make this page the start of a chapter">Chapter starts here</button></div>
 <div class="bkPrevBar"><button type="button" class="btn2" id="bkPrevB">&larr; Back</button><span id="bkPrevN">No preview yet</span><button type="button" class="btn2" id="bkNextB">Next &rarr;</button></div>
 <details class="bkMore" open><summary>Book and chapter</summary>
 <div class="f"><label for="bkPick">Book</label><select id="bkPick" disabled></select></div>
@@ -1097,7 +1097,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div class="nbar"><button type="button" class="btn2" id="trimCancel">Cancel</button><button type="button" class="btn2" id="trimApply">Apply</button></div>
 </dialog>
 <dialog id="cutDlg">
-  <div class="rvHead"><h2 style="margin:0;font-size:1.05rem">Preview cuts</h2><select id="cutFile" hidden></select><label style="margin:0">Page <input type="number" id="cutNum" min="1" style="width:5em"></label><span id="cutPage"></span><label class="opt"><input type="checkbox" id="cutBlur"><span>Spoiler blur</span></label><input type="range" id="cutBlurAmt" min="1" max="100" value="45" aria-label="Blur strength" title="Blur strength" style="max-width:130px;flex:1"><button type="button" class="btn2" id="cutClose">Done</button></div>
+  <div class="rvHead"><h2 style="margin:0;font-size:1.05rem">Preview cuts</h2><select id="cutFile" hidden></select><label style="margin:0">Page <input type="number" id="cutNum" min="1" style="width:5em"></label><span id="cutPage"></span><label class="opt"><input type="checkbox" id="cutBlur"><span>Spoiler blur</span></label><input type="range" id="cutBlurAmt" min="1" max="100" value="45" aria-label="Blur strength" title="Blur strength" style="max-width:130px;flex:1"><button type="button" class="btn2" id="cutChap" title="Make this page the start of a chapter">Chapter starts here</button><button type="button" class="btn2" id="cutClose">Done</button></div>
   <div class="seg" style="margin:6px 0"><button type="button" class="btn2" id="cutPrev">&larr; Prev</button><button type="button" class="btn2" id="cutNext">Next &rarr;</button></div>
   <div class="opts" style="margin:8px 0"><button type="button" class="btn2" data-c="">Auto <kbd>A</kbd></button><button type="button" class="btn2" data-c="n">No zoom <kbd>N</kbd></button><button type="button" class="btn2" data-c="2">Halves <kbd>H</kbd></button><button type="button" class="btn2" data-c="3">Thirds <kbd>T</kbd></button></div>
   <small id="cutInfo"></small>
@@ -1419,6 +1419,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
         <div class="edRow2">
           <button type="button" class="btn2" id="edFlagOnly" aria-pressed="false"><span class="lbl">Flagged only</span> <kbd>F</kbd></button>
           <button type="button" class="btn2" id="edRotPage" title="Turn this whole page a quarter turn"><span class="lbl">Rotate page</span></button>
+          <button type="button" class="btn2" id="edChap" title="Make this page the start of a chapter"><span class="lbl">Chapter starts here</span></button>
           <button type="button" class="btn2" id="edScanBtn"><span class="lbl">Scan pages</span></button>
         </div>
         <small id="edScanMsg"></small>
@@ -4539,7 +4540,7 @@ function edFit(){
 async function edLoadPage(p){
   const tok = ++ed.tok;
   p = Math.min(ed.src.count - 1, Math.max(0, p)); ed.page = p;
-  $('edPage').value = p + 1; $('edStatus').textContent = 'Loading page...';
+  $('edPage').value = p + 1; $('edStatus').textContent = 'Loading page...'; try{ chBtnComics(); }catch(e){}
   let pg;
   try{ pg = await ed.src.getPage(p); }
   catch(e){ if(tok === ed.tok){ ed.pageCv = null; $('edStatus').textContent = 'Could not read this page.'; } return; }
@@ -4784,17 +4785,23 @@ const CH = {
   },
   on: m => !!(m && m.mode === 'manual' && m.rows.length),
   at(m, page){ return CH.on(m) ? CH.norm(m).findIndex(r => r.page === page) + 1 : 0; },
+  fresh(m, page){   // a new row; if its numbered default would clash with a title already there, take the next free number
+    const row = {page, title: ''}; m.rows.push(row);
+    const pos = CH.norm(m).findIndex(r => r.page === page) + 1, used = m.rows.filter(r => r !== row).map(r => (r.title || '').trim());
+    if(used.includes('Chapter ' + pos)){ const nums = used.map(t => /^Chapter (\d+)$/i.exec(t)).filter(Boolean).map(x => +x[1]); row.title = 'Chapter ' + (Math.max(0, ...nums) + 1); }
+  },
   toggle(m, page){
     if(m.mode !== 'manual'){ m.mode = 'manual'; m.rows = []; if(page !== 1) m.rows.push({page: 1, title: ''}); }
     const i = m.rows.findIndex(r => r.page === page);
-    if(i >= 0) m.rows.splice(i, 1); else m.rows.push({page, title: ''});
+    if(i >= 0) m.rows.splice(i, 1); else CH.fresh(m, page);
   },
   render(host, m, o){
     o = o || {}; host.textContent = '';
     const mk = (t, p) => Object.assign(document.createElement(t), p || {}), done = () => o.onChange && o.onChange(), again = () => { CH.render(host, m, o); done(); };
     const row0 = mk('div', {className: 'f'}), lab = mk('label', {textContent: 'Chapters come from'}), sel = mk('select', {id: o.selId || 'chMode'});
     lab.htmlFor = sel.id; sel.append(new Option('The file itself (automatic)', 'auto'), new Option('My own chapter markers', 'manual')); sel.value = m.mode;
-    sel.onchange = () => { m.mode = sel.value; if(m.mode === 'manual' && !m.rows.length) m.rows.push({page: 1, title: ''}); again(); };
+    const load = async () => { let rows = []; try{ rows = o.source ? await o.source() : []; }catch(e){ console.warn(e); } m.rows = rows.length ? rows.map(r => ({page: r.page, title: r.title || ''})) : [{page: 1, title: ''}]; again(); };
+    sel.onchange = () => { m.mode = sel.value; if(m.mode === 'manual' && !m.rows.length) load(); else again(); };
     row0.append(lab, sel); host.append(row0);
     if(m.mode !== 'manual'){ host.append(mk('small', {textContent: o.autoNote || 'Chapters are taken from the file (bookmarks, headings, folders or file names). Pick My own chapter markers to set or overwrite them.'})); return; }
     m.rows.sort((a, b) => a.page - b.page);
@@ -4805,13 +4812,16 @@ const CH = {
         p = mk('input', {type: 'number', className: 'chP', min: 1, value: r.page}), x = mk('button', {type: 'button', className: 'btn2 sm', textContent: '×', title: 'Remove this chapter'});
       if(o.max) p.max = o.max; t.setAttribute('aria-label', 'Chapter ' + (i + 1) + ' title'); p.setAttribute('aria-label', 'Chapter ' + (i + 1) + ' starts on page');
       t.oninput = () => { const v = t.value.trim(); r.title = v === def ? '' : v; done(); };
-      p.onchange = () => { let v = Math.max(1, parseInt(p.value, 10) || 1); if(o.max) v = Math.min(o.max, v); r.page = v; again(); };
+      p.oninput = () => { let v = parseInt(p.value, 10); if(!v) return; v = Math.max(1, v); if(o.max) v = Math.min(o.max, v); r.page = v; done(); };   // no redraw while typing or using the arrows
+      p.onblur = () => { p.value = r.page; if(m.rows.some((q, k) => k && q.page < m.rows[k - 1].page) || m.rows.some((q, k) => k && q.page === m.rows[k - 1].page)) again(); };
       x.onclick = () => { m.rows.splice(i, 1); again(); };
       pl.append(p); d.append(n, t, pl, x); list.append(d);
     });
     const add = mk('button', {type: 'button', className: 'btn2', textContent: '+ Add chapter'});
-    add.onclick = () => { const last = m.rows.length ? m.rows[m.rows.length - 1].page : 0; m.rows.push({page: Math.min(o.max || 1e9, last + 1), title: ''}); again(); };
-    host.append(add, mk('small', {textContent: o.note || 'A chapter runs from its page until the next marker. Leave a title as it is to keep the numbering, or type your own.', style: 'display:block;margin-top:4px'}));
+    add.onclick = () => { const last = m.rows.length ? m.rows[m.rows.length - 1].page : 0; CH.fresh(m, Math.min(o.max || 1e9, last + 1)); again(); };
+    host.append(add);
+    if(o.source){ const rl = mk('button', {type: 'button', className: 'btn2', textContent: 'Reload the file\'s chapters', title: 'Replace this list with the chapters found in the file', style: 'margin-left:6px'}); rl.onclick = load; host.append(rl); }
+    host.append(mk('small', {textContent: o.note || 'A chapter runs from its page until the next marker. Leave a title as it is to keep the numbering, or type your own.', style: 'display:block;margin-top:4px'}));
   }
 };
 const pgState = new Map(), pgThumbs = new Map(), pgInfo = new Map();
@@ -4847,6 +4857,11 @@ function pgSummary(){
   let nc = 0; for(const f of Array.from($('file').files)){ const st = pgState.get(edFileKey(f)); if(st && CH.on(st.chap)) nc += CH.norm(st.chap).length; }
   $('sumChap').textContent = nc ? nc + ' of your own' : 'from the file, or add your own (optional)';
 }
+async function chSource(f){   // the chapters the file already has, as rows of page + title
+  const src = await pgSrc(f), rows = []; let prev = null;
+  for(let i = 0; i < src.count; i++){ const c = src.chapterOf(i); if(!c) continue; if(c.key !== prev){ rows.push({page: i + 1, title: c.title || ''}); prev = c.key; } }
+  return rows.length === 1 && /^(start|chapter)?$/i.test(rows[0].title.trim()) ? [] : rows;
+}
 function chFill(){
   const files = Array.from($('file').files), sel = $('chFile'), cur = sel.value; sel.textContent = '';
   files.forEach((f, i) => sel.append(new Option(f.name, i))); if(cur && +cur < files.length) sel.value = cur;
@@ -4856,7 +4871,7 @@ function chRender(){
   const f = Array.from($('file').files)[parseInt($('chFile').value, 10) || 0], host = $('chHost');
   if(!f){ host.textContent = ''; host.append(Object.assign(document.createElement('small'), {textContent: 'Add a file in step 1 first.'})); return; }
   const st = pgSt(f), src = edSrcs.get(edFileKey(f));
-  CH.render(host, st.chap, {max: src ? src.count : 0, onChange: () => { pgSummary(); if(pgp.file === edFileKey(f)) pgRefreshSel(f); }, note: 'A chapter runs from its page until the next marker. Page numbers match the "p." numbers in the page grid. Leave a title as it is to keep the numbering, or type your own.'});
+  CH.render(host, st.chap, {max: src ? src.count : 0, source: () => chSource(f), onChange: () => { pgSummary(); if(pgp.file === edFileKey(f)) pgRefreshSel(f); }, note: 'A chapter runs from its page until the next marker. Page numbers match the "p." numbers in the page grid. Leave a title as it is to keep the numbering, or type your own.'});
 }
 $('chFile').onchange = chRender;
 async function pgFill(){
@@ -4994,6 +5009,21 @@ $('pgWhole').onclick = () => {
   for(const i of pgp.sel) all ? st.whole.delete(i) : st.whole.add(i);
   pgRender();
 };
+async function chToggleComics(f, i){   // mark or unmark page i of file f as a chapter start; the file's own chapters are loaded first so they are kept
+  const st = pgSt(f);
+  if(!CH.on(st.chap)){ let rows = []; try{ rows = await chSource(f); }catch(e){} st.chap = {mode: 'manual', rows: rows.map(r => ({page: r.page, title: r.title || ''}))}; }
+  const has = st.chap.rows.some(r => r.page === i + 1); CH.toggle(st.chap, i + 1);
+  if(!st.chap.rows.length) st.chap.mode = 'auto';
+  pgSummary(); chFill(); if(pgp.file === edFileKey(f)) pgRefreshSel(f);
+  return !has;
+}
+function chBtnComics(){
+  const lab = (f, i, b, short) => { const n = f ? CH.at(pgSt(f).chap, i + 1) : 0; const t = n ? `Chapter ${n} starts here (remove)` : 'Chapter starts here'; (short ? b.querySelector('.lbl') || b : b).textContent = t; b.classList.toggle('on', !!n); };
+  if($('cutDlg').open && cp.f && cp.seq) lab(cp.f, cp.seq[cp.pos], $('cutChap'));
+  if($('edDlg').open && ed.file) lab(ed.file, ed.page, $('edChap'), true);
+}
+$('cutChap').onclick = async () => { await chToggleComics(cp.f, cp.seq[cp.pos]); chBtnComics(); };
+$('edChap').onclick = async () => { if(!ed.file) return; await chToggleComics(ed.file, ed.page); chBtnComics(); };
 const trimD = {f: null, src: null, pages: [], k: 0, pg: null, r: [0, 0, 1, 1], cv: null, drag: null};
 function trimDraw(){
   const cv = $('trimCv'), pg = trimD.pg; if(!pg) return;
@@ -5045,11 +5075,11 @@ $('trimRemove').onclick = () => trimDone($('trimAll').checked ? trimD.pages : [t
   });
   const end = () => { trimD.drag = null; }; cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
 })();
-$('pgChap').onclick = () => {
+$('pgChap').onclick = async () => {
   const f = pgCur(); if(!f || !pgp.sel.size) return; const st = pgSt(f), pages = [...pgp.sel].map(i => i + 1).sort((a, b) => a - b);
-  const was = CH.on(st.chap), all = was && pages.every(p => CH.at(st.chap, p));
-  if(!was){ st.chap = CH.def(); CH.toggle(st.chap, pages[0]); pages.slice(1).forEach(p => CH.toggle(st.chap, p)); }
-  else for(const p of pages){ const has = st.chap.rows.some(r => r.page === p); if(all ? has : !has) CH.toggle(st.chap, p); }
+  if(!CH.on(st.chap)){ let rows = []; try{ rows = await chSource(f); }catch(e){} st.chap = {mode: 'manual', rows: rows.map(r => ({page: r.page, title: r.title || ''}))}; }
+  const all = pages.every(p => st.chap.rows.some(r => r.page === p));
+  for(const p of pages){ const has = st.chap.rows.some(r => r.page === p); if(all ? has : !has) CH.toggle(st.chap, p); }
   if(st.chap.mode === 'manual' && !st.chap.rows.length) st.chap.mode = 'auto';
   $('pgMsg').textContent = CH.on(st.chap) ? CH.norm(st.chap).length + ' chapter starts set. They replace the file\'s own chapters. Edit titles under Chapters.' : 'No chapter markers. The file\'s own chapters are used.';
   pgRefreshSel(f); pgSummary(); chRender();
@@ -6343,7 +6373,7 @@ async function cutDraw(){
   $('cutNum').value = i + 1; $('cutPage').textContent = `of ${cp.src.count} (${cp.pos + 1} of ${cp.seq.length} shown)`;
   let pg; try{ pg = await cp.src.getPage(i); }catch(e){ $('cutInfo').textContent = 'Could not read this page.'; return; }
   if(tok !== cp.tok) return;
-  const cut = pgCutOf(cp.f, i);
+  const cut = pgCutOf(cp.f, i); chBtnComics();
   document.querySelectorAll('#cutDlg [data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === (cut === undefined ? '' : String(cut))));
   const u = {g: pg.g, w: pg.W, h: pg.H, cut}, kinds = [['land', 'Landscape'], ['port', 'Portrait'], ['mix', 'Mixed']].filter(k => $({land: 'oLand', port: 'oPort', mix: 'oMix'}[k[0]]).checked);
   if(!kinds.length) kinds.push(['land', 'Landscape']);
@@ -7636,12 +7666,28 @@ function chapSel(pag){
   B('bkPrevChap').innerHTML = pag.chapters.map((c, i) => `<option value="${starts[i] || 0}"></option>`).join('');
   Array.from(B('bkPrevChap').options).forEach((o, i) => o.textContent = pag.chapters[i].title.slice(0, 60));
 }
+function chapSrcRows(pag){
+  const o = pag._o || {chapters: pag.chapters, chaps: pag.segs.map(g => g.chap)}, rows = [], seen = new Set(); let n = 0;
+  pag.segs.forEach((g, i) => { const c = o.chaps[i]; if(!seen.has(c) && o.chapters[c]){ seen.add(c); rows.push({page: n + 1, title: o.chapters[c].title}); } n += g.pages; });
+  return rows.length === 1 && /^(start|chapter|)$/i.test(rows[0].title.trim()) ? [] : rows;
+}
 function chapUI(f, pag){
   const host = B('bkChHost'), key = BK.files.indexOf(f) + '|' + pag.total;
   if(host.dataset.k === key && host.firstChild) return; host.dataset.k = key;
   const m = chapModel(f);
-  CH.render(host, m, {selId: 'bkChMode', max: pag.total, onChange: () => { if(BK.pag){ chapBook(BK.pag, cur()); chapSel(BK.pag); } }, autoNote: 'Chapters come from the book (bookmarks or headings). Pick My own chapter markers to set or overwrite them.', note: 'Page numbers are pages of the finished book, as shown in the preview and the grid. If you change the font size or margins, check them again. A chapter runs until the next marker.'});
+  CH.render(host, m, {selId: 'bkChMode', max: pag.total, source: () => chapSrcRows(BK.pag || pag), onChange: () => { if(BK.pag){ chapBook(BK.pag, cur()); chapSel(BK.pag); } }, autoNote: 'Chapters come from the book (bookmarks or headings). Pick My own chapter markers to set or overwrite them.', note: 'Page numbers are pages of the finished book, as shown in the preview and the grid. If you change the font size or margins, check them again. A chapter runs until the next marker.'});
 }
+async function chapToggleBook(page){   // mark or unmark a page of the finished book; the book's own chapters are kept as the starting list
+  const f = cur(), m = chapModel(f), pag = BK.pag; if(!pag) return;
+  if(!CH.on(m)){ const rows = chapSrcRows(pag); m.mode = 'manual'; m.rows = rows.map(r => ({page: r.page, title: r.title || ''})); }
+  CH.toggle(m, page); if(!m.rows.length) m.mode = 'auto';
+  chapBook(pag, f); chapSel(pag); B('bkChHost').dataset.k = ''; chapUI(f, pag); chBtnBooks();
+}
+function chBtnBooks(){
+  const b = B('bkChapBtn'); if(!b) return; b.disabled = !BK.pag;
+  const n = BK.pag ? CH.at(chapModel(cur()), BK.idx + 1) : 0; b.textContent = n ? `Chapter ${n} starts here (remove)` : 'Chapter starts here'; b.classList.toggle('on', !!n);
+}
+B('bkChapBtn').addEventListener('click', () => chapToggleBook(BK.idx + 1));
 const pageTitle = (s, title, pag, seg) => s.hd === 'title' ? title : ((pag.chapters[seg.chap] || {}).title || title);
 function locate(pag, i){ let n = 0; for(const sg of pag.segs){ if(i < n + sg.pages) return {seg: sg, k: i - n}; n += sg.pages; } return null; }
 /* ---------- preview: the real converter output, decoded back to a picture ---------- */
@@ -7682,7 +7728,7 @@ async function preview(){
   }catch(e){ B('bkPrevN').textContent = 'Could not preview: ' + e.message; }
 }
 async function showPage(i){
-  const pag = BK.pag, s = BK.s; if(!pag) return; i = Math.max(0, Math.min(pag.total - 1, i)); BK.idx = i; const tok = ++BK.stok;
+  const pag = BK.pag, s = BK.s; if(!pag) return; i = Math.max(0, Math.min(pag.total - 1, i)); BK.idx = i; try{ chBtnBooks(); }catch(e){} const tok = ++BK.stok;
   const L = locate(pag, i), c = await pageCanvas(s, L.seg, L.k, i + 1, pag.total, pageTitle(s, BK.title, pag, L.seg)); if(tok !== BK.stok) return;
   const x = c.getContext('2d', {willReadFrequently: true}), dm = L.seg.cover ? coverDm(s) : (L.seg.hasImg ? s.idm : 'none'), four = s.xtch || !s.xtc;
   const cw = c.width, chh = c.height, o = four ? xthPage(x, cw, chh, dm, false) : xtgPage(x, cw, chh, dm, false, s.thr);
@@ -7708,10 +7754,9 @@ async function bgOpen(){
     const t = document.createElement('div'); t.className = 'bgTile' + (i === BK.idx ? ' cur' : ''); const cv = document.createElement('canvas'); cv.width = 260; cv.height = Math.round(260 * ratio); const lb = document.createElement('div'); lb.textContent = String(i + 1) + (CH.at(chapModel(cur()), i + 1) ? ' \u00b7 chapter ' + CH.at(chapModel(cur()), i + 1) : ''); if(CH.at(chapModel(cur()), i + 1)) t.classList.add('chs');
     t.append(cv, lb); t.addEventListener('click', () => {
       if(B('bgMark').checked){
-        const f = cur(), m = chapModel(f); CH.toggle(m, i + 1); if(m.mode === 'manual' && !m.rows.length) m.mode = 'auto';
-        chapBook(BK.pag, f); chapSel(BK.pag); BK.pag && (B('bkChHost').dataset.k = '');
-        Array.from(g.children).forEach((tt, j) => { const n = CH.at(m, j + 1); tt.classList.toggle('chs', !!n); tt.lastChild.textContent = String(j + 1) + (n ? ' \u00b7 chapter ' + n : ''); });
-        chapUI(f, BK.pag); return;
+        const m = chapModel(cur());
+        chapToggleBook(i + 1).then(() => Array.from(g.children).forEach((tt, j) => { const n = CH.at(m, j + 1); tt.classList.toggle('chs', !!n); tt.lastChild.textContent = String(j + 1) + (n ? ' \u00b7 chapter ' + n : ''); }));
+        return;
       }
       B('bgDlg').close(); showPage(i); }); g.append(t); tiles.push({t, cv, i, done: false});
   }
