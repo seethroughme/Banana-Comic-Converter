@@ -583,6 +583,8 @@ body.bkMode{padding-bottom:18px}
 .eqDlg kbd,.eqBtns kbd{font:600 .72rem/1 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid currentColor;border-radius:4px;padding:1px 5px;margin-left:6px;opacity:.8;background:var(--card)}
 #bgDlg[open]{display:block;height:92vh;width:min(1100px,97vw);overflow:auto;background:var(--surface);color:var(--fg);border:2px solid var(--ink);border-radius:12px;padding:14px;box-shadow:6px 6px 0 var(--hard)}
 #bgDlg::backdrop{background:rgba(10,20,30,.55)}
+.chRow{display:flex;gap:6px;align-items:center;margin:5px 0}.chRow .chN{min-width:1.6em;text-align:right;color:var(--head);font-weight:700;font-size:.85rem}.chRow input.chT{flex:1;min-width:0}.chRow input.chP{width:74px}.chRow label{display:flex;align-items:center;gap:4px;font-size:.82rem}.chRow .btn2{padding:2px 9px}
+#bgGrid .bgTile.chs>div{background:var(--accent,#f5c518);color:#000;font-weight:700}.pgT.chs{outline:3px solid var(--accent,#f5c518)}
 #bgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
 .bgTile{border:1.5px solid var(--ink);border-radius:8px;background:var(--card);padding:6px;cursor:pointer;text-align:center;font-size:.78rem;box-shadow:2px 2px 0 var(--hard)}
 .bgTile canvas{width:100%;height:auto;display:block;background:#fff;border:1px solid #0003;min-height:120px}
@@ -702,7 +704,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div id="pgBar">
     <button type="button" class="btn2" id="pgEarlier">&larr; Earlier</button><button type="button" class="btn2" id="pgLater">Later &rarr;</button>
     <button type="button" class="btn2" id="pgHide">Hide / show</button><button type="button" class="btn2" id="pgCover">Make cover</button>
-    <button type="button" class="btn2" id="pgWhole">Keep whole</button><button type="button" class="btn2" id="pgEdit">Edit panels</button>
+    <button type="button" class="btn2" id="pgWhole">Keep whole</button><button type="button" class="btn2" id="pgChap" title="Mark the selected pages as the start of a chapter (click again to remove)">Chapter start</button><button type="button" class="btn2" id="pgEdit">Edit panels</button>
   </div>
   <div id="pgBar2" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
     <label class="opt"><input type="checkbox" id="pgBlur"><span>Spoiler blur</span></label><input type="range" id="pgBlurAmt" min="1" max="100" value="45" aria-label="Blur strength" title="Blur strength" style="max-width:130px;flex:1">
@@ -715,6 +717,11 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <small id="pgMsg" style="display:block;margin-top:6px"></small>
   <div id="pgGrid" role="list"></div>
   <small>Click pages to select them (Shift for a range), drag to reorder. Hidden pages are left out of the output. Thumbnails load as you scroll.</small>
+</div></details>
+<details class="sec" id="secChap"><summary><span class="stitle">Chapters</span><span class="ssum" id="sumChap"></span></summary>
+<div class="secBody">
+  <div class="f" id="chFileRow" hidden><label for="chFile">File</label><select id="chFile"></select></div>
+  <div id="chHost"></div>
 </div></details>
 </div></section>
 
@@ -767,7 +774,8 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <section class="step" id="stPanels"><div class="stH" data-help="Panels"><span class="num">4</span><span class="stitle">Choose how pages are cut</span><span class="ssum" id="sumPanels"></span></div>
 <div class="stBody">
   <div class="f col1"><span>Cutting method</span>
-    <div class="seg"><label><input type="radio" name="cmode" id="modeSmart" checked><span>Smart panels (recommended)</span></label><label><input type="radio" name="cmode" id="modeAuto"><span>Smart halves and thirds</span></label><label><input type="radio" name="cmode" id="modeSimple"><span>Fixed halves or thirds</span></label></div></div>
+    <div class="seg"><label><input type="radio" name="cmode" id="modeSmart" checked><span>Smart panels (recommended)</span></label><label><input type="radio" name="cmode" id="modeAuto"><span>Smart halves and thirds</span></label><label><input type="radio" name="cmode" id="modeSimple"><span>Fixed halves or thirds</span></label><label><input type="radio" name="cmode" id="modeManhwa"><span>Manhwa / webtoon (scrolling strips)</span></label></div></div>
+  <div id="manhwaOpts" hidden><small><b>Manhwa / webtoon:</b> for scrollable files where the story runs down one long strip. Pages are joined into one continuous strip and cut into screen-sized pieces, top to bottom, at blank or flat-colour gaps so speech bubbles and artwork are not sliced. Every piece is shown whole, in order. No panel detection is used. Pieces follow your first ticked screen shape. Works with CBZ, ZIP, RAR and PDF.</small></div>
   <div id="autoOpts" hidden>
     <div class="edBtns"><button type="button" class="btn2" id="cutOpen" disabled>Preview and adjust cuts</button><button type="button" class="btn2" id="cgOpen" disabled>Review all pages (grid)</button></div>
     <small>Preview shows where every page will be cut. For any page you can switch between Auto, No zoom, Halves and Thirds.</small>
@@ -972,6 +980,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <div class="f"><label>Top, bottom, left, right</label><span class="bkMar"><input type="number" id="bkMT" value="28" min="0" max="200"><input type="number" id="bkMB" value="28" min="0" max="200"><input type="number" id="bkML" value="22" min="0" max="200"><input type="number" id="bkMR" value="22" min="0" max="200"></span></div>
 <div class="sub2">Header, footer and chapters</div>
 <div class="f"><label for="bkHdr">Header</label><select id="bkHdr"><option value="none">None</option><option value="title" selected>Book title</option><option value="chapter">Chapter title</option></select></div><div class="f"><label for="bkFtr">Footer</label><select id="bkFtr"><option value="none">None</option><option value="num">Page number</option><option value="both" selected>Page number and progress bar</option><option value="bar">Progress bar only</option></select></div>
+<div id="bkChapBox"><div class="lab2">Chapter markers</div><div id="bkChHost"></div></div>
 <div class="sub2">Images and output</div>
 <div class="f"><label for="bkImg">Pictures in the book (EPUB, FB2 and PDF text)</label><select id="bkImg"><option value="inc">Keep them</option><option value="skip">Leave them out</option></select></div><div class="f"><label for="bkImgDither">Picture shading</label><select id="bkImgDither"><option value="fs">Smooth (Floyd-Steinberg)</option><option value="atk">Clean (Atkinson)</option><option value="none">None</option></select></div><div class="f"><label for="bkThr">XTC black and white cutoff (lower = lighter)</label><input type="number" id="bkThr" value="150" min="40" max="230"></div>
 </div></section>
@@ -1036,7 +1045,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 
 
 <dialog id="bgDlg">
-  <div class="rvHead"><h2 style="margin:0;font-size:1.05rem">All pages</h2><small id="bgMsg"></small><label class="opt"><input type="checkbox" id="bgBlur"><span>Blur</span></label><button type="button" class="btn2" id="bgClose">Close</button></div>
+  <div class="rvHead"><h2 style="margin:0;font-size:1.05rem">All pages</h2><small id="bgMsg"></small><label class="opt"><input type="checkbox" id="bgBlur"><span>Blur</span></label><label class="opt" title="While this is on, clicking a page marks or unmarks it as the start of a chapter"><input type="checkbox" id="bgMark"><span>Mark chapter starts</span></label><button type="button" class="btn2" id="bgClose">Close</button></div>
   <small>This is how every page will look on your reader. Click a page to open it in the preview. Pages load as you scroll.</small>
   <div id="bgGrid"></div>
 </dialog>
@@ -1096,7 +1105,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <dialog id="newDlg">
   <h2>&#127820; What's new</h2>
   <small>Recent updates to Banana Converter. You can open this again from the What's new button at the top.</small>
-  <ul class="nl"><li><b>Interface languages</b> – pick Español, Português, Français or 日本語 from the language box at the top. Menus, step names, buttons and the Recommended page are translated; longer help text and tips are still in English for now. Your choice is remembered, and switching back to English changes nothing else.</li><li><b>Share your settings</b> – in Export, under Saved presets, <b>Copy my settings code</b> makes a short code for all your settings. Paste someone else&rsquo;s code and press <b>Use this code</b> to match their setup. It replaces your current settings, and files, metadata and panel edits are not included.</li><li><b>Recommended settings</b> – a new <b>Recommended</b> page (a tab in Desktop mode, a step after Reader in Classic) suggests settings for the reader you picked: file type, colour, cutting, panels per screen, sharpening, tones and more. It shows what is suggested next to what you have now, and <b>Use as presets</b> applies them in one tap, with <b>Undo</b> if you change your mind. Readers are grouped by size and screen type, and there is a new <b>Micro eReader</b> group (Xteink, Boox Picco, Metalio, Eegoread A4) in the reader list. File types follow what each reader can open: XTC for Xteink, EPUB for Kindles, Boox Picco, Metalio and Eegoread, and CBZ for the rest. These are only suggestions, so try different settings; every manga and every reader is a little different.</li><li><b>Downloads now live in Export</b> – finished files appear in a <b>Downloads</b> section in the Export step (both looks) instead of at the bottom of the page. The bottom bar is now a small Convert bar, and its <b>Downloads</b> button jumps to the list. With several files you can <b>rename the ZIP</b> before downloading it; it starts as the comic&rsquo;s name, or a dated name for several comics.</li><li><b>Desktop mode (optional)</b> – a photo-editor style workspace: the preview in the middle, settings in tabs on the right, and the panel editor and page grids open in place of the preview. On a phone the tabs sit at the bottom. Options start switched off and remember what you used last. Switch with the <b>Desktop mode</b> / <b>Classic look</b> button at the top. Every setting works the same in both.</li><li><b>Keep panel size, black gutters, edits file</b> – new options to leave panels at their original size instead of enlarging them, Dark mode with black gutters (good for OLED and reading in the dark), and save your edits as a file to move to another device.</li></ul>
+  <ul class="nl"><li><b>Chapter markers</b> – in comics, books and papers you can now keep the chapters found in the file or set your own. Add chapters with the + button, give each a title (it defaults to Chapter 1, 2, 3…) and the page it starts on. In the page grid, select pages and press Chapter start to mark them quickly. Chapters go into the reader's chapter list.</li><li><b>Manhwa / webtoon cutting mode</b> – a new Cutting method for scrolling strips. Pages of a chapter are joined into one long strip and cut into screen-sized pieces, top to bottom, in gaps between artwork so speech bubbles are not sliced.</li><li><b>Interface languages</b> – pick Español, Português, Français or 日本語 from the language box at the top. Menus, step names, buttons and the Recommended page are translated; longer help text and tips are still in English for now. Your choice is remembered, and switching back to English changes nothing else.</li><li><b>Share your settings</b> – in Export, under Saved presets, <b>Copy my settings code</b> makes a short code for all your settings. Paste someone else&rsquo;s code and press <b>Use this code</b> to match their setup. It replaces your current settings, and files, metadata and panel edits are not included.</li><li><b>Recommended settings</b> – a new <b>Recommended</b> page (a tab in Desktop mode, a step after Reader in Classic) suggests settings for the reader you picked: file type, colour, cutting, panels per screen, sharpening, tones and more. It shows what is suggested next to what you have now, and <b>Use as presets</b> applies them in one tap, with <b>Undo</b> if you change your mind. Readers are grouped by size and screen type, and there is a new <b>Micro eReader</b> group (Xteink, Boox Picco, Metalio, Eegoread A4) in the reader list. File types follow what each reader can open: XTC for Xteink, EPUB for Kindles, Boox Picco, Metalio and Eegoread, and CBZ for the rest. These are only suggestions, so try different settings; every manga and every reader is a little different.</li><li><b>Downloads now live in Export</b> – finished files appear in a <b>Downloads</b> section in the Export step (both looks) instead of at the bottom of the page. The bottom bar is now a small Convert bar, and its <b>Downloads</b> button jumps to the list. With several files you can <b>rename the ZIP</b> before downloading it; it starts as the comic&rsquo;s name, or a dated name for several comics.</li><li><b>Desktop mode (optional)</b> – a photo-editor style workspace: the preview in the middle, settings in tabs on the right, and the panel editor and page grids open in place of the preview. On a phone the tabs sit at the bottom. Options start switched off and remember what you used last. Switch with the <b>Desktop mode</b> / <b>Classic look</b> button at the top. Every setting works the same in both.</li><li><b>Keep panel size, black gutters, edits file</b> – new options to leave panels at their original size instead of enlarging them, Dark mode with black gutters (good for OLED and reading in the dark), and save your edits as a file to move to another device.</li></ul>
   <div class="nbar"><button type="button" class="btn2" id="newClose">Got it</button></div>
 </dialog>
 <dialog id="helpDlg">
@@ -3394,12 +3403,13 @@ function parseComicInfo(xml){
 }
 /* ---------- long webtoon strips: cut into screen-sized slices between the artwork ---------- */
 const STRIP = {flags: new Map(), plans: new Map()};
-STRIP.on = () => { const e = document.getElementById('stripOn'); return !!(e && e.checked); };
+STRIP.manhwa = () => { const e = document.getElementById('modeManhwa'); return !!(e && e.checked); };
+STRIP.on = () => { const e = document.getElementById('stripOn'); return STRIP.manhwa() || !!(e && e.checked); };
 STRIP.aspect = () => {
   const a = parseInt($('cw').value), b = parseInt($('ch').value), hi = a && b ? Math.max(a, b) : 800, lo = a && b ? Math.min(a, b) : 480;
   return ($('oLand').checked && !$('oPort').checked && !$('oMix').checked) ? lo / hi : hi / lo;
 };
-STRIP.sfx = () => STRIP.on() ? '~s' + Math.round(STRIP.aspect() * 100) : '';
+STRIP.sfx = () => STRIP.on() ? (STRIP.manhwa() ? '~m' : '~s') + Math.round(STRIP.aspect() * 100) : '';
 STRIP.isSlice = (f, i) => { const fl = STRIP.flags.get(edFileKey(f)); return !!(fl && fl[i]); };
 // Rows where nothing crosses the page (blank, black or flat colour) are cut candidates. T is the wanted slice height.
 function stripCuts(g, W, H, T){
@@ -3480,9 +3490,70 @@ function grayOnly(cv){
   for(let p = 0, j = 0; p < g.length; p++, j += 4) g[p] = (px[j] * 299 + px[j + 1] * 587 + px[j + 2] * 114) / 1000;
   return g;
 }
+// Manhwa mode: join the pages of one chapter into a single strip and cut it into screen-sized pieces
+async function manhwaPlan(file, s, asp){
+  const n = s.count, wd = [], H = [], plan = [];
+  for(let i = 0; i < n; i++){
+    if(i % 5 === 0){ try{ setLabel(`Reading the strip... ${i + 1} of ${n}`); }catch(e){} await new Promise(r => setTimeout(r, 0)); }
+    let d = null; try{ d = await s.strip.info(i); }catch(e){} wd.push(d && d.w ? Math.round(d.w) : 0); H.push(d && d.h ? d.h : 0);
+  }
+  let i0 = 0;
+  while(i0 < n){   // a group: pages of the same width in the same chapter
+    let i1 = i0; const ck = s.chapterOf(i0).key;
+    while(i1 + 1 < n && wd[i1 + 1] === wd[i0] && s.chapterOf(i1 + 1).key === ck) i1++;
+    if(!wd[i0]){ plan.push({p: i0}); i0 = i1 + 1; continue; }
+    const grays = new Map(), getG = async p => { if(!grays.has(p)) grays.set(p, await s.strip.gray(p)); return grays.get(p); };
+    let startP = i0, startY = 0;   // where the next window begins: page and row inside it
+    for(;;){
+      try{ setLabel(`Finding cut points... page ${startP + 1} of ${n}`); }catch(e){} await new Promise(r => setTimeout(r, 0));
+      const win = []; let tot = -startY, p = startP;
+      while(p <= i1 && tot < 30000){ const a = await getG(p); win.push({p, a, off: tot}); tot += a.H; p++; }
+      const last = p > i1, W = win[0].a.W, T = W * asp, Hc = Math.round(tot + startY - startY);
+      const first = win[0].a, rows = tot - 0 + startY - 0;   // rows counted from the top of the first page
+      const cat = new Uint8Array(W * Math.round(tot)); let o = 0;
+      for(let k = 0; k < win.length; k++){ const g = win[k].a.g, y0 = k ? 0 : startY; const part = g.subarray(y0 * W); cat.set(part, o); o += part.length; }
+      const Hs = Math.round(tot); let cuts = [0, Hs];
+      try{ cuts = stripCuts(cat, W, Hs, T); }catch(e){ console.warn('Strip analysis failed', e); }
+      let use = cuts, nextY = 0;
+      if(!last && cuts.length > 2){ use = cuts.slice(0, -1); nextY = cuts[cuts.length - 2]; }
+      for(let c = 0; c + 1 < use.length; c++){
+        const ya = use[c], yb = use[c + 1], parts = []; let top = 0;
+        for(let k = 0; k < win.length; k++){
+          const hh = win[k].a.H - (k ? 0 : startY), y0 = top, y1 = top + hh; top = y1;
+          const lo = Math.max(ya, y0), hi = Math.min(yb, y1); if(hi - lo < 1) continue;
+          const base = k ? 0 : startY, H0 = win[k].a.H, fa = (base + (lo - y0)) / H0, fb = (base + (hi - y0)) / H0;
+          parts.push({p: win[k].p, a: fa, b: fb >= 0.9999 ? 1 : fb});
+        }
+        if(parts.length) plan.push({p: parts[0].p, parts, strip: true});
+      }
+      for(const [pp] of grays) if(pp < startP + (nextY ? 0 : 0) - 1) grays.delete(pp);
+      if(last || cuts.length <= 2) break;
+      // continue from the last cut: find the page and row it falls in
+      let acc = 0, np = startP, ny = 0; const target = nextY;
+      for(let k = 0; k < win.length; k++){ const hh = win[k].a.H - (k ? 0 : startY); if(target < acc + hh || k === win.length - 1){ np = win[k].p; ny = (k ? 0 : startY) + (target - acc); break; } acc += hh; }
+      if(np === startP && ny <= startY){ ny = startY + 1; }
+      startP = np; startY = ny;
+    }
+    i0 = i1 + 1;
+  }
+  return plan;
+}
+// the pieces of one slice (rows from one or more pages), joined top to bottom
+async function stitchParts(s0, parts){
+  if(parts.length === 1) return s0.strip.region(parts[0].p, parts[0].a, parts[0].b);
+  const rs = []; for(const q of parts) rs.push(await s0.strip.region(q.p, q.a, q.b));
+  const W = rs[0].W; let H = 0; for(const r of rs) H += r.H;
+  const g = new Uint8Array(W * H), c = rs[0].c ? new Uint8ClampedArray(W * H * 4) : null; let y = 0;
+  for(const r of rs){
+    if(r.W !== W){ continue; }
+    g.set(r.g, y * W); if(c && r.c) c.set(r.c, y * W * 4); y += r.H;
+  }
+  return c ? {g, W, H: y, c} : {g, W, H: y};
+}
 async function stripPlan(file, s){
-  const asp = STRIP.aspect(), key = file.name + '|' + file.size + '|' + Math.round(asp * 100);
+  const asp = STRIP.aspect(), key = file.name + '|' + file.size + '|' + Math.round(asp * 100) + (STRIP.manhwa() ? 'm' : '');
   if(STRIP.plans.has(key)) return STRIP.plans.get(key);
+  if(STRIP.manhwa()){ const pl = await manhwaPlan(file, s, asp); STRIP.plans.set(key, pl); return pl; }
   const plan = [];
   for(let i = 0; i < s.count; i++){
     if(i % 5 === 0){ try{ setLabel(`Finding cut points in long strips... ${i + 1} of ${s.count}`); }catch(e){} await new Promise(r => setTimeout(r, 0)); }
@@ -3644,7 +3715,7 @@ async function openSource(file, metaOnly){
   let s = await openSource0(file);
   if(!metaOnly && STRIP.on() && s.strip){
     const plan = await stripPlan(file, s), s0 = s;
-    s = {...s0, count: plan.length, chapterOf: j => s0.chapterOf(plan[j].p), getPage: j => plan[j].strip ? s0.strip.region(plan[j].p, plan[j].a, plan[j].b) : s0.getPage(plan[j].p)};
+    s = {...s0, count: plan.length, chapterOf: j => s0.chapterOf(plan[j].p), getPage: j => plan[j].parts ? stitchParts(s0, plan[j].parts) : plan[j].strip ? s0.strip.region(plan[j].p, plan[j].a, plan[j].b) : s0.getPage(plan[j].p)};
     STRIP.flags.set(edFileKey(file), plan.map(it => !!it.strip));
   }
   const g0 = s.getPage.bind(s);
@@ -3775,9 +3846,15 @@ async function convertFile(file, idx, total, S){
       return {pg, bp};
     })());
   };
+  let chapMap = null;
+  { const cst = pgState.get(edFileKey(file));
+    if(cst && CH.on(cst.chap)){
+      const rows = CH.norm(cst.chap), at = new Map(rows.map((r, ri) => [r.page - 1, ri])); let cur = 0; chapMap = new Map();
+      for(const i of loopOrder){ if(at.has(i)) cur = at.get(i); chapMap.set(i, {key: 'm' + cur, title: rows[cur].title}); }
+    } }
   for(let kk = 0; kk < loopOrder.length; kk++){
     const i = loopOrder[kk];
-    const c = src.chapterOf(i);
+    const c = chapMap ? chapMap.get(i) : src.chapterOf(i);
     if(c.key !== curKey){
       for(const m of modes) await drain(m, true, ratio, q);
       chapters.push({title: c.title}); curKey = c.key; curIdx = chapters.length - 1;
@@ -4622,10 +4699,52 @@ $('edOpenFlag').addEventListener('click', () => edOpenDlg(true));
 
 
 /* ---------- pages: reorder, hide, thumbnails ---------- */
+/* ---------- chapter markers (shared by comics, books and papers) ---------- */
+const CH = {
+  def: () => ({mode: 'auto', rows: []}),
+  norm(m, max){
+    const rows = ((m && m.rows) || []).filter(r => r.page >= 1 && (!max || r.page <= max)).slice().sort((a, b) => a.page - b.page), out = [];
+    for(const r of rows){ if(out.length && out[out.length - 1].page === r.page) continue; out.push({page: r.page, title: (r.title || '').trim()}); }
+    out.forEach((r, i) => { if(!r.title) r.title = 'Chapter ' + (i + 1); });
+    return out;
+  },
+  on: m => !!(m && m.mode === 'manual' && m.rows.length),
+  at(m, page){ return CH.on(m) ? CH.norm(m).findIndex(r => r.page === page) + 1 : 0; },
+  toggle(m, page){
+    if(m.mode !== 'manual'){ m.mode = 'manual'; m.rows = []; if(page !== 1) m.rows.push({page: 1, title: ''}); }
+    const i = m.rows.findIndex(r => r.page === page);
+    if(i >= 0) m.rows.splice(i, 1); else m.rows.push({page, title: ''});
+  },
+  render(host, m, o){
+    o = o || {}; host.textContent = '';
+    const mk = (t, p) => Object.assign(document.createElement(t), p || {}), done = () => o.onChange && o.onChange(), again = () => { CH.render(host, m, o); done(); };
+    const row0 = mk('div', {className: 'f'}), lab = mk('label', {textContent: 'Chapters come from'}), sel = mk('select', {id: o.selId || 'chMode'});
+    lab.htmlFor = sel.id; sel.append(new Option('The file itself (automatic)', 'auto'), new Option('My own chapter markers', 'manual')); sel.value = m.mode;
+    sel.onchange = () => { m.mode = sel.value; if(m.mode === 'manual' && !m.rows.length) m.rows.push({page: 1, title: ''}); again(); };
+    row0.append(lab, sel); host.append(row0);
+    if(m.mode !== 'manual'){ host.append(mk('small', {textContent: o.autoNote || 'Chapters are taken from the file (bookmarks, headings, folders or file names). Pick My own chapter markers to set or overwrite them.'})); return; }
+    m.rows.sort((a, b) => a.page - b.page);
+    const list = mk('div'); host.append(list);
+    m.rows.forEach((r, i) => {
+      const def = 'Chapter ' + (i + 1), d = mk('div', {className: 'chRow'}), n = mk('span', {className: 'chN', textContent: i + 1}),
+        t = mk('input', {type: 'text', className: 'chT', value: r.title || def, placeholder: def}), pl = mk('label', {textContent: 'Page '}),
+        p = mk('input', {type: 'number', className: 'chP', min: 1, value: r.page}), x = mk('button', {type: 'button', className: 'btn2 sm', textContent: '×', title: 'Remove this chapter'});
+      if(o.max) p.max = o.max; t.setAttribute('aria-label', 'Chapter ' + (i + 1) + ' title'); p.setAttribute('aria-label', 'Chapter ' + (i + 1) + ' starts on page');
+      t.oninput = () => { const v = t.value.trim(); r.title = v === def ? '' : v; done(); };
+      p.onchange = () => { let v = Math.max(1, parseInt(p.value, 10) || 1); if(o.max) v = Math.min(o.max, v); r.page = v; again(); };
+      x.onclick = () => { m.rows.splice(i, 1); again(); };
+      pl.append(p); d.append(n, t, pl, x); list.append(d);
+    });
+    const add = mk('button', {type: 'button', className: 'btn2', textContent: '+ Add chapter'});
+    add.onclick = () => { const last = m.rows.length ? m.rows[m.rows.length - 1].page : 0; m.rows.push({page: Math.min(o.max || 1e9, last + 1), title: ''}); again(); };
+    host.append(add, mk('small', {textContent: o.note || 'A chapter runs from its page until the next marker. Leave a title as it is to keep the numbering, or type your own.', style: 'display:block;margin-top:4px'}));
+  }
+};
 const pgState = new Map(), pgThumbs = new Map(), pgInfo = new Map();
 const pgSt = (f, n) => {
   const k = edFileKey(f); let st = pgState.get(k);
-  if(!st){ st = {order: null, hidden: new Set(), whole: new Set(), cut: new Map()}; pgState.set(k, st); }
+  if(!st){ st = {order: null, hidden: new Set(), whole: new Set(), cut: new Map(), chap: CH.def()}; pgState.set(k, st); }
+  if(!st.chap) st.chap = CH.def();
   if(n && (!st.order || st.order.length !== n)) st.order = Array.from({length: n}, (_, i) => i);
   return st;
 };
@@ -4651,14 +4770,28 @@ function pgSummary(){
   }
   const parts = []; if(h) parts.push(h + ' hidden'); if(r) parts.push('reordered'); if(w) parts.push(w + ' whole'); if(c) parts.push(c + ' with set cuts');
   $('sumPages').textContent = parts.join(', ') || 'reorder, hide ads, pick a cover (optional)';
+  let nc = 0; for(const f of Array.from($('file').files)){ const st = pgState.get(edFileKey(f)); if(st && CH.on(st.chap)) nc += CH.norm(st.chap).length; }
+  $('sumChap').textContent = nc ? nc + ' of your own' : 'from the file, or add your own (optional)';
 }
+function chFill(){
+  const files = Array.from($('file').files), sel = $('chFile'), cur = sel.value; sel.textContent = '';
+  files.forEach((f, i) => sel.append(new Option(f.name, i))); if(cur && +cur < files.length) sel.value = cur;
+  $('chFileRow').hidden = files.length < 2; chRender();
+}
+function chRender(){
+  const f = Array.from($('file').files)[parseInt($('chFile').value, 10) || 0], host = $('chHost');
+  if(!f){ host.textContent = ''; host.append(Object.assign(document.createElement('small'), {textContent: 'Add a file in step 1 first.'})); return; }
+  const st = pgSt(f), src = edSrcs.get(edFileKey(f));
+  CH.render(host, st.chap, {max: src ? src.count : 0, onChange: () => { pgSummary(); if(pgp.file === edFileKey(f)) pgRefreshSel(f); }, note: 'A chapter runs from its page until the next marker. Page numbers match the "p." numbers in the page grid. Leave a title as it is to keep the numbering, or type your own.'});
+}
+$('chFile').onchange = chRender;
 async function pgFill(){
   const files = Array.from($('file').files), sel = $('pgFile'), cur = sel.value;
   sel.textContent = '';
   files.forEach((f, i) => { const o = document.createElement('option'); o.value = i; o.textContent = f.name; sel.append(o); });
   if(cur && +cur < files.length) sel.value = cur;
   $('pgFileRow').hidden = files.length < 2;
-  pgSummary();
+  pgSummary(); chFill();
   if(!files.length){ $('pgGrid').textContent = ''; pgp.file = null; $('pgMsg').textContent = ''; return; }
   if($('secPages').open) await pgRender();
 }
@@ -4687,6 +4820,7 @@ function pgDecorate(tile, f, i){
   tile.querySelectorAll('i').forEach(e => e.remove());
   const st = pgSt(f), inf = pgInfo.get(edKey(f, i));
   const lab = []; if(st.whole.has(i)) lab.push('whole'); { const cu = st.cut && st.cut.get(i); if(cu) lab.push(cu === 'n' ? 'no zoom' : cu === 2 ? 'halves' : 'thirds'); } if(inf && inf.tag) lab.push(inf.tag.toLowerCase());
+  const chn = CH.at(st.chap, i + 1); if(chn) lab.push('chapter ' + chn + ' starts'); tile.classList.toggle('chs', !!chn);
   if(lab.length){ const t = document.createElement('i'); t.textContent = lab.join(', '); tile.append(t); }
   tile.classList.toggle('hid', st.hidden.has(i));
   tile.classList.toggle('sel', pgp.sel.has(i));
@@ -4785,6 +4919,15 @@ $('pgWhole').onclick = () => {
   for(const i of pgp.sel) all ? st.whole.delete(i) : st.whole.add(i);
   pgRender();
 };
+$('pgChap').onclick = () => {
+  const f = pgCur(); if(!f || !pgp.sel.size) return; const st = pgSt(f), pages = [...pgp.sel].map(i => i + 1).sort((a, b) => a - b);
+  const was = CH.on(st.chap), all = was && pages.every(p => CH.at(st.chap, p));
+  if(!was){ st.chap = CH.def(); CH.toggle(st.chap, pages[0]); pages.slice(1).forEach(p => CH.toggle(st.chap, p)); }
+  else for(const p of pages){ const has = st.chap.rows.some(r => r.page === p); if(all ? has : !has) CH.toggle(st.chap, p); }
+  if(st.chap.mode === 'manual' && !st.chap.rows.length) st.chap.mode = 'auto';
+  $('pgMsg').textContent = CH.on(st.chap) ? CH.norm(st.chap).length + ' chapter starts set. They replace the file\'s own chapters. Edit titles under Chapters.' : 'No chapter markers. The file\'s own chapters are used.';
+  pgRefreshSel(f); pgSummary(); chRender();
+};
 $('pgCover').onclick = () => {
   const f = pgCur(); if(!f || !pgp.sel.size) return; const st = pgSt(f), moving = st.order.filter(i => pgp.sel.has(i));
   st.order = moving.concat(st.order.filter(i => !pgp.sel.has(i))); for(const i of moving) st.hidden.delete(i); pgRender();
@@ -4852,18 +4995,19 @@ function progSnap(f){
   const st = pgState.get(k);
   if(st){
     const ord = st.order && st.order.some((v, i) => v !== i) ? st.order : null;
-    if(ord || st.hidden.size || st.whole.size || st.cut.size) o.pg = {order: ord, hidden: [...st.hidden], whole: [...st.whole], cut: [...st.cut]};
+    const chp = CH.on(st.chap) ? {mode: 'manual', rows: st.chap.rows.map(r => ({page: r.page, title: r.title || ''}))} : null;
+    if(ord || st.hidden.size || st.whole.size || st.cut.size || chp) o.pg = {order: ord, hidden: [...st.hidden], whole: [...st.whole], cut: [...st.cut], chap: chp};
   }
   o.empty = !Object.keys(o.edits).length && !o.pg && !o.rot;
   return o;
 }
-const progCounts = o => ({e: Object.keys(o.edits).length, h: o.pg ? o.pg.hidden.length : 0, m: (o.pg ? o.pg.whole.length + o.pg.cut.length + (o.pg.order ? 1 : 0) : 0) + (o.rot ? Object.keys(o.rot).length : 0)});
+const progCounts = o => ({e: Object.keys(o.edits).length, h: o.pg ? o.pg.hidden.length : 0, m: (o.pg ? o.pg.whole.length + o.pg.cut.length + (o.pg.order ? 1 : 0) + (o.pg.chap ? 1 : 0) : 0) + (o.rot ? Object.keys(o.rot).length : 0)});
 function progApply(f, o){
   const k = edFileKey(f);
   for(const i in o.edits) edits.set(k + '#' + i, o.edits[i]);
   for(const i of o.seen || []) edSeen.add(k + '#' + i);
   for(const i in o.rot || {}) pgRot.set(k + '#' + i, o.rot[i]);
-  if(o.pg) pgState.set(k, {order: o.pg.order, hidden: new Set(o.pg.hidden), whole: new Set(o.pg.whole), cut: new Map(o.pg.cut)});
+  if(o.pg) pgState.set(k, {order: o.pg.order, hidden: new Set(o.pg.hidden), whole: new Set(o.pg.whole), cut: new Map(o.pg.cut), chap: o.pg.chap ? {mode: 'manual', rows: o.pg.chap.rows.map(r => ({...r}))} : CH.def()});
 }
 function progUI(){
   const files = Array.from($('file').files); let e = 0, h = 0, m = 0;
@@ -4989,12 +5133,14 @@ setInterval(edIOShow, 2000);
   sync();
 })();
 /* ---------- long strips: a change of the toggle reloads pages from the new source ---------- */
-$('stripOn').addEventListener('change', () => {
+$('stripOn').addEventListener('change', stripReload);
+document.querySelectorAll('input[name=cmode]').forEach(r => r.addEventListener('change', stripReload));
+function stripReload(){
   try{ detCache.clear(); }catch(e){}
   for(const id of ['edDlg', 'rvDlg', 'cgDlg', 'cutDlg']){ const d = $(id); if(d && d.open) d.close(); }
   ed.file = null; pgp.file = null;
   try{ updateGo(); }catch(e){}
-});
+}
 /* ---------- Classic / Desktop mode switch, settings search, step ticks ---------- */
 (function(){
   const root = document.documentElement, btn = document.getElementById('uiBtn');
@@ -5087,6 +5233,7 @@ $('stripOn').addEventListener('change', () => {
     cmode: "Choose how pages are cut into screens.",
     modeSmart: "Smart panels (recommended): finds the panels on each page and shows them one or a few at a time, in reading order. Use the buttons below to check how each page is split and to fix mistakes. This check is optional.",
     modeAuto: "Smart halves and thirds: looks at every page and picks the best cut for it, halves or thirds, placed in the white gaps between panels so speech bubbles and artwork are not cut through. For any page you can switch between Auto, No zoom, Halves and Thirds in the preview.",
+    modeManhwa: "Manhwa / webtoon: for scrollable files where the story runs down one long strip. The pages are joined into one continuous strip and cut into screen-sized pieces, top to bottom, at blank or flat-colour gaps so speech bubbles and artwork are not sliced. Each piece is shown whole. No panel detection is used.",
     modeSimple: "Fixed halves or thirds: a quick conversion with no panel detection, reordering or zoom rules. Every page is cut into equal parts that overlap a little, in reading order. The other Panels settings are ignored.",
     spN: "How many parts each page is cut into: 2 (halves) or 3 (thirds).",
     spOv: "How much neighbouring parts overlap so nothing is lost at the cut: small (8% of the page), medium (15%) or large (25%).",
@@ -5519,7 +5666,7 @@ $('stripOn').addEventListener('change', () => {
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-12-03a', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-04a', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -6264,13 +6411,14 @@ $('helpClose').addEventListener('click', () => $('helpDlg').close());
 
 function simpleOn(){ return $('modeSimple').checked || $('modeAuto').checked; }
 function fixedOn(){ return $('modeSimple').checked; }
+function manOn(){ return $('modeManhwa').checked; }
 function syncOutputs(){
   if(fixedOn()) $('oMix').checked = false;
   const img = $('fEpub').checked || $('fCbz').checked, x = $('fX').checked || $('fXtc').checked;
   $('mPort').checked = $('oPort').checked && img; $('mLand').checked = $('oLand').checked && img; $('mMixed').checked = $('oMix').checked && img;
   $('fXtch').checked = $('oPort').checked && x; $('fXtchL').checked = $('oLand').checked && x; $('fXtchM').checked = $('oMix').checked && x;
   $('shapeBox').hidden = !(img || x) && ($('fPdf').checked || $('fPanelImg').checked);
-  const simple = simpleOn(), fixed = fixedOn(); $('simpleOpts').hidden = !fixed; $('autoOpts').hidden = !$('modeAuto').checked; $('smartOpts').hidden = simple; $('panelSetNote').hidden = !simple; $('secPanelSet').style.opacity = simple ? .5 : '';
+  const simple = simpleOn() || manOn(), fixed = fixedOn(); $('manhwaOpts').hidden = !manOn(); $('simpleOpts').hidden = !fixed; $('autoOpts').hidden = !$('modeAuto').checked; $('smartOpts').hidden = simple; $('panelSetNote').hidden = !simple; $('secPanelSet').style.opacity = simple ? .5 : '';
   if(fixed) $('oMix').checked = false; $('oMix').disabled = fixed; $('oMix').closest('.opt').style.opacity = fixed ? .4 : '';
   $('mixRow').hidden = !$('oMix').checked; $('xtchOpts').hidden = !x; $('xThumbRow').hidden = !x; $('xtcOpt').hidden = !$('fXtc').checked;
   $('xRot').closest('.f').hidden = !($('oLand').checked || $('oMix').checked);
@@ -6296,8 +6444,8 @@ function updateSummaries(){
   $('sumOutput').textContent = o.n ? [o.sh.length ? o.sh.join(' + ') : '', o.ft.concat(o.pdf ? ['pdf'] : [], o.pimg ? ['panel cbz'] : []).join(' + ').toUpperCase(), (($('fEpub').checked || $('fCbz').checked || $('fPdf').checked || $('fPanelImg').checked) && $('colorCol').checked) ? 'colour' : ''].filter(Boolean).join(' · ') : 'nothing selected';
   $('outNames').textContent = o.n ? `Makes ${o.n} file${o.n > 1 ? 's' : ''} per comic: ` + o.sh.flatMap(a => o.ft.map(b => `name${($('nmShape').checked || o.sh.length > 1) ? '-' + a : ''}.${b}`)).concat(o.pdf ? ['name-webtoon.pdf'] : [], o.pimg ? ['name-panels.cbz'] : []).join(', ') : 'Pick at least one screen shape and one file type.';
   const dz = $('denseMode').value;
-  const _pan = $('modeAuto').checked ? 'smart halves and thirds' : simpleOn() ? `simple split \u00b7 ${$('spN').value} parts \u00b7 ${Math.round(parseFloat($('spOv').value) * 100)}% overlap` : [$('splitTall').checked ? 'long-panel split on' : 'split off', 'dense zoom ' + dz, 'max ' + $('maxGroup').value + '/screen', edits.size ? edits.size + ' pages edited' : ''].filter(Boolean).join(' · ');
-  $('sumPanelSet').textContent = _pan; $('sumPanels').textContent = $('modeAuto').checked ? 'smart halves and thirds' : simpleOn() ? `simple · ${$('spN').value} parts` : ('smart panels' + (edits.size ? ' · ' + edits.size + ' pages edited' : ''));
+  const _pan = manOn() ? 'manhwa strips, cut by screen height' : $('modeAuto').checked ? 'smart halves and thirds' : simpleOn() ? `simple split \u00b7 ${$('spN').value} parts \u00b7 ${Math.round(parseFloat($('spOv').value) * 100)}% overlap` : [$('splitTall').checked ? 'long-panel split on' : 'split off', 'dense zoom ' + dz, 'max ' + $('maxGroup').value + '/screen', edits.size ? edits.size + ' pages edited' : ''].filter(Boolean).join(' · ');
+  $('sumPanelSet').textContent = _pan; $('sumPanels').textContent = manOn() ? 'manhwa / webtoon strips' : $('modeAuto').checked ? 'smart halves and thirds' : simpleOn() ? `simple · ${$('spN').value} parts` : ('smart panels' + (edits.size ? ' · ' + edits.size + ' pages edited' : ''));
   $('sizeRow').hidden = !!$('preset').value; $('presetNote').hidden = !!$('preset').value;
   $('sumDelivery').textContent = (parseInt($('splitParts').value, 10) ? 'split ~' + $('splitParts').value + ' screens' : 'one file') + ' · zip: ' + $('zipLayout').options[$('zipLayout').selectedIndex].textContent.toLowerCase().replace(/\s*\(.*/, '').slice(0, 24);
   $('sumOutMore').textContent = [$('fX').checked || $('fXtc').checked ? 'xtch/xtc: ' + $('xDither').value : '', $('fPanelImg').checked ? 'panel images' + (parseInt($('panelMinW').value, 10) ? ' ≥' + $('panelMinW').value + 'px' : ' at original size') : '', $('fPdf').checked ? 'pdf ' + $('pdfW').value + 'px' : '', $('oMix').checked ? 'mixed ' + $('mixAsp').value : ''].filter(Boolean).join(' · ') || 'defaults';
@@ -6322,7 +6470,7 @@ document.addEventListener('input', updateSummaries); document.addEventListener('
 const _edCT = edCountText; edCountText = function(){ _edCT(); updateSummaries(); };
 
 /* ---------- saved presets ---------- */
-const CFG_SKIP = new Set(['qpColor', 'cgBlur', 'cgBlurAmt', 'cutBlur', 'cutBlurAmt', 'pgBlur', 'pgBlurAmt', 'cutFile', 'cutNum', 'cgFile', 'cgKind', 'edBlur', 'edBlurAmt', 'rvBlur', 'rvBlurAmt', 'qpPage', 'qpView', 'cfgFile', 'rvFile', 'devProf', 'pgFile', 'file', 'pick', 'consent', 'cfgName', 'cfgList', 'edPage', 'edFile', 'edLock', 'edSens', 'edShow', 'edView', 'edMode', 'edMin', 'edMax', 'edKGroup', 'edKBig', 'edKTall', 'edKBusy', 'edKOv', 'mTitle', 'mAuthor', 'mSeries', 'mVol', 'mPub', 'mYear', 'mLang', 'mDesc', 'cfgCode', 'zipName', 'langSel']);
+const CFG_SKIP = new Set(['qpColor', 'cgBlur', 'cgBlurAmt', 'cutBlur', 'cutBlurAmt', 'pgBlur', 'pgBlurAmt', 'cutFile', 'cutNum', 'cgFile', 'cgKind', 'edBlur', 'edBlurAmt', 'rvBlur', 'rvBlurAmt', 'qpPage', 'qpView', 'cfgFile', 'rvFile', 'devProf', 'pgFile', 'file', 'pick', 'consent', 'cfgName', 'cfgList', 'edPage', 'edFile', 'edLock', 'edSens', 'edShow', 'edView', 'edMode', 'edMin', 'edMax', 'edKGroup', 'edKBig', 'edKTall', 'edKBusy', 'edKOv', 'mTitle', 'mAuthor', 'mSeries', 'mVol', 'mPub', 'mYear', 'mLang', 'mDesc', 'cfgCode', 'zipName', 'langSel', 'chFile', 'chMode', 'bgMark']);
 const cfgControls = () => Array.from(document.querySelectorAll('input[id],select[id],textarea[id]')).filter(e => e.type !== 'file' && !CFG_SKIP.has(e.id) && !/^bm[TV]\d+$/.test(e.id));
 const cfgGet = () => { try{ return JSON.parse(localStorage.getItem('bcc_presets') || '{}'); }catch(e){ return {}; } };
 const cfgPut = o => { try{ localStorage.setItem('bcc_presets', JSON.stringify(o)); return true; }catch(e){ return false; } };
@@ -7340,6 +7488,28 @@ async function pageCanvas(s, seg, k, no, total, title){
   const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode(); x.drawImage(im, 0, 0);
   decorate(x, s, no, total, title); return c;
 }
+BK.chapM = new Map();
+const chapModel = f => { let m = BK.chapM.get(f); if(!m){ m = CH.def(); BK.chapM.set(f, m); } return m; };
+function chapBook(pag, f){   // swap in the reader's own chapter markers (page numbers of the finished book) or put the file's back
+  if(!pag._o) pag._o = {chapters: pag.chapters, chaps: pag.segs.map(g => g.chap)};
+  const m = chapModel(f), rows = CH.on(m) ? CH.norm(m, pag.total) : [];
+  if(!rows.length){ pag.chapters = pag._o.chapters; pag.segs.forEach((g, i) => { g.chap = pag._o.chaps[i]; delete g.chapAt; }); return pag; }
+  pag.chapters = rows.map(r => ({title: r.title})); let no = 0, ri = 0;
+  for(const sg of pag.segs){ const arr = []; for(let k = 0; k < sg.pages; k++){ no++; while(ri + 1 < rows.length && rows[ri + 1].page <= no) ri++; arr.push(rows[ri].page <= no ? ri : 0); } sg.chapAt = arr; sg.chap = arr[0]; }
+  return pag;
+}
+function chapSel(pag){
+  const starts = []; let n = 0;
+  for(const sg of pag.segs){ for(let k = 0; k < sg.pages; k++){ const c = sg.chapAt ? sg.chapAt[k] : sg.chap; if(starts[c] === undefined) starts[c] = n; n++; } }
+  B('bkPrevChap').innerHTML = pag.chapters.map((c, i) => `<option value="${starts[i] || 0}"></option>`).join('');
+  Array.from(B('bkPrevChap').options).forEach((o, i) => o.textContent = pag.chapters[i].title.slice(0, 60));
+}
+function chapUI(f, pag){
+  const host = B('bkChHost'), key = BK.files.indexOf(f) + '|' + pag.total;
+  if(host.dataset.k === key && host.firstChild) return; host.dataset.k = key;
+  const m = chapModel(f);
+  CH.render(host, m, {selId: 'bkChMode', max: pag.total, onChange: () => { if(BK.pag){ chapBook(BK.pag, cur()); chapSel(BK.pag); } }, autoNote: 'Chapters come from the book (bookmarks or headings). Pick My own chapter markers to set or overwrite them.', note: 'Page numbers are pages of the finished book, as shown in the preview and the grid. If you change the font size or margins, check them again. A chapter runs until the next marker.'});
+}
 const pageTitle = (s, title, pag, seg) => s.hd === 'title' ? title : ((pag.chapters[seg.chap] || {}).title || title);
 function locate(pag, i){ let n = 0; for(const sg of pag.segs){ if(i < n + sg.pages) return {seg: sg, k: i - n}; n += sg.pages; } return null; }
 /* ---------- preview: the real converter output, decoded back to a picture ---------- */
@@ -7374,11 +7544,8 @@ async function preview(){
   if(!f){ BK.pag = null; B('bkGrid').disabled = true; B('bkPrevN').textContent = 'Add a book to see a preview'; B('bkPrevChap').innerHTML = '<option value="0">Start</option>'; return; }
   B('bkPrevN').textContent = 'Updating preview…';
   try{
-    const book = await getBook(f); B('ppNote').hidden = !(book.paper && book.paper.ocrBad); B('ppReview').disabled = !book.paper; const m = meta(f, book), cov = await coverFor(f, book, s, m), pag = await paginate(book, s, cov, m.title); if(tok !== BK.tok) return;
-    BK.pag = pag; B('bkGrid').disabled = false; BK.book = book; BK.s = s; BK.title = m.title; const starts = []; let n = 0;
-    for(const sg of pag.segs){ if(starts[sg.chap] === undefined) starts[sg.chap] = n; n += sg.pages; }
-    B('bkPrevChap').innerHTML = pag.chapters.map((c, i) => `<option value="${starts[i] || 0}"></option>`).join('');
-    Array.from(B('bkPrevChap').options).forEach((o, i) => o.textContent = pag.chapters[i].title.slice(0, 60));
+    const book = await getBook(f); B('ppNote').hidden = !(book.paper && book.paper.ocrBad); B('ppReview').disabled = !book.paper; const m = meta(f, book), cov = await coverFor(f, book, s, m), pag = chapBook(await paginate(book, s, cov, m.title), f); if(tok !== BK.tok) return;
+    BK.pag = pag; B('bkGrid').disabled = false; BK.book = book; BK.s = s; BK.title = m.title; chapSel(pag); chapUI(f, pag);
     await showPage(Math.min(BK.idx, pag.total - 1));
   }catch(e){ B('bkPrevN').textContent = 'Could not preview: ' + e.message; }
 }
@@ -7406,10 +7573,17 @@ async function bgOpen(){
   const pag = BK.pag; if(!pag) return; const tok = ++PGG.tok, g = B('bgGrid'); g.innerHTML = ''; B('bgMsg').textContent = pag.total + ' pages';
   const s = BK.s, ratio = s.H / s.W, tiles = [];
   for(let i = 0; i < pag.total; i++){
-    const t = document.createElement('div'); t.className = 'bgTile' + (i === BK.idx ? ' cur' : ''); const cv = document.createElement('canvas'); cv.width = 260; cv.height = Math.round(260 * ratio); const lb = document.createElement('div'); lb.textContent = String(i + 1);
-    t.append(cv, lb); t.addEventListener('click', () => { B('bgDlg').close(); showPage(i); }); g.append(t); tiles.push({t, cv, i, done: false});
+    const t = document.createElement('div'); t.className = 'bgTile' + (i === BK.idx ? ' cur' : ''); const cv = document.createElement('canvas'); cv.width = 260; cv.height = Math.round(260 * ratio); const lb = document.createElement('div'); lb.textContent = String(i + 1) + (CH.at(chapModel(cur()), i + 1) ? ' \u00b7 chapter ' + CH.at(chapModel(cur()), i + 1) : ''); if(CH.at(chapModel(cur()), i + 1)) t.classList.add('chs');
+    t.append(cv, lb); t.addEventListener('click', () => {
+      if(B('bgMark').checked){
+        const f = cur(), m = chapModel(f); CH.toggle(m, i + 1); if(m.mode === 'manual' && !m.rows.length) m.mode = 'auto';
+        chapBook(BK.pag, f); chapSel(BK.pag); BK.pag && (B('bkChHost').dataset.k = '');
+        Array.from(g.children).forEach((tt, j) => { const n = CH.at(m, j + 1); tt.classList.toggle('chs', !!n); tt.lastChild.textContent = String(j + 1) + (n ? ' \u00b7 chapter ' + n : ''); });
+        chapUI(f, BK.pag); return;
+      }
+      B('bgDlg').close(); showPage(i); }); g.append(t); tiles.push({t, cv, i, done: false});
   }
-  B('bgDlg').showModal(); const cur = g.children[BK.idx]; if(cur) cur.scrollIntoView({block: 'center'});
+  B('bgDlg').showModal(); const curT = g.children[BK.idx]; if(curT) curT.scrollIntoView({block: 'center'});
   const queue = []; let busy = false;
   const pump = async () => { if(busy) return; busy = true; while(queue.length && tok === PGG.tok && B('bgDlg').open){ const q = queue.shift(); if(q.done) continue; q.done = true; try{ await bgDraw(q.i, q.cv); }catch(e){} await new Promise(r => setTimeout(r)); } busy = false; };
   const io = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){ const q = tiles[Array.prototype.indexOf.call(g.children, e.target)]; if(q && !q.done){ queue.push(q); } io.unobserve(e.target); } }); pump(); }, {root: B('bgDlg'), rootMargin: '300px'});
@@ -7436,11 +7610,11 @@ async function run(){
     for(let fi = 0; fi < BK.files.length; fi++){
       const f = BK.files[fi]; msg('Reading ' + f.name + '…');
       try{
-        const book = await getBook(f), m = meta(f, book), cov = await coverFor(f, book, s, m), pag = await paginate(book, s, cov, m.title), pages = []; let no = 0; B('bkProg').max = pag.total; B('bkProg').value = 0;
+        const book = await getBook(f), m = meta(f, book), cov = await coverFor(f, book, s, m), pag = chapBook(await paginate(book, s, cov, m.title), f), pages = []; let no = 0; B('bkProg').max = pag.total; B('bkProg').value = 0;
         for(const seg of pag.segs) for(let k = 0; k < seg.pages; k++){
           if(BK.cancel) throw new Error('cancelled'); no++;
           const c = await pageCanvas(s, seg, k, no, pag.total, pageTitle(s, m.title, pag, seg)), x = c.getContext('2d', {willReadFrequently: true}), dm = seg.cover ? coverDm(s) : (seg.hasImg ? s.idm : 'none'), rot = s.land && c.width === s.W ? 'cw' : false;
-          pages.push({chap: seg.chap, xth: s.xtch ? xthPage(x, c.width, c.height, dm, rot) : null, xtg: s.xtc ? xtgPage(x, c.width, c.height, dm, rot, s.thr) : null});
+          pages.push({chap: seg.chapAt ? seg.chapAt[k] : seg.chap, xth: s.xtch ? xthPage(x, c.width, c.height, dm, rot) : null, xtg: s.xtc ? xtgPage(x, c.width, c.height, dm, rot, s.thr) : null});
           if(no % 4 === 0){ B('bkProg').value = no; msg(`${f.name}: page ${no} of ${pag.total}`); await new Promise(r => setTimeout(r)); }
         }
         let base = outName(f, m), u = base, n = 2; while(used.has(u.toLowerCase())) u = base + ' (' + (n++) + ')'; used.add(u.toLowerCase()); base = u;
