@@ -428,7 +428,7 @@ body::before{background-image:var(--doodle),radial-gradient(var(--dot) 1.5px,tra
 #bkList{list-style:none;margin:10px 0 0;padding:0}#bkList li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--field);margin-bottom:6px}#bkList li small{display:block;color:var(--mut)}#bkList li.err{border-color:var(--pop)}
 .lab2{font-weight:700;margin:12px 0 4px}.bkPrevBox{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:12px}.bkPrevBox .f{width:100%}
 #bkPrev,#cvPrev{max-width:min(100%,300px);height:auto;border:3px solid var(--ink);border-radius:6px;background:#fff;box-shadow:4px 4px 0 var(--hard)}.bkPrevBar{display:flex;gap:12px;align-items:center;justify-content:center}.bkPrevBar .btn2{margin:0}
-.bkMar{display:flex;gap:6px}.bkMar input{width:4.6em}.bkGoRow{display:flex;gap:14px;align-items:center;margin:10px 0}#bkMsg{margin:6px 0;color:var(--mut)}#bkProg{width:100%}
+.bkFail{margin:8px 0;padding:10px 14px;border:2px solid #c0392b;border-radius:10px;background:rgba(192,57,43,.14)}.bkFail p{margin:4px 0;overflow-wrap:anywhere}.bkMar{display:flex;gap:6px}.bkMar input{width:4.6em}.bkGoRow{display:flex;gap:14px;align-items:center;margin:10px 0}#bkMsg{margin:6px 0;color:var(--mut)}#bkProg{width:100%}
 #bkLinks a{display:block;margin:6px 0;padding:10px 14px;border:2.5px solid var(--ink);border-left:10px solid var(--acc);border-radius:10px;box-shadow:3px 3px 0 var(--hard);background:var(--surface);color:var(--fg);font-weight:700;text-decoration:none}
 /* ===== Books or Comics pop-up ===== */
 #modeDlg[open]{display:block;height:fit-content;max-height:92vh;width:min(700px,96vw)}
@@ -591,7 +591,7 @@ body.bkMode{padding-bottom:18px}
 #mlBat{width:min(820px,96vw);height:auto;max-height:92vh}#mlBat[open]{display:block;height:auto}
 .mbBar{height:5px;background:rgba(128,128,128,.25);border-radius:3px;margin:6px 0;overflow:hidden}.mbBar i{display:block;height:100%;width:0;background:var(--accent,#e0a800);transition:width .2s}
 .mbR{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)}.mbR b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mbR select{grid-column:2;max-width:100%}.mbR>small{grid-column:2}.mbR.mbNo{opacity:.65}.mbRev,.mlAll{grid-column:1/-1;font-size:.82rem}.mbRev summary,.mlAll summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mbT{width:100%;border-collapse:collapse;margin:4px 0}.mbT th,.mbT td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top;word-break:break-word}.mbDim{opacity:.6}.mlWarn{color:#b3261e;font-weight:600}.mlCache{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}.mbTW{overflow-x:auto;max-height:55vh}.mbTbl input[type=text]{width:100%;min-width:90px;box-sizing:border-box}.mbTbl select{max-width:200px}.mbTbl td.ch input[type=text]{background:rgba(240,185,15,.22)}.mbTbl td.ed input[type=text]{outline:2px solid var(--accent,#e0a800)}.mlUndo{margin-left:6px}.mlAll{margin-top:8px}
+.mbR select{grid-column:2;max-width:100%}.mbR>small{grid-column:2}.mbR.mbNo{opacity:.65}.mbRev,.mlAll{grid-column:1/-1;font-size:.82rem}.mbRev summary,.mlAll summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mbT{width:100%;border-collapse:collapse;margin:4px 0}.mbT th,.mbT td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top;word-break:break-word}.mbDim{opacity:.6}.mlWarn{color:#b3261e;font-weight:600}.mlCache{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}.mbTW{overflow-x:auto;max-height:55vh}.mbTbl{min-width:980px}.mbTbl th{white-space:nowrap;word-break:normal}.mbTbl td:nth-child(2){white-space:nowrap;word-break:normal;max-width:210px;overflow:hidden;text-overflow:ellipsis}.mbTbl td:nth-child(3){min-width:130px}.mbTbl input[type=text]{width:100%;min-width:110px;box-sizing:border-box}.mbTbl select{max-width:200px}.mbTbl td.ch input[type=text]{background:rgba(240,185,15,.22)}.mbTbl td.ed input[type=text]{outline:2px solid var(--accent,#e0a800)}.mlUndo{margin-left:6px}.mlAll{margin-top:8px}
 .pbBox{margin:8px 0 2px;padding:8px 10px;border:1.5px dashed var(--ink,#444);border-radius:10px}.pbSet{display:grid;gap:8px;margin-top:8px}.pbSet input[type=range]{width:50%;vertical-align:middle}.pbPre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pbPre input{flex:1 1 150px;min-width:0}.pbMore summary{cursor:pointer;margin-top:4px}.pbMore .pbSet{margin-top:6px}.pbSet select{max-width:100%}
 #mlDlg{width:min(720px,96vw);height:auto;max-height:92vh}#mlDlg[open]{display:block;height:auto}
 .mlQ{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}.mlQ label{display:flex;flex-direction:column;gap:2px;font-size:.85rem}.mlQ input,.mlQ select{width:100%}
@@ -5940,14 +5940,16 @@ setInterval(edIOShow, 2000);
   const count = () => links.querySelectorAll('a').length;
   function show(){
     const box = $('cvRight'); if(box && box._pick) box._pick('info');
-    const g = links.closest('.wsGrp'); if(g) setTimeout(() => g.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 80);
+    const d = links.closest('details'); if(d) d.open = true;   // Classic look: open the Export step
+    const g = links.closest('.wsGrp') || links; setTimeout(() => g.scrollIntoView({block: 'center', behavior: 'smooth'}), 120);
   }
   function sync(){
     const k = count(); btn.hidden = !k; $('dlCount').textContent = k; zip.hidden = k < 2;
     if(!k){ if(!zipDirty) zn.value = ''; }
     else if(k > 1 && !zipDirty && !zn.value) zn.value = zipDefault();
   }
-  new MutationObserver(sync).observe(links, {childList: true});
+  let seen = 0, autoT = 0;
+  new MutationObserver(() => { sync(); const k = count(); if(k > seen && document.documentElement.dataset.ui !== 'new'){ clearTimeout(autoT); autoT = setTimeout(show, 700); } seen = k; }).observe(links, {childList: true});
   btn.addEventListener('click', show);
   zn.addEventListener('input', () => { zipDirty = zn.value.trim() !== ''; });
   window.__dl = {open: v => { if(v) show(); }};
@@ -7652,7 +7654,7 @@ async function pageImages(pg, lib, textChars){
   try{ await pg.render({canvasContext: cx, viewport: vp, background: '#ffffff'}).promise; }catch(e){ return []; }
   const out = [];
   for(const b of bx){
-    const r = vp.convertToViewportRectangle([b.x1, b.y1, b.x2, b.y2]), x1 = Math.max(0, Math.min(r[0], r[2])), x2 = Math.min(cv.width, Math.max(r[0], r[2])), y1 = Math.max(0, Math.min(r[1], r[3])), y2 = Math.min(cv.height, Math.max(r[1], r[3]));
+    const T = vp.transform, pt = (x, y) => [T[0] * x + T[2] * y + T[4], T[1] * x + T[3] * y + T[5]], P1 = pt(b.x1, b.y1), P2 = pt(b.x2, b.y2), r = [P1[0], P1[1], P2[0], P2[1]], x1 = Math.max(0, Math.min(r[0], r[2])), x2 = Math.min(cv.width, Math.max(r[0], r[2])), y1 = Math.max(0, Math.min(r[1], r[3])), y2 = Math.min(cv.height, Math.max(r[1], r[3]));
     const w = x2 - x1, h = y2 - y1; if(w < 8 || h < 8) continue;
     const k = Math.min(1, 700 / w, 1400 / h), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
     const x = c.getContext('2d', {willReadFrequently: true}); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(cv, x1, y1, w, h, 0, 0, c.width, c.height);
@@ -8541,7 +8543,7 @@ function updateSums(){
   B('bkSum4').textContent = !BK.files.length ? 'add a book' : !(s.xtch || s.xtc || s.epub) ? 'pick XTCH, XTC or EPUB' : !B('bkConsent').checked ? 'tick the box to convert' : 'ready';
 }
 async function run(){
-  const s = S(); BK.busy = true; BK.cancel = false; B('bkLinks').innerHTML = ''; B('bkCancel').hidden = false; B('bkProg').hidden = false; updateSums(); const used = new Set();
+  const s = S(); BK.busy = true; BK.cancel = false; B('bkLinks').innerHTML = ''; B('bkCancel').hidden = false; B('bkProg').hidden = false; updateSums(); const used = new Set(), failed = [];
   try{
     for(let fi = 0; fi < BK.files.length; fi++){
       const f = BK.files[fi]; msg('Reading ' + f.name + '…');
@@ -8567,9 +8569,12 @@ async function run(){
         const pbk0 = pbRead('bkPb'), pbk = pbk0 && {...pbk0, coverFirst: !!(pag.segs[0] && pag.segs[0].cover)};
         if(s.xtch) add(buildXtch(mode, chs, md, false, false, pbk), base + '.xtch');
         if(s.xtc) add(buildXtch(mode, chs, md, false, true, pbk), base + '.xtc');
-      }catch(e){ if(e.message === 'cancelled') throw e; msg('Could not convert ' + f.name + ': ' + e.message); console.error(e); }
+      }catch(e){ if(e.message === 'cancelled') throw e; failed.push('Could not convert ' + f.name + ': ' + (e && e.message || e)); msg(failed[failed.length - 1]); console.error(e); }
     }
-    msg('Done.');
+    const made = B('bkLinks').querySelectorAll('a').length;
+    if(failed.length){ const box = B('bkLinks'), err = document.createElement('div'); err.className = 'bkFail'; err.setAttribute('role', 'alert'); err.innerHTML = failed.map(x => '<p>' + esc(x) + '</p>').join('') + '<p>' + (made ? 'The other files are ready above.' : 'Nothing was converted. Try fewer files at once, or a smaller or different file.') + '</p>'; box.appendChild(err); }
+    msg(failed.length ? (made ? 'Done, with ' + failed.length + ' problem' + (failed.length > 1 ? 's' : '') + ':' : 'Nothing was converted:') : (made ? 'Done.' : 'Done, but no file was made. Tick at least one output format.'));
+    if(made || failed.length) setTimeout(() => { const l = B('bkLinks'); const g = l.closest('.wsPane,.step,section') || l; if(l.closest('.wsPane') && l.closest('.wsPane').style.display === 'none') return; l.scrollIntoView({block: 'center', behavior: 'smooth'}); }, 300);
   }catch(e){ msg(e.message === 'cancelled' ? 'Cancelled.' : e.message); }
   BK.busy = false; B('bkCancel').hidden = true; B('bkProg').hidden = true; updateSums();
 }
