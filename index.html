@@ -545,12 +545,34 @@ body.bkMode{padding-bottom:18px}
 .mtGo{background:var(--acc)!important;color:var(--onacc)!important;font-weight:700}.mtGo:disabled{background:var(--card)!important;color:var(--mut)!important;opacity:.7}
 #mtLinks a{display:block;margin:6px 0;padding:8px 12px;border:1.5px solid var(--ink);border-left:8px solid var(--acc);border-radius:6px;box-shadow:2px 2px 0 var(--hard);text-decoration:none;color:var(--fg);background:var(--field);overflow-wrap:anywhere}
 .mtNote{margin:6px 0;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);overflow-wrap:anywhere}.mtNote p,.mtErr p{margin:3px 0}
-.mtCard{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--card)}
-.mtCard>summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}
-.mtCard .mtFmt{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:1px 7px;margin-right:6px;border-radius:999px;background:var(--acc);color:var(--onacc);vertical-align:1px}
-.mtCard .mgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.mtCard textarea{width:100%;box-sizing:border-box}
-.mtCard .mtChg{font-size:.78rem;color:var(--acc);font-weight:600;margin-left:8px}
+.mtRow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin:10px 0;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.mtRow>*{min-width:0}.mtFile{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.mtName{flex:1 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtAct{display:flex;gap:6px;flex-wrap:wrap}.mtAct .btn2{padding:3px 10px;font-size:.8rem}
+.mtFmt{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:1px 7px;border-radius:999px;background:var(--acc);color:var(--onacc)}
+.mtChg{font-size:.78rem;color:var(--acc);font-weight:700}
+.mtF{display:block;grid-column:span 12}.mtF>span{display:block;font-size:.74rem;color:var(--mut);margin-bottom:1px}.mtF input,.mtF textarea{width:100%;box-sizing:border-box;min-width:0}
+.mtF.k-volume,.mtF.k-year,.mtF.k-lang,.mtF.k-count{grid-column:span 6}
+.mtNA{display:none}.mtMore{display:contents}.mtXn{grid-column:1/-1}.mtHdr{display:none}
+.mtCov{grid-column:1/-1;margin:2px 0 0;padding:8px 10px;border:1.5px dashed var(--line);border-radius:8px}.mtCov img{display:block;max-height:110px;max-width:100%;margin:6px 0;border:1.5px solid var(--ink);border-radius:4px}.mtCov select{display:block;max-width:100%;margin:6px 0}.mtCov small{display:block}.mtPics{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.mtPics figure{margin:0;display:flex;flex-direction:column;gap:3px;max-width:140px}.mtPics img{margin:0!important}
+@media (min-width:600px){.mtF.k-title,.mtF.k-author,.mtF.k-series,.mtF.k-publisher,.mtF.k-genre,.mtF.k-tags,.mtF.k-artist,.mtF.k-translator{grid-column:span 6}.mtF.k-volume,.mtF.k-year,.mtF.k-lang,.mtF.k-count{grid-column:span 3}}
+@media (min-width:1000px){.mtF.k-title,.mtF.k-author,.mtF.k-series,.mtF.k-publisher,.mtF.k-genre,.mtF.k-tags,.mtF.k-artist,.mtF.k-translator{grid-column:span 4}.mtF.k-volume,.mtF.k-year,.mtF.k-lang,.mtF.k-count{grid-column:span 2}}
+/* Desktop layout: a spreadsheet, one row per file with every field in view */
+@media (min-width:1100px){
+:root[data-ui=new][data-ui=new] #pgMeta .mtWrap{max-width:none}
+:root[data-ui=new][data-ui=new] #pgMeta{--mtc:minmax(190px,1.3fr) minmax(0,1.7fr) minmax(0,1.2fr) minmax(0,1.1fr) 62px minmax(0,1.1fr) 70px 58px}
+:root[data-ui=new][data-ui=new] .mtHdr{display:grid;grid-template-columns:var(--mtc);gap:8px;padding:6px 10px;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--surface);z-index:2}
+:root[data-ui=new][data-ui=new] .mtHdr[hidden]{display:none}
+:root[data-ui=new][data-ui=new] .mtRow{grid-template-columns:var(--mtc);align-items:center;gap:4px 8px;margin:0;padding:8px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+:root[data-ui=new][data-ui=new] .mtRow:nth-child(odd){background:color-mix(in srgb,var(--card) 55%,transparent)}
+:root[data-ui=new][data-ui=new] .mtRow:hover{background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+:root[data-ui=new][data-ui=new] .mtFile{grid-column:auto;flex-direction:column;align-items:flex-start;gap:3px}:root[data-ui=new][data-ui=new] .mtName{flex:none;max-width:100%}
+:root[data-ui=new][data-ui=new] .mtNA{display:block;text-align:center;color:var(--mut)}
+:root[data-ui=new][data-ui=new] .mtRow>.mtF{grid-column:auto!important}:root[data-ui=new][data-ui=new] .mtRow>.mtF>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root[data-ui=new][data-ui=new] .mtMore{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;padding:0 0 2px 4px}
+:root[data-ui=new][data-ui=new] .mtMore .mtF{grid-column:auto!important;flex:1 1 150px}:root[data-ui=new][data-ui=new] .mtMore .mtF.k-count{flex:0 1 90px}:root[data-ui=new][data-ui=new] .mtMore .mtF.k-desc{flex:3 1 340px}
+:root[data-ui=new][data-ui=new] .mtCov{flex:2 1 340px;margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}:root[data-ui=new][data-ui=new] .mtCov img{max-height:46px;margin:0}:root[data-ui=new][data-ui=new] .mtCov select{margin:0;max-width:260px}
+:root[data-ui=new][data-ui=new] .mtXn{grid-column:1/-1;padding-left:4px}
+}
 .mtErr{margin:6px 0;padding:8px 12px;border:2px solid #c0392b;border-radius:10px;background:rgba(192,57,43,.14);overflow-wrap:anywhere}
 :root[data-ui=new][data-ui=new] #pgMeta:not([hidden]){display:block;padding:14px 16px 40px}
 
@@ -621,7 +643,18 @@ body.bkMode{padding-bottom:18px}
 #mlBat{width:min(820px,96vw);height:auto;max-height:92vh}#mlBat[open]{display:block;height:auto}
 .mbBar{height:5px;background:rgba(128,128,128,.25);border-radius:3px;margin:6px 0;overflow:hidden}.mbBar i{display:block;height:100%;width:0;background:var(--accent,#e0a800);transition:width .2s}
 .mbR{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)}.mbR b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mbR select{grid-column:2;max-width:100%}.mbR>small{grid-column:2}.mbR.mbNo{opacity:.65}.mbRev,.mlAll{grid-column:1/-1;font-size:.82rem}.mbRev summary,.mlAll summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mbT{width:100%;border-collapse:collapse;margin:4px 0}.mbT th,.mbT td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top;word-break:break-word}.mbDim{opacity:.6}.mlWarn{color:#b3261e;font-weight:600}.mlCache{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}.mbTW{overflow-x:auto;max-height:55vh}.mbTbl{min-width:980px}.mbTbl th{white-space:nowrap;word-break:normal}.mbTbl td:nth-child(2){white-space:nowrap;word-break:normal;max-width:210px;overflow:hidden;text-overflow:ellipsis}.mbTbl td:nth-child(3){min-width:130px}.mbTbl input[type=text]{width:100%;min-width:110px;box-sizing:border-box}.mbTbl select{max-width:200px}.mbTbl td.ch input[type=text]{background:rgba(240,185,15,.22)}.mbTbl td.ed input[type=text]{outline:2px solid var(--accent,#e0a800)}.mlUndo{margin-left:6px}.mlAll{margin-top:8px}
+.mbR select{grid-column:2;max-width:100%}.mbR>small{grid-column:2}.mbR.mbNo{opacity:.65}.mbRev,.mlAll{grid-column:1/-1;font-size:.82rem}.mbRev summary,.mlAll summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mbT{width:100%;border-collapse:collapse;margin:4px 0}.mbT th,.mbT td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top;word-break:break-word}.mbDim{opacity:.6}.mlWarn{color:#b3261e;font-weight:600}.mlCache{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}.mbTW{max-height:62vh;overflow-y:auto;overflow-x:hidden}#mlBat.mbWide{width:min(1240px,98vw)}
+.mbTbl{table-layout:fixed;width:100%;min-width:0}.mbTbl th{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
+.mbTbl th:nth-child(1){width:30px}.mbTbl th:nth-child(2){width:11%}.mbTbl th:nth-child(3){width:16%}.mbTbl th.c-volume{width:6%}.mbTbl th.c-year{width:6%}.mbTbl th.c-lang{width:7%}.mbTbl th.c-cover{width:17%}.mbTbl td.c-cover img{width:34px;height:50px;object-fit:cover;border:1px solid var(--ink);border-radius:3px;vertical-align:middle;background:#ddd}.mbCvk{display:block;font-size:.74rem;margin-top:3px}.mbTbl td.c-cover select{margin-top:3px;font-size:.74rem}.mbNc{display:inline-block;font-size:.72rem;opacity:.65;padding:0 4px}
+.mbTbl td{min-width:0}.mbTbl td.c-file{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis}.mbTbl select{width:100%;max-width:100%;min-width:0}
+.mbTbl input[type=text]{width:100%;min-width:0;box-sizing:border-box;padding:4px 6px}.mbTbl td.ch input[type=text]{background:rgba(240,185,15,.22)}.mbTbl td.ed input[type=text]{outline:2px solid var(--accent,#e0a800)}
+@media (max-width:900px){
+.mbTbl,.mbTbl tbody{display:block;width:100%}.mbTbl thead{display:none}
+.mbTbl tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;padding:8px;margin:8px 0;border:1.5px solid var(--line);border-radius:10px}
+.mbTbl td{display:block;border:0;padding:0;grid-column:span 3}.mbTbl td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;opacity:.7;margin-bottom:1px}
+.mbTbl td:nth-child(1){grid-column:span 1;align-self:center}.mbTbl td.c-file{grid-column:span 5;align-self:center}.mbTbl td.c-file::before{display:none}
+.mbTbl td.c-match,.mbTbl td.c-title,.mbTbl td.c-desc{grid-column:1/-1}.mbTbl td.c-volume,.mbTbl td.c-year,.mbTbl td.c-lang{grid-column:span 2}}
+.mlUndo{margin-left:6px}.mlAll{margin-top:8px}
 .pbBox{margin:8px 0 2px;padding:8px 10px;border:1.5px dashed var(--ink,#444);border-radius:10px}.pbSet{display:grid;gap:8px;margin-top:8px}.pbSet input[type=range]{width:50%;vertical-align:middle}.pbPre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pbPre input{flex:1 1 150px;min-width:0}.pbMore summary{cursor:pointer;margin-top:4px}.pbMore .pbSet{margin-top:6px}.pbSet select{max-width:100%}
 #mlDlg{width:min(720px,96vw);height:auto;max-height:92vh}#mlDlg[open]{display:block;height:auto}
 .mlQ{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}.mlQ label{display:flex;flex-direction:column;gap:2px;font-size:.85rem}.mlQ input,.mlQ select{width:100%}
@@ -1015,6 +1048,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <small>Each file shows what it has now. Change what you like. A blank field keeps what the file already has. XTC and XTCH files store only title, author, publisher and language.</small>
 <div class="edBtns mtBtns"><button type="button" class="btn2" id="mtName" disabled>Fill from file names</button><button type="button" class="btn2" id="mtCopy" disabled>Copy author, series, publisher, year, language from file 1 to all</button><button type="button" class="btn2" id="mtOnline" disabled>Look up all online</button><button type="button" class="btn2" id="mtClear" disabled>Remove all files</button></div>
 <small id="mtMsg2"></small>
+<div class="mtHdr" id="mtHdr" hidden><span>File</span><span>Title</span><span>Author</span><span>Series</span><span>Vol.</span><span>Publisher</span><span>Year</span><span>Lang.</span></div>
 <div id="mtCards"></div>
 </div></section>
 <section class="step" id="mtSave"><div class="stH"><span class="num">3</span><span class="stitle">Save</span><span class="ssum" id="mtSum3"></span></div><div class="stBody">
@@ -1257,7 +1291,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <dialog id="newDlg">
   <h2>&#127820; What's new</h2>
   <small>Recent updates to Banana Converter. You can open this again from the What's new button at the top.</small>
-  <ul class="nl"><li><b>Progress bar tab</b> – For XTC and XTCH files in every mode, with its own tab. Choose the position (top or bottom), thickness, style, ticks and a text label (percentage, page counter or chapter name). A live preview shows the result, and the bar always fills left to right.</li><li><b>Second bar and chapter names</b> – Add a thin second bar for progress inside the current chapter, and show the chapter name next to the bar. This needs chapter data, so it appears in converted files but not in the quick preview.</li><li><b>Your own bar presets</b> – Save the bar settings under a name and pick them again later, next to the ready-made presets.</li><li><b>Chapters tab</b> – Chapters moved out of Files into their own tab. Rename, remove or add chapters, and pick where each one starts.</li><li><b>Online lookup for metadata</b> – Find title, author, series, volume, year, cover and description online, for one file or for many at once. You review what was found before anything is applied. The 'i' buttons and the Web page field are gone.</li><li><b>Smarter lookup</b> – File names are cleaned up before searching (scan tags, brackets, 'v01', 'Vol. 1'). The volume number is detected, with a warning if it is higher than the series total. Details from several sources are merged, and Remember results can be cleared or switched off.</li><li><b>Fix many files at once</b> – After a batch lookup, an editable table lets you correct title, author, series, volume and more for every file. Undo last lookup puts the old details back.</li><li><b>Write details into a copy</b> – Save the found details into a copy of your CBZ/ZIP (ComicInfo.xml) or EPUB (OPF). Your original is not touched. Other formats are skipped.</li><li><b>New Metadata mode</b> – A fourth tab for when you only want to fix the details of files you already have. Add CBZ, EPUB, XTC or XTCH files, edit the title, author, series, volume and more (or fill from file names, or look up online), and save. Only the details inside the file change; the pages and text are copied across untouched.</li>
+  <ul class="nl"><li><b>Progress bar tab</b> – For XTC and XTCH files in every mode, with its own tab. Choose the position (top or bottom), thickness, style, ticks and a text label (percentage, page counter or chapter name). A live preview shows the result, and the bar always fills left to right.</li><li><b>Second bar and chapter names</b> – Add a thin second bar for progress inside the current chapter, and show the chapter name next to the bar. This needs chapter data, so it appears in converted files but not in the quick preview.</li><li><b>Your own bar presets</b> – Save the bar settings under a name and pick them again later, next to the ready-made presets.</li><li><b>Chapters tab</b> – Chapters moved out of Files into their own tab. Rename, remove or add chapters, and pick where each one starts.</li><li><b>Online lookup for metadata</b> – Find title, author, series, volume, year, cover and description online, for one file or for many at once. You review what was found before anything is applied. The 'i' buttons and the Web page field are gone.</li><li><b>Smarter lookup</b> – File names are cleaned up before searching (scan tags, brackets, 'v01', 'Vol. 1'). The volume number is detected, with a warning if it is higher than the series total. Details from several sources are merged, and Remember results can be cleared or switched off.</li><li><b>Fix many files at once</b> – After a batch lookup, an editable table lets you correct title, author, series, volume and more for every file. Undo last lookup puts the old details back.</li><li><b>Write details into a copy</b> – Save the found details into a copy of your CBZ/ZIP (ComicInfo.xml) or EPUB (OPF). Your original is not touched. Other formats are skipped.</li><li><b>New Metadata mode</b> – A fourth tab for when you only want to fix the details of files you already have. Add CBZ, EPUB, XTC or XTCH files, edit the title, author, series, volume and more (or fill from file names, or look up online), and save. Covers too: replace or add page 1 in a CBZ, set the cover picture of an EPUB, and replace or add page 1 or a thumbnail in XTC and XTCH. Everything on one screen with no sideways scrolling, and a spreadsheet-style layout in Desktop mode.</li>
   <li><b>EPUB stays an EPUB (Books)</b> – EPUB output no longer turns pages into pictures. An EPUB you add keeps its own content and only gets your new details, and TXT, FB2 and text PDFs become a small text EPUB. Only XTC and XTCH make page images.</li><li><b>New tab order</b> – Comics: Files, Reader, Output, Panels, Image, Progress bar, Chapters, Metadata, Export. Books and Papers follow the same idea. Recommended Settings is now a button at the top, next to How to use and Tips and fixes.</li><li><b>Earlier updates still here</b> – Trim empty margins, Manhwa / webtoon mode, interface languages, shareable settings, Desktop mode and Keep panel size are all still available.</li></ul>
   <div class="nbar"><button type="button" class="btn2" id="newClose">Got it</button></div>
 </dialog>
@@ -1365,6 +1399,14 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
       <li>Edit the fields, or use <b>Fill from file names</b>, <b>Copy author, series, publisher, year, language from file 1 to all</b> or <b>Look up all online</b> (or the lookup on one file's card). Changed fields are marked.</li>
       <li>Press <b>Save updated files</b>. You get a file of the same type for each one. By default " (updated)" is added to the name so your original is never overwritten; untick that to keep the original name.</li>
     </ol>
+    <h3>Covers</h3>
+    <ul>
+      <li>On each file, choose a cover picture and how to use it.</li>
+      <li><b>CBZ</b> – replace page 1 with the picture, or add it as a new page 1 and keep all the old pages.</li>
+      <li><b>EPUB</b> – the picture becomes the cover, replacing the old one or adding one if there was none.</li>
+      <li><b>XTC and XTCH</b> – a cover thumbnail only (pages untouched, experimental), replace page 1, or add a new page 1 in front. Adding a page makes the file a little bigger and moves the chapters on by one.</li>
+      <li>Lookup can fetch a cover too: tick "Also add covers" in the lookup window.</li>
+    </ul>
     <h3>Good to know</h3>
     <ul>
       <li>A blank field keeps what the file already has, so a detail can be changed but not emptied here.</li>
@@ -3664,7 +3706,7 @@ const MLD = (() => {
     }
     if(cfg.cover){
       const seen = new Set(); res.forEach(x => { if(x.cover && !seen.has(x.cover)){ seen.add(x.cover); covs.push({u: x.cover, s: ML.NAMES[x.src]}); } });
-      if(covs.length){ const st = Math.max(0, covs.findIndex(c => c.u === r.cover)); h += '<div class="mlFR"><label><b>Cover picture</b></label><div class="mlCovs"><label class="mlCv"><input type="radio" name="mlCov" value="-1"><span class="mlNo"></span><small>Keep</small></label>' + covs.map((c, i) => `<label class="mlCv"><input type="radio" name="mlCov" value="${i}"${i === st ? ' checked' : ''}><img src="${esc2(c.u)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc2(c.s)}</small></label>`).join('') + '</div></div>'; any = true; }
+      if(covs.length){ const st = Math.max(0, covs.findIndex(c => c.u === r.cover)); h += `<div class="mlFR"><label><b>Cover picture</b></label><div class="mlCovs"><label class="mlCv"><input type="radio" name="mlCov" value="-1">${cfg.curCover ? `<img src="${esc2(cfg.curCover)}" alt="">` : '<span class="mlNo"></span>'}<small>${cfg.curCover ? 'Current (keep)' : 'Keep'}</small></label>` + covs.map((c, i) => `<label class="mlCv"><input type="radio" name="mlCov" value="${i}"${i === st ? ' checked' : ''}><img src="${esc2(c.u)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc2(c.s)}</small></label>`).join('') + '</div></div>'; any = true; }
     }
     let all = '<details class="mlAll"><summary>Everything found in this match</summary><table class="mbT"><thead><tr><th>Field</th><th>Now</th><th>Found</th></tr></thead><tbody>';
     for(const [k, l] of keysOf(cfg)){ const v = String(r[k] || '').trim(); if(!v) continue; const cur = String(cfg.get(k) || '').trim(); all += `<tr><td>${l}</td><td>${esc2(short(cur, 60)) || '<small>blank</small>'}</td><td title="${esc2(v)}">${esc2(short(v, 160))}${cur === v ? ' <small>(same)</small>' : ''}</td></tr>`; }
@@ -3735,12 +3777,12 @@ const MLD = (() => {
       const v = String(r[k] || '').trim(); if(!v) continue; const st = bState(it, k, r), cur = String(it.get(k) || '').trim();
       h += `<tr class="${st === 'ok' ? '' : 'mbDim'}"><td><input type="checkbox" data-f="${k}" ${st === 'ok' ? (it.off.has(k) ? '' : 'checked') : (st === 'same' ? 'disabled' : '')} aria-label="Use ${esc2(l)}"></td><td>${l}</td><td>${esc2(short(cur, 60)) || '<small>blank</small>'}</td><td title="${esc2(v)}">${esc2(short(v, 120))}${st === 'ok' ? '' : ' <small>(' + WHY[st] + (st === 'same' ? '' : ', tick to use') + ')</small>'}</td><td><small>${esc2(srcName(r, k) || '')}</small></td></tr>`;
     }
-    if(it.cover && r.cover) h += `<tr><td><input type="checkbox" data-f="cover" ${g('mbC').checked && !it.off.has('cover') ? 'checked' : ''} ${g('mbC').checked ? '' : 'disabled'} aria-label="Use the cover"></td><td>Cover</td><td></td><td><img src="${esc2(r.cover)}" alt="" height="64" referrerpolicy="no-referrer" onerror="this.replaceWith('could not be previewed')"></td><td><small>${esc2(srcName(r, 'cover') || '')}</small></td></tr>`;
+    if(it.cover && r.cover) h += `<tr><td><input type="checkbox" data-f="cover" ${g('mbC').checked && !it.off.has('cover') ? 'checked' : ''} ${g('mbC').checked ? '' : 'disabled'} aria-label="Use the cover"></td><td>Cover</td><td>${it.curCover ? `<img src="${esc2(it.curCover)}" alt="Current cover" height="64">` : ''}</td><td><img src="${esc2(r.cover)}" alt="" height="64" referrerpolicy="no-referrer" onerror="this.replaceWith('could not be previewed')"></td><td><small>${esc2(srcName(r, 'cover') || '')}</small></td></tr>`;
     return h + '</tbody></table>';
   }
   const matchOpts = it => it.res.map((r, j) => `<option value="${j}"${j === it.pick ? ' selected' : ''}>${esc2(short(r.title, 40))} — ${esc2([r.author, r.year, ML.NAMES[r.src]].filter(Boolean).join(' · '))}</option>`).join('');
   function bRows(){
-    const box = g('mbRows'); box.innerHTML = ''; g('mbView').textContent = bt.view === 'table' ? 'Back to the list' : 'Edit all in a table';
+    const box = g('mbRows'); box.innerHTML = ''; g('mbView').textContent = bt.view === 'table' ? 'Back to the list' : 'Edit all in a table'; g('mlBat').classList.toggle('mbWide', bt.view === 'table');
     if(bt.view === 'table') return bTable(box);
     bt.items.forEach(it => {
       const d = document.createElement('div'); d.className = 'mbR' + (it.on ? '' : ' mbNo'); const has = it.res && it.res.length;
@@ -3758,11 +3800,11 @@ const MLD = (() => {
   // table: one row per file, every cell editable; edits are applied even where the match would have kept the old value
   function bTable(box){
     const first = bt.items[0], vk = first && first.volKey, cols = [['title', 'Title'], ['author', 'Author'], ['series', 'Series'], ...(vk ? [[vk, 'Volume']] : []), ['publisher', 'Publisher'], ['year', 'Year'], ['lang', 'Language'], ['genre', 'Genres']].filter(([k]) => !first.keys || first.keys.includes(k) || k === vk);
-    let h = '<div class="mbTW"><table class="mbT mbTbl"><thead><tr><th></th><th>File</th><th>Match</th>' + cols.map(c => '<th>' + c[1] + '</th>').join('') + '</tr></thead><tbody>';
+    let h = '<div class="mbTW"><table class="mbT mbTbl"><thead><tr><th></th><th>File</th><th>Match</th>' + cols.map(c => '<th class="c-' + c[0] + '">' + c[1] + '</th>').join('') + (bt.items.some(x => x.cover) ? '<th class="c-cover">Cover: now, found</th>' : '') + '</tr></thead><tbody>';
     bt.items.forEach((it, i) => {
       const has = it.res && it.res.length;
-      h += `<tr data-i="${i}"><td><input type="checkbox" class="tk" ${it.on ? 'checked' : ''} aria-label="Apply to ${esc2(it.name)}"></td><td title="${esc2(it.name)}">${esc2(short(it.name, 26))}</td><td>${has ? `<select class="pk">${matchOpts(it)}</select>` : '<small>' + (it.res ? 'No match' : 'Waiting…') + '</small>'}</td>` +
-        cols.map(([k]) => { const v = afterVal(it, k), cur = String(it.get(k) || ''); return `<td class="${it.edit && k in it.edit ? 'ed' : ''} ${v.trim() !== cur.trim() ? 'ch' : ''}"><input type="text" data-k="${k}" value="${esc2(v)}" aria-label="${c0(cols, k)} for ${esc2(it.name)}"></td>`; }).join('') + '</tr>';
+      h += `<tr data-i="${i}"><td><input type="checkbox" class="tk" ${it.on ? 'checked' : ''} aria-label="Apply to ${esc2(it.name)}"></td><td class="c-file" data-l="File" title="${esc2(it.name)}">${esc2(short(it.name, 40))}</td><td class="c-match" data-l="Match">${has ? `<select class="pk">${matchOpts(it)}</select>` : '<small>' + (it.res ? 'No match' : 'Waiting…') + '</small>'}</td>` +
+        cols.map(([k]) => { const v = afterVal(it, k), cur = String(it.get(k) || ''); return `<td data-l="${c0(cols, k)}" class="c-${k} ${it.edit && k in it.edit ? 'ed' : ''} ${v.trim() !== cur.trim() ? 'ch' : ''}"><input type="text" data-k="${k}" value="${esc2(v)}" aria-label="${c0(cols, k)} for ${esc2(it.name)}"></td>`; }).join('') + (bt.items.some(x => x.cover) ? (() => { const r = eff(it); return `<td class="c-cover" data-l="Cover: now, found">${it.cover ? (it.curCover ? `<img src="${esc2(it.curCover)}" alt="Current cover" title="Cover now in the file">` : '<span class="mbNc" title="No cover in the file">none</span>') + (r && r.cover ? ` <img src="${esc2(r.cover)}" alt="Found cover" title="Cover found online" referrerpolicy="no-referrer" onerror="this.remove()"><label class="mbCvk"><input type="checkbox" data-cv ${g('mbC').checked && !it.off.has('cover') ? 'checked' : ''} ${g('mbC').checked ? '' : 'disabled'}> use the found cover</label>` + (it.coverModes ? `<select data-cm aria-label="How to use the cover">${it.coverModes.map(([v, t]) => `<option value="${v}"${it.getCoverMode && it.getCoverMode() === v ? ' selected' : ''}>${esc2(t)}</option>`).join('')}</select>` : '') : ' <span class="mbNc">–</span>') : ''}</td>`; })() : '') + '</tr>';
     });
     box.innerHTML = h + '</tbody></table></div><small>Yellow cells will change. Typing in a cell ticks the file and always applies what you typed.</small>';
     box.querySelector('tbody').addEventListener('input', e => {
@@ -3771,7 +3813,9 @@ const MLD = (() => {
     });
     box.querySelector('tbody').addEventListener('change', e => {
       const tr = e.target.closest('tr'); if(!tr) return; const it = bt.items[+tr.dataset.i];
-      if(e.target.classList.contains('tk')) it.on = e.target.checked; else if(e.target.classList.contains('pk')){ it.pick = +e.target.value; it.off = new Set(); it.edit = {}; bRows(); }
+      if(e.target.dataset.cv !== undefined){ if(e.target.checked) it.off.delete('cover'); else it.off.add('cover'); if(e.target.checked){ it.on = true; tr.querySelector('.tk').checked = true; } }
+      else if(e.target.dataset.cm !== undefined){ if(it.setCoverMode) it.setCoverMode(e.target.value); }
+      else if(e.target.classList.contains('tk')) it.on = e.target.checked; else if(e.target.classList.contains('pk')){ it.pick = +e.target.value; it.off = new Set(); it.edit = {}; bRows(); }
     });
   }
   const c0 = (cols, k) => (cols.find(c => c[0] === k) || [k, k])[1];
@@ -3811,7 +3855,7 @@ const MLD = (() => {
     if(files && t.msgEl) attachUndo(t.msgEl, async () => { for(const u of undo){ if(u.it.restore) u.it.restore(u.state); else for(const k in u.state) u.it.set(k, u.state[k]); } }, t.refresh);
   }
   function batch(items, kind, o){
-    o = o || {}; bt = {items: items.map(it => Object.assign(it, {res: null, on: false, pick: -1, off: new Set(), force: new Set(), edit: {}, rev: false, _eff: null})), done: o.done, msgEl: o.msgEl, refresh: o.refresh, stop: false, view: 'list'};
+    o = o || {}; bt = {items: items.map(it => Object.assign(it, {res: null, on: false, pick: -1, off: new Set(), force: new Set(), edit: {}, rev: false, _eff: null})), done: o.done, msgEl: o.msgEl, refresh: o.refresh, stop: false, view: document.documentElement.dataset.ui === 'new' ? 'table' : 'list'};
     g('mbK').value = kind || 'book'; g('mbCL').style.display = items.some(x => x.cover) ? '' : 'none'; g('mbSt').textContent = items.length + (items.length === 1 ? ' file' : ' files') + ' ready.'; g('mbPg').style.width = '0';
     g('mbNotes').innerHTML = ''; g('mbApply').disabled = true; g('mbGo').disabled = false; g('mbStop').disabled = true; bRows(); cacheRender(); g('mlBat').showModal();
     if(o.auto !== false) bRun();
@@ -3945,18 +3989,21 @@ async function zipPatchCopy(file, repl){   // repl: [{name, match(name) -> bool,
   }
   const byOff = ents.slice().sort((a, b) => a.off - b.off); byOff.forEach((x, i) => { x.end = i + 1 < byOff.length ? byOff[i + 1].off : cdOff; });
   const parts = [], recs = []; let pos = 0;
-  for(const x of byOff){
-    if(repl.some(r => r.match(x.name))) continue;
-    parts.push(file.slice(x.off, x.end)); const rec = cd.slice(x.p, x.p + x.len); new DataView(rec.buffer).setUint32(42, pos, true); recs.push(rec); pos += x.end - x.off;
-  }
-  for(const r of repl){
+  const emit = r => {
     const nb = enc.encode(r.name), crc = crc32(r.data), sz = r.data.length, lh = new DataView(new ArrayBuffer(30));
     lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, sz, true); lh.setUint32(22, sz, true); lh.setUint16(26, nb.length, true);
     parts.push(lh.buffer, nb, r.data);
     const d = new Uint8Array(46 + nb.length), dv = new DataView(d.buffer);
     dv.setUint32(0, 0x02014b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 20, true); dv.setUint16(8, 0x0800, true); dv.setUint16(14, 0x21, true); dv.setUint32(16, crc, true); dv.setUint32(20, sz, true); dv.setUint32(24, sz, true); dv.setUint16(28, nb.length, true); dv.setUint32(42, pos, true); d.set(nb, 46);
     recs.push(d); pos += 30 + nb.length + sz;
+  };
+  repl.filter(r => r.first).forEach(emit);   // new entries that must come before every other entry
+  for(const x of byOff){
+    const hit = repl.find(r => r.match(x.name));
+    if(hit){ if(hit.inPlace) emit(hit); continue; }   // in place: the new entry takes the old one's position
+    parts.push(file.slice(x.off, x.end)); const rec = cd.slice(x.p, x.p + x.len); new DataView(rec.buffer).setUint32(42, pos, true); recs.push(rec); pos += x.end - x.off;
   }
+  repl.filter(r => !r.first && !r.inPlace).forEach(emit);
   let size = 0; recs.forEach(r => { parts.push(r); size += r.length; });
   const eo = new DataView(new ArrayBuffer(22)); eo.setUint32(0, 0x06054b50, true); eo.setUint16(8, recs.length, true); eo.setUint16(10, recs.length, true); eo.setUint32(12, size, true); eo.setUint32(16, pos, true); parts.push(eo.buffer);
   return new Blob(parts, {type: file.type || 'application/zip'});
@@ -6619,7 +6666,7 @@ function stripReload(){
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-12-09a', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-09b', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -8934,7 +8981,7 @@ async function readXtc(f){
   const mo = Number(h.getBigUint64(16, true));
   if(!mo || mo < 56 || mo + 256 > f.size) throw new Error('This file has no details block to change.');
   const u = new Uint8Array(await f.slice(mo, mo + 256).arrayBuffer());
-  return {mo, vals: {title: cstr(u, 0, 128), author: cstr(u, 0x80, 64), publisher: cstr(u, 0xC0, 32), lang: cstr(u, 0xE0, 16)}};
+  return {mo, n: h.getUint16(6, true), vals: {title: cstr(u, 0, 128), author: cstr(u, 0x80, 64), publisher: cstr(u, 0xC0, 32), lang: cstr(u, 0xE0, 16)}};
 }
 async function readCbz(f){
   const ents = await readZip(f), ci = ents.find(x => /(^|\/)comicinfo\.xml$/i.test(x.name));
@@ -8974,32 +9021,199 @@ function diffOf(it){
   return d;
 }
 
+/* ---- covers ---- */
+const IMG_RX = /\.(jpe?g|png|webp|gif|avif|bmp)$/i, natCmp = (a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'});
+const dirOf = n => n.includes('/') ? n.slice(0, n.lastIndexOf('/') + 1) : '', baseOf = n => n.slice(n.lastIndexOf('/') + 1);
+async function bitmapOf(file){ try{ return await createImageBitmap(file); }catch(e){ throw new Error('That picture could not be opened.'); } }
+function canvasOf(bm, W, H, fill){   // the picture fitted whole inside W x H on white
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', {willReadFrequently: true});
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  const s = Math.min(W / bm.width, H / bm.height), w = Math.max(1, Math.round(bm.width * s)), h = Math.max(1, Math.round(bm.height * s)); x.drawImage(bm, Math.round((W - w) / 2), Math.round((H - h) / 2), w, h); return c;
+}
+// the picture as bytes in a type pages and covers can use: JPEG and PNG are kept as they are, anything else becomes JPEG; `want` forces a type
+async function coverBytes(file, want){
+  const t = (file.type || '').toLowerCase(), isJ = t === 'image/jpeg' || /\.jpe?g$/i.test(file.name), isP = t === 'image/png' || /\.png$/i.test(file.name);
+  if(!want && (isJ || isP)) return {bytes: new Uint8Array(await file.arrayBuffer()), ext: isP ? 'png' : 'jpg', mime: isP ? 'image/png' : 'image/jpeg'};
+  if((want === 'jpg' && isJ) || (want === 'png' && isP)) return {bytes: new Uint8Array(await file.arrayBuffer()), ext: want, mime: want === 'png' ? 'image/png' : 'image/jpeg'};
+  const bm = await bitmapOf(file), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; const x = c.getContext('2d');
+  if(want !== 'png'){ x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); } x.drawImage(bm, 0, 0);
+  const png = want === 'png', bl = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.92));
+  return {bytes: new Uint8Array(await bl.arrayBuffer()), ext: png ? 'png' : 'jpg', mime: png ? 'image/png' : 'image/jpeg'};
+}
+async function cbzCover(file, cov, mode){
+  const ents = await readZip(file), pages = ents.filter(e => IMG_RX.test(e.name) && !/(^|\/)(__MACOSX\/|\.)/.test(e.name) && !e.name.endsWith('/')).sort((a, b) => natCmp(a.name, b.name));
+  if(!pages.length) throw new Error('This file has no page pictures to put a cover in front of.');
+  const first = pages[0], img = await coverBytes(cov), repl = [];
+  if(mode === 'replace'){
+    const stem = baseOf(first.name).replace(/\.[^.]+$/, ''); repl.push({name: dirOf(first.name) + stem + '.' + img.ext, match: n => n === first.name, data: img.bytes, inPlace: true});
+  }else{
+    repl.push({name: dirOf(first.name) + '!cover.' + img.ext, match: () => false, data: img.bytes, first: true});
+    const ci = ents.find(x => /(^|\/)comicinfo\.xml$/i.test(x.name));
+    if(ci){   // keep the page list in ComicInfo.xml in step with the new first page
+      try{
+        const doc = new DOMParser().parseFromString(await (await extract(file, ci)).text(), 'application/xml');
+        if(!doc.getElementsByTagName('parsererror').length){
+          const root = doc.documentElement, pg = doc.getElementsByTagName('Pages')[0], pc = doc.getElementsByTagName('PageCount')[0];
+          if(pc && /^\d+$/.test(pc.textContent.trim())) pc.textContent = String(+pc.textContent.trim() + 1);
+          if(pg){ Array.from(pg.getElementsByTagName('Page')).forEach(e => { const i = parseInt(e.getAttribute('Image'), 10); if(!isNaN(i)) e.setAttribute('Image', String(i + 1)); }); const n = doc.createElementNS(root.namespaceURI, 'Page'); n.setAttribute('Image', '0'); n.setAttribute('Type', 'FrontCover'); pg.insertBefore(n, pg.firstChild); }
+          repl.push({name: ci.name, match: n => n === ci.name, data: enc8.encode('<?xml version="1.0" encoding="utf-8"?>\n' + new XMLSerializer().serializeToString(root)), inPlace: true});
+        }
+      }catch(e){ console.warn(e); }
+    }
+  }
+  return zipPatchCopy(file, repl);
+}
+async function epubCover(file, cov){
+  const ents = await readZip(file), by = n => ents.find(x => x.name === n), P = new DOMParser(), cont = by('META-INF/container.xml');
+  if(!cont) throw new Error('This EPUB has no container file.');
+  const rf = P.parseFromString(await (await extract(file, cont)).text(), 'application/xml').getElementsByTagName('rootfile')[0], path = rf && rf.getAttribute('full-path'), oe = path && by(path);
+  if(!oe) throw new Error('This EPUB has no package file.');
+  const doc = P.parseFromString(await (await extract(file, oe)).text(), 'application/xml'), md = doc.getElementsByTagName('metadata')[0], man = doc.getElementsByTagName('manifest')[0];
+  if(!md || !man || doc.getElementsByTagName('parsererror').length) throw new Error('The package file could not be read.');
+  const items = Array.from(man.getElementsByTagName('item')), base = dirOf(path), repl = [];
+  let it = items.find(i => /(^|\s)cover-image(\s|$)/.test(i.getAttribute('properties') || ''));
+  if(!it){ const m = Array.from(md.getElementsByTagName('meta')).find(e => e.getAttribute('name') === 'cover'); if(m){ const id = m.getAttribute('content'); it = items.find(i => i.getAttribute('id') === id); if(it && !/^image\//.test(it.getAttribute('media-type') || '')) it = null; } }
+  if(it){
+    const href = it.getAttribute('href') || '', old = decodeURIComponent(base + href), oext = (/\.([a-z0-9]+)$/i.exec(href) || [])[1] || '', want = /^jpe?g$/i.test(oext) ? 'jpg' : /^png$/i.test(oext) ? 'png' : '';
+    const img = await coverBytes(cov, want || 'jpg');
+    if(img.ext === (/^jpe?g$/i.test(oext) ? 'jpg' : oext.toLowerCase())) repl.push({name: old, match: n => n === old, data: img.bytes, inPlace: true});
+    else{   // the old picture was another type: point the cover at a new file with the right ending
+      const nh = href.replace(/\.[^.]+$/, '') + '.' + img.ext; it.setAttribute('href', nh); it.setAttribute('media-type', img.mime);
+      repl.push({name: decodeURIComponent(base + nh), match: n => n === old, data: img.bytes, inPlace: true});
+    }
+  }else{
+    const img = await coverBytes(cov, 'jpg'); let nh = 'images/cover.jpg', k = 2; while(by(base + nh)) nh = 'images/cover' + (k++) + '.jpg';
+    let id = 'cover-image'; while(items.some(i => i.getAttribute('id') === id)) id += 'x';
+    const el = doc.createElementNS(man.namespaceURI, 'item'); el.setAttribute('id', id); el.setAttribute('href', nh); el.setAttribute('media-type', 'image/jpeg'); el.setAttribute('properties', 'cover-image'); man.appendChild(el);
+    const mm = doc.createElementNS(md.namespaceURI, 'meta'); mm.setAttribute('name', 'cover'); mm.setAttribute('content', id); md.appendChild(mm);
+    repl.push({name: base + nh, match: () => false, data: img.bytes});
+  }
+  repl.push({name: path, match: n => n === path, data: enc8.encode('<?xml version="1.0" encoding="utf-8"?>\n' + new XMLSerializer().serializeToString(doc.documentElement)), inPlace: true});
+  return zipPatchCopy(file, repl);
+}
+async function curCoverOf(it){
+  const f = it.f;
+  try{
+    if(it.fmt === 'cbz'){
+      const ents = await readZip(f), pg = ents.filter(e => IMG_RX.test(e.name) && !/(^|\/)(__MACOSX\/|\.)/.test(e.name) && !e.name.endsWith('/')).sort((a, b) => natCmp(a.name, b.name))[0];
+      if(!pg) return null; const bl = await extract(f, pg), ext = (/\.([a-z0-9]+)$/i.exec(pg.name) || [])[1].toLowerCase(); return URL.createObjectURL(new Blob([bl], {type: 'image/' + (ext === 'jpg' ? 'jpeg' : ext)}));
+    }
+    if(it.fmt === 'epub'){
+      const ents = await readZip(f), by = n => ents.find(x => x.name === n), P = new DOMParser(), cont = by('META-INF/container.xml'); if(!cont) return null;
+      const rf = P.parseFromString(await (await extract(f, cont)).text(), 'application/xml').getElementsByTagName('rootfile')[0], path = rf && rf.getAttribute('full-path'), oe = path && by(path); if(!oe) return null;
+      const doc = P.parseFromString(await (await extract(f, oe)).text(), 'application/xml'), items2 = Array.from(doc.getElementsByTagName('item'));
+      let im = items2.find(i => /(^|\s)cover-image(\s|$)/.test(i.getAttribute('properties') || ''));
+      if(!im){ const m = Array.from(doc.getElementsByTagName('meta')).find(e => e.getAttribute('name') === 'cover'); if(m) im = items2.find(i => i.getAttribute('id') === m.getAttribute('content')); }
+      if(!im || !/^image\//.test(im.getAttribute('media-type') || '')) return null;
+      const ent = by(decodeURIComponent(dirOf(path) + im.getAttribute('href'))); if(!ent) return null; return URL.createObjectURL(new Blob([await extract(f, ent)], {type: im.getAttribute('media-type')}));
+    }
+    const L = await xtcLayout(f), p0 = L.pages[0], u = new Uint8Array(await f.slice(p0.off, p0.off + p0.size).arrayBuffer()), dv = new DataView(u.buffer), W = dv.getUint16(4, true), H = dv.getUint16(6, true);
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), id = x.createImageData(W, H), d = id.data;
+    if(L.xtch){
+      const bpc = Math.ceil(H / 8), plane = W * bpc, LV = [0, 85, 170, 255];
+      for(let col = 0; col < W; col++){ const xx = W - 1 - col; for(let y = 0; y < H; y++){ const gi = y >> 3, k = y & 7, b1 = (u[22 + col * bpc + gi] >> (7 - k)) & 1, b2 = (u[22 + plane + col * bpc + gi] >> (7 - k)) & 1, lv = Math.max(0, XTH_CODE.indexOf((b1 << 1) | b2)), v = LV[lv], o = (y * W + xx) * 4; d[o] = d[o + 1] = d[o + 2] = v; d[o + 3] = 255; } }
+    }else{
+      const bpr = (W + 7) >> 3; for(let y = 0; y < H; y++) for(let xx = 0; xx < W; xx++){ const v = (u[22 + y * bpr + (xx >> 3)] >> (7 - (xx & 7))) & 1 ? 255 : 0, o = (y * W + xx) * 4; d[o] = d[o + 1] = d[o + 2] = v; d[o + 3] = 255; }
+    }
+    x.putImageData(id, 0, 0); return await new Promise(r => c.toBlob(b => r(b ? URL.createObjectURL(b) : null), 'image/png'));
+  }catch(e){ console.warn('current cover', e); return null; }
+}
+async function xtcLayout(f){
+  const h = new DataView(await f.slice(0, 56).arrayBuffer()), n = h.getUint16(6, true), L = {n, mo: Number(h.getBigUint64(16, true)), io: Number(h.getBigUint64(24, true)), dof: Number(h.getBigUint64(32, true)), to: Number(h.getBigUint64(40, true)), co: Number(h.getBigUint64(48, true)), xtch: h.getUint32(0, true) === 0x48435458};
+  if(!n || L.dof !== L.io + 16 * n || L.io + 16 * n > f.size) throw new Error('This file has an unusual layout, so its pages cannot be changed.');
+  const ix = new DataView(await f.slice(L.io, L.io + 16 * n).arrayBuffer()); L.ix = ix; L.pages = [];
+  for(let i = 0; i < n; i++) L.pages.push({off: Number(ix.getBigUint64(i * 16, true)), size: ix.getUint32(i * 16 + 8, true), w: ix.getUint16(i * 16 + 12, true), h: ix.getUint16(i * 16 + 14, true)});
+  const lastEnd = Math.max(...L.pages.map(p => p.off + p.size)); if(lastEnd > f.size || (L.to && L.to < lastEnd)) throw new Error('This file has an unusual layout, so its pages cannot be changed.');
+  L.lastEnd = lastEnd; return L;
+}
+function grayOf(c){ const x = c.getContext('2d', {willReadFrequently: true}), d = x.getImageData(0, 0, c.width, c.height), q = d.data; for(let i = 0; i < q.length; i += 4) q[i] = q[i + 1] = q[i + 2] = (q[i] * 299 + q[i + 1] * 587 + q[i + 2] * 114) / 1000; x.putImageData(d, 0, 0); return c; }
+async function xtcCover(file, cov, mode){
+  const L = await xtcLayout(file), p0 = L.pages[0], bm = await bitmapOf(cov), W = p0.w, H = p0.h, c = grayOf(canvasOf(bm, W, H)), ctx = c.getContext('2d', {willReadFrequently: true});
+  const dither = (document.getElementById('xDither') || {}).value || 'floyd', thr = parseInt((document.getElementById('xtcThr') || {}).value, 10) || 128;
+  const hd = new Uint8Array(await file.slice(0, 56).arrayBuffer()), hv = new DataView(hd.buffer);
+  if(mode === 'thumb'){
+    const th = makeThumb(c), body = file.slice(0, L.to || L.lastEnd), at = (L.to || L.lastEnd), ti = new DataView(new ArrayBuffer(16)), td = new DataView(th.buffer);
+    ti.setBigUint64(0, BigInt(at + 16), true); ti.setUint32(8, th.length, true); ti.setUint16(12, td.getUint16(4, true), true); ti.setUint16(14, td.getUint16(6, true), true);
+    hv.setUint8(10, 1); hv.setBigUint64(40, BigInt(at), true);
+    return new Blob([hd, body.slice(56), ti.buffer, th], {type: 'application/octet-stream'});
+  }
+  const page = L.xtch ? xthPage(ctx, W, H, dither, null) : xtgPage(ctx, W, H, dither, null, thr);
+  if(mode === 'replace'){
+    if(page.length !== p0.size) throw new Error('The new first page does not fit the old one.');
+    return new Blob([file.slice(0, p0.off), page, file.slice(p0.off + p0.size)], {type: 'application/octet-stream'});
+  }
+  // add: one more index entry in front, the new page first in the data, everything after it moved on
+  const delta = 16 + page.length, n = L.n; hv.setUint16(6, n + 1, true); hv.setBigUint64(32, BigInt(L.dof + 16), true); if(L.to) hv.setBigUint64(40, BigInt(L.to + delta), true);
+  const idx = new Uint8Array(16 * (n + 1)), iv = new DataView(idx.buffer); iv.setBigUint64(0, BigInt(L.dof + 16), true); iv.setUint32(8, page.length, true); iv.setUint16(12, W, true); iv.setUint16(14, H, true);
+  L.pages.forEach((q, i) => { iv.setBigUint64((i + 1) * 16, BigInt(q.off + delta), true); iv.setUint32((i + 1) * 16 + 8, q.size, true); iv.setUint16((i + 1) * 16 + 12, q.w, true); iv.setUint16((i + 1) * 16 + 14, q.h, true); });
+  const mid = new Uint8Array(await file.slice(56, L.io).arrayBuffer());   // details block and chapter table
+  if(L.co){   // chapters: the cover belongs to the first chapter, every other page number moves up by one
+    const cn = new DataView(mid.buffer).getUint16(L.mo - 56 + 0xF6, true), mv = new DataView(mid.buffer);
+    for(let i = 0; i < cn; i++){ const o = L.co - 56 + i * 96 + 80, s0 = mv.getUint16(o, true), e0 = mv.getUint16(o + 2, true); mv.setUint16(o, s0 === 0 ? 0 : s0 + 1, true); mv.setUint16(o + 2, e0 + 1, true); }
+  }
+  const parts = [hd, mid, idx, page, file.slice(L.dof, L.to || file.size)];
+  if(L.to){ const ti = new Uint8Array(await file.slice(L.to, L.to + 16).arrayBuffer()), tv = new DataView(ti.buffer); tv.setBigUint64(0, tv.getBigUint64(0, true) + BigInt(delta), true); parts.push(ti, file.slice(L.to + 16)); }
+  return new Blob(parts, {type: 'application/octet-stream'});
+}
+const COVER_MODES = {
+  cbz: [['replace', 'Replace page 1 with it'], ['add', 'Add it as a new page 1, keeping the old pages']],
+  epub: [['set', 'Use it as the cover picture (replaces the old one, or adds one)']],
+  xtc: [['thumb', 'Cover thumbnail only, pages untouched'], ['replace', 'Replace page 1 with it'], ['add', 'Add it as a new page 1, keeping the old pages']],
+  xtch: [['thumb', 'Cover thumbnail only, pages untouched'], ['replace', 'Replace page 1 with it'], ['add', 'Add it as a new page 1, keeping the old pages']]
+};
+function setCover(it, file){
+  if(it.cover && it.cover.url) URL.revokeObjectURL(it.cover.url);
+  it.cover = file ? {file, url: URL.createObjectURL(file)} : null;
+  if(it.cvImg){ it.cvImg.hidden = !it.cover; if(it.cover) it.cvImg.src = it.cover.url; it.cvName.textContent = it.cover ? file.name : 'No new cover chosen'; it.cvSel.hidden = !it.cover; it.cvClear.hidden = !it.cover; }
+  refreshInfo();
+}
+function coverRow(it){
+  const d = document.createElement('div'); d.className = 'mtCov';
+  const pick = document.createElement('button'); pick.type = 'button'; pick.className = 'btn2'; pick.textContent = 'Choose a cover picture…';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+  it.cvImg = document.createElement('img'); it.cvImg.alt = 'New cover'; it.cvImg.hidden = true;
+  it.cvCur = document.createElement('img'); it.cvCur.alt = 'Cover now in the file'; it.cvCur.hidden = true; it.cvCurT = document.createElement('small'); it.cvCurT.textContent = 'Checking the cover in the file…';
+  it.cvName = document.createElement('small'); it.cvName.textContent = 'No new cover chosen';
+  it.cvSel = document.createElement('select'); it.cvSel.hidden = true; it.cvSel.className = 'mtSel'; COVER_MODES[it.fmt].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; it.cvSel.append(o); });
+  it.cvClear = document.createElement('button'); it.cvClear.type = 'button'; it.cvClear.className = 'btn2'; it.cvClear.textContent = 'Remove it'; it.cvClear.hidden = true;
+  pick.addEventListener('click', () => inp.click()); inp.addEventListener('change', () => { const f = inp.files[0]; inp.value = ''; if(f) setCover(it, f); });
+  it.cvClear.addEventListener('click', () => setCover(it, null)); it.cvSel.addEventListener('change', refreshInfo);
+  const row = document.createElement('div'); row.className = 'edBtns'; row.append(pick, it.cvClear, inp);
+  const pics = document.createElement('div'); pics.className = 'mtPics';
+  const f1 = document.createElement('figure'); f1.append(it.cvCur, it.cvCurT); const f2 = document.createElement('figure'); f2.append(it.cvImg, it.cvName); pics.append(f1, f2);
+  d.append(row, pics, it.cvSel);
+  if(it.fmt === 'xtc' || it.fmt === 'xtch'){ const n = document.createElement('small'); n.textContent = 'The cover thumbnail is experimental and untested on devices. Adding a page makes the file a little bigger.'; d.append(n); }
+  return d;
+}
+
 /* ---- the file cards ---- */
 function refreshInfo(){
-  const n = items.length, ok = items.filter(i => !i.err), ch = ok.filter(i => Object.keys(diffOf(i)).length).length;
+  const n = items.length, ok = items.filter(i => !i.err), ch = ok.filter(i => Object.keys(diffOf(i)).length || i.cover).length;
   M('mtSum').textContent = n ? n + (n === 1 ? ' file' : ' files') : 'none yet';
   M('mtSum2').textContent = ok.length ? (ch ? ch + ' changed' : 'no changes yet') : '';
   M('mtSum3').textContent = ch ? ch + (ch === 1 ? ' file' : ' files') + ' to save' : '';
   ['mtName', 'mtOnline', 'mtClear'].forEach(id => { M(id).disabled = !ok.length && !(id === 'mtClear' && n); });
-  M('mtCopy').disabled = ok.length < 2; M('mtGo').disabled = busy || !ch;
-  items.forEach(i => { if(!i.chg) return; const c = Object.keys(diffOf(i)).length; i.chg.textContent = c ? 'changed' : ''; });
+  M('mtHdr').hidden = !n; M('mtCopy').disabled = ok.length < 2; M('mtGo').disabled = busy || !ch;
+  items.forEach(i => { if(!i.chg) return; const c = Object.keys(diffOf(i)).length || i.cover; i.chg.textContent = c ? 'changed' : ''; });
 }
+const MAIN = ['title', 'author', 'series', 'volume', 'publisher', 'year', 'lang'], MORE = ['genre', 'tags', 'artist', 'translator', 'count', 'desc'];
 function mkField(it, k){
-  const l = document.createElement('label'); l.textContent = LB[k] + ' ';
-  const e = document.createElement(k === 'desc' ? 'textarea' : 'input'); if(k === 'desc'){ e.rows = 2; l.style.gridColumn = '1/-1'; } else e.type = (k === 'year' || k === 'count') ? 'number' : 'text';
-  if(k === 'lang') e.placeholder = 'en'; if(k === 'year'){ e.min = 1000; e.max = 2999; }
+  const l = document.createElement('label'); l.className = 'mtF k-' + k; const t = document.createElement('span'); t.textContent = LB[k]; l.append(t);
+  const e = document.createElement(k === 'desc' ? 'textarea' : 'input'); if(k === 'desc') e.rows = 2; else{ e.type = 'text'; if(k === 'year' || k === 'count'){ e.inputMode = 'numeric'; e.maxLength = k === 'year' ? 4 : 3; } }
+  if(k === 'lang') e.placeholder = 'en';
   e.value = it.orig[k] || ''; e.addEventListener('input', refreshInfo); l.append(e); it.el[k] = e; return l;
 }
-function buildCard(it, open){
-  const d = document.createElement('details'); d.className = 'mtCard'; d.open = open; it.card = d;
-  const sm = document.createElement('summary'), tag = document.createElement('span'); tag.className = 'mtFmt'; tag.textContent = NAMES[it.fmt];
-  it.chg = document.createElement('span'); it.chg.className = 'mtChg'; sm.append(tag, document.createTextNode(it.f.name + ' '), it.chg); d.append(sm);
-  const ob = document.createElement('div'); ob.className = 'edBtns'; const bo = document.createElement('button'); bo.type = 'button'; bo.className = 'btn2'; bo.textContent = 'Look up online'; ob.append(bo);
-  const br = document.createElement('button'); br.type = 'button'; br.className = 'btn2'; br.textContent = 'Remove this file'; ob.append(br); d.append(ob);
-  bo.addEventListener('click', () => lookupOne(it)); br.addEventListener('click', () => { items.splice(items.indexOf(it), 1); it.card.remove(); refreshInfo(); });
-  const g = document.createElement('div'); g.className = 'mgrid'; SET[it.fmt].forEach(k => g.append(mkField(it, k))); d.append(g);
-  if(it.fmt === 'xtc' || it.fmt === 'xtch'){ const n = document.createElement('small'); n.textContent = NAMES[it.fmt] + ' files store only title, author, publisher and language, in a small details block. Titles up to 127 characters, authors 63, publishers 31.'; d.append(n); }
-  M('mtCards').append(d);
+function mkBtn(txt, fn){ const b = document.createElement('button'); b.type = 'button'; b.className = 'btn2'; b.textContent = txt; b.addEventListener('click', fn); return b; }
+function buildCard(it){
+  const r = document.createElement('div'); r.className = 'mtRow'; it.card = r;
+  const hd = document.createElement('div'); hd.className = 'mtFile'; const tag = document.createElement('span'); tag.className = 'mtFmt'; tag.textContent = NAMES[it.fmt];
+  const nm = document.createElement('b'); nm.className = 'mtName'; nm.textContent = it.f.name; nm.title = it.f.name; it.chg = document.createElement('span'); it.chg.className = 'mtChg';
+  const bt = document.createElement('span'); bt.className = 'mtAct'; bt.append(mkBtn('Look up online', () => lookupOne(it)), mkBtn('Remove', () => { items.splice(items.indexOf(it), 1); setCover(it, null); r.remove(); refreshInfo(); }));
+  hd.append(tag, nm, it.chg, bt); r.append(hd);
+  MAIN.forEach(k => { if(SET[it.fmt].includes(k)) r.append(mkField(it, k)); else { const n = document.createElement('div'); n.className = 'mtNA k-' + k; n.textContent = '–'; r.append(n); } });
+  const mo = document.createElement('div'); mo.className = 'mtMore'; MORE.forEach(k => { if(SET[it.fmt].includes(k)) mo.append(mkField(it, k)); }); mo.append(coverRow(it)); r.append(mo);
+  if(it.fmt === 'xtc' || it.fmt === 'xtch'){ const n = document.createElement('small'); n.className = 'mtXn'; n.textContent = NAMES[it.fmt] + ' files store only title, author, publisher and language. Limits: title 127 characters, author 63, publisher 31.'; r.append(n); }
+  M('mtCards').append(r);
 }
 async function addFiles(list){
   const errs = M('mtErrs'); errs.textContent = '';
@@ -9011,6 +9225,7 @@ async function addFiles(list){
     try{ const r = await readers[fmt](f); it.orig = r.vals || {}; it.info = r; }catch(e){ bad.push(f.name + ': ' + (e && e.message || 'could not be read') + '.'); continue; }
     if(!it.orig.title) it.orig.title = '';
     items.push(it); buildCard(it, items.length === 1);
+    curCoverOf(it).then(u => { it.curUrl = u; if(it.cvCur){ it.cvCur.hidden = !u; if(u) it.cvCur.src = u; it.cvCurT.textContent = u ? (it.fmt === 'xtc' || it.fmt === 'xtch' ? 'Page 1 now in the file' : 'Cover now in the file') : 'No cover found in the file'; } });
   }
   bad.forEach(t => { const p = document.createElement('div'); p.className = 'mtErr'; p.textContent = t; errs.append(p); });
   refreshInfo();
@@ -9019,7 +9234,7 @@ M('mtFile').addEventListener('change', () => { const l = Array.from(M('mtFile').
 try{ if(/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) M('mtFile').removeAttribute('accept'); }catch(e){}
 const dz = M('mtDrop'); ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); })); ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
 window.addEventListener('drop', e => { if(M('pgMeta').hidden || !e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return; e.preventDefault(); e.stopPropagation(); addFiles(Array.from(e.dataTransfer.files)); }, true);
-M('mtClear').addEventListener('click', () => { items.length = 0; M('mtCards').textContent = ''; M('mtErrs').textContent = ''; M('mtMsg2').textContent = ''; refreshInfo(); });
+M('mtClear').addEventListener('click', () => { items.forEach(i => setCover(i, null)); items.length = 0; M('mtCards').textContent = ''; M('mtErrs').textContent = ''; M('mtMsg2').textContent = ''; refreshInfo(); });
 
 /* ---- helpers on all files ---- */
 M('mtName').addEventListener('click', () => {
@@ -9039,10 +9254,11 @@ const kindFor = it => it.fmt === 'epub' ? 'book' : 'manga';
 const mld = it => { const k = SET[it.fmt].filter(x => x !== 'volume'), el = x => it.el[x], px = it.fmt === 'xtc' || it.fmt === 'xtch'; return {
   name: it.f.name, keys: k, volKey: px ? undefined : 'volume', fileVol: pName(it.f.name).vol, title: () => (el('title').value || pName(it.f.name).title),
   get: x => (el(x) || {}).value || '', set: (x, v) => { const e = el(x); if(!e) return; e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); },
+  coverModes: COVER_MODES[it.fmt], getCoverMode: () => it.cvSel.value, setCoverMode: v => { it.cvSel.value = v; refreshInfo(); }, curCover: it.curUrl || '', hasCover: () => !!it.cover, cover: async bl => { setCover(it, new File([bl], 'cover.jpg', {type: bl.type || 'image/jpeg'})); },
   snap: () => Object.fromEntries(SET[it.fmt].map(x => [x, (el(x) || {}).value || ''])), restore: st => { SET[it.fmt].forEach(x => { const e = el(x); if(e){ e.value = st[x]; } }); refreshInfo(); }}; };
 function lookupOne(it){
   const c = mld(it), r = pName(it.f.name);
-  MLD.open(Object.assign(c, {kind: kindFor(it), msgEl: M('mtMsg2'), title: c.title() || r.title, author: it.el.author.value || r.author, isbn: '', done: t => { M('mtMsg2').textContent = it.f.name + ': ' + t; refreshInfo(); }}));
+  MLD.open(Object.assign(c, {curCover: it.curUrl || '', kind: kindFor(it), msgEl: M('mtMsg2'), title: c.title() || r.title, author: it.el.author.value || r.author, isbn: '', done: t => { M('mtMsg2').textContent = it.f.name + ': ' + t; refreshInfo(); }}));
 }
 M('mtOnline').addEventListener('click', () => {
   const ok = items.filter(i => !i.err); if(!ok.length) return;
@@ -9054,18 +9270,25 @@ const sz = n => n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : (n / 1048576).toFi
 M('mtGo').addEventListener('click', async () => {
   if(busy) return; busy = true; refreshInfo();
   const links = M('mtLinks'), msg = M('mtMsg'), pg = M('mtProg'); links.textContent = ''; msg.textContent = ''; pg.hidden = false; pg.value = 0;
-  const todo = items.filter(i => !i.err && Object.keys(diffOf(i)).length), used = new Set(), fails = [], notes = []; let ok = 0;
+  const todo = items.filter(i => !i.err && (Object.keys(diffOf(i)).length || i.cover)), used = new Set(), fails = [], notes = []; let ok = 0;
   for(let n = 0; n < todo.length; n++){
     const it = todo[n], d = diffOf(it), f = it.f; msg.textContent = 'Saving ' + (n + 1) + ' of ' + todo.length + '…'; pg.value = n / todo.length;
     try{
-      let blob;
-      if(it.fmt === 'cbz') blob = await cbzPatchCopy(f, d);
-      else if(it.fmt === 'epub'){ blob = await epubPatchCopy(f, d); }
-      else{ const r = await patchXtc(f, it.info, d); blob = r.blob; if(r.cut.length) notes.push(f.name + ': ' + r.cut.join(', ') + ' shortened to fit.'); }
+      let blob = f, cur = f; const nm0 = f.name, step = b => { blob = b; cur = new File([b], nm0, {type: b.type}); };
+      if(it.cover){
+        const md = it.cvSel.value;
+        if(it.fmt === 'cbz') step(await cbzCover(cur, it.cover.file, md)); else if(it.fmt === 'epub') step(await epubCover(cur, it.cover.file)); else step(await xtcCover(cur, it.cover.file, md));
+      }
+      if(Object.keys(d).length){
+        if(it.fmt === 'cbz') step(await cbzPatchCopy(cur, d));
+        else if(it.fmt === 'epub') step(await epubPatchCopy(cur, d));
+        else{ const r = await patchXtc(cur, it.info, d); step(r.blob); if(r.cut.length) notes.push(f.name + ': ' + r.cut.join(', ') + ' shortened to fit.'); }
+      }
       // read the new file back to be sure it opens and holds the new title
       const back = await readers[it.fmt](new File([blob], f.name)), bt = (back.vals && back.vals.title) || '';
       if(d.title && it.fmt !== 'cbz' && bt !== d.title && !(it.fmt.startsWith('xtc') && enc8.encode(d.title).length > XLIM.title)) throw new Error('The saved file did not keep the new title.');
-      if(it.fmt === 'xtc' || it.fmt === 'xtch'){ if(blob.size !== f.size) throw new Error('The size changed, so the file was not used.'); }
+      if((it.fmt === 'xtc' || it.fmt === 'xtch') && !it.cover){ if(blob.size !== f.size) throw new Error('The size changed, so the file was not used.'); }
+      if((it.fmt === 'xtc' || it.fmt === 'xtch') && it.cover){ const L = await xtcLayout(new File([blob], f.name)); if(it.cvSel.value === 'add' && L.n !== it.info.n + 1 && it.info.n) throw new Error('The page count did not come out right, so the file was not used.'); }
       const ext = (/\.[^.]+$/.exec(f.name) || [''])[0]; let nm = stemOf(f.name) + (M('mtSuffix').checked ? ' (updated)' : ''), u = nm, k = 2; while(used.has((u + ext).toLowerCase())) u = nm + ' (' + (k++) + ')'; used.add((u + ext).toLowerCase());
       const diff = blob.size - f.size, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = u + ext;
       a.textContent = 'Download ' + u + ext + ' (' + sz(blob.size) + ', ' + (diff === 0 ? 'same size' : (diff > 0 ? '+' : '') + diff.toLocaleString() + ' bytes') + ')'; links.append(a); ok++;
