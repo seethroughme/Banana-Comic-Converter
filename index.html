@@ -208,7 +208,7 @@
   .help p{margin:.4em 0}.help ul{margin:.3em 0;padding-left:1.2em}.help li{margin:.2em 0}
   #helpOpen,#tipsOpen,#newOpen{width:auto;margin:0;flex:0 0 auto}
   #recDlg[open]{display:block;height:auto;max-height:92vh;width:min(620px,96vw);overflow:auto}
-  :root[data-mode=books] #recOpen{display:none}
+  :root[data-mode=books] #recOpen,:root[data-mode=meta] #recOpen{display:none}
   #newDlg[open]{display:block;height:auto;max-height:92vh;width:min(600px,96vw)}
   #newDlg h2{margin:0 0 4px;font-size:1.3rem;color:var(--head)}
   #newDlg ul{list-style:none;padding:0;margin:12px 0}
@@ -529,6 +529,31 @@ body.bkMode{padding-bottom:18px}
 :root[data-mode=books] #bkGo:active:not(:disabled){transform:translate(2px,2px);filter:none;box-shadow:inset 0 0 0 3px var(--acc),inset 0 0 0 4px rgba(255,255,255,.3),1px 1px 0 var(--hard)}
 :root[data-mode=books] #bkGo:disabled{background:var(--card);color:var(--mut);border:1.5px dashed var(--line);box-shadow:none;filter:none;text-shadow:none}
 
+
+/* ===== Metadata page ===== */
+:root[data-mode=meta] #pgComics,:root[data-mode=meta] #pgBooks,:root[data-mode=meta] #runDock{display:none!important}
+:root[data-mode=meta]{--ink:#2f2a4d;--hard:rgba(47,42,77,.22);--bg:#e8e5f4;--surface:#f8f6fe;--field:#fff;--fg:#27233f;--mut:#645f85;--card:#eeeaf9;--line:#cfc9e6;--acc:#5b4bb0;--onacc:#fff;--head:#463a96;--pop:#c4513d;--tsh:transparent;--dot:transparent;--cf:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--glow:rgba(190,180,240,.5)}
+@media (prefers-color-scheme:dark){:root[data-mode=meta]:not([data-theme=light]){--ink:#cfc9f0;--hard:rgba(0,0,0,.5);--bg:#16142a;--surface:#201d3a;--field:#15132a;--fg:#e8e5fa;--mut:#a9a3cf;--card:#2a2648;--line:#3d3868;--acc:#9d8ff0;--onacc:#140f35;--head:#bcb2f7;--glow:rgba(90,70,190,.25)}}
+:root[data-mode=meta][data-theme=dark]{--ink:#cfc9f0;--hard:rgba(0,0,0,.5);--bg:#16142a;--surface:#201d3a;--field:#15132a;--fg:#e8e5fa;--mut:#a9a3cf;--card:#2a2648;--line:#3d3868;--acc:#9d8ff0;--onacc:#140f35;--head:#bcb2f7;--glow:rgba(90,70,190,.25)}
+:root[data-ui=new][data-ui=new][data-mode=meta]{--acc:#5b4bb0!important;--onacc:#fff!important;--ring:rgba(91,75,176,.35);--acc2:#5b4bb0}
+:root[data-ui=new][data-ui=new][data-mode=meta]:not([data-theme=light]){--acc:#9d8ff0!important;--onacc:#140f35!important;--acc2:#9d8ff0}
+:root[data-ui=new][data-ui=new][data-theme=dark][data-mode=meta]{--acc:#9d8ff0!important;--onacc:#140f35!important;--acc2:#9d8ff0}
+:root[data-mode=meta] .stH{background:var(--acc);color:var(--onacc)}
+:root[data-mode=meta] .num{color:var(--onacc)}
+.mtWrap{max-width:900px;margin:0 auto}
+.mtBtns{gap:6px}
+.mtGo{background:var(--acc)!important;color:var(--onacc)!important;font-weight:700}.mtGo:disabled{background:var(--card)!important;color:var(--mut)!important;opacity:.7}
+#mtLinks a{display:block;margin:6px 0;padding:8px 12px;border:1.5px solid var(--ink);border-left:8px solid var(--acc);border-radius:6px;box-shadow:2px 2px 0 var(--hard);text-decoration:none;color:var(--fg);background:var(--field);overflow-wrap:anywhere}
+.mtNote{margin:6px 0;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);overflow-wrap:anywhere}.mtNote p,.mtErr p{margin:3px 0}
+.mtCard{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--card)}
+.mtCard>summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.mtCard .mtFmt{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:1px 7px;margin-right:6px;border-radius:999px;background:var(--acc);color:var(--onacc);vertical-align:1px}
+.mtCard .mgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mtCard textarea{width:100%;box-sizing:border-box}
+.mtCard .mtChg{font-size:.78rem;color:var(--acc);font-weight:600;margin-left:8px}
+.mtErr{margin:6px 0;padding:8px 12px;border:2px solid #c0392b;border-radius:10px;background:rgba(192,57,43,.14);overflow-wrap:anywhere}
+:root[data-ui=new][data-ui=new] #pgMeta:not([hidden]){display:block;padding:14px 16px 40px}
+
 /* ===== Start screen (before you pick Books or Comics): neutral page with doodle books ===== */
 :root[data-mode=start] #pgComics,:root[data-mode=start] #pgBooks,:root[data-mode=start] #runDock{display:none!important}
 :root[data-mode=start]{--ink:#2d2f36;--hard:rgba(45,47,54,.2);--bg:#eeeae0;--surface:#fbf9f4;--field:#fff;--fg:#2a2b30;--mut:#6a6d76;--card:#f1eee6;--line:#d9d4c6;--acc:#4d6a8f;--onacc:#fff;--head:#33496b;--pop:#c4513d;--tsh:transparent;--dot:transparent;--cf:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bkDoodle:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%20viewBox%3D%270%200%20600%20600%27%3E%3Cg%20transform%3D%27translate%2870%2065%29%20rotate%288%29%20scale%280.86%29%27%3E%3Crect%20x%3D%27-17%27%20y%3D%27-36%27%20width%3D%2734%27%20height%3D%2772%27%20rx%3D%274%27%20fill%3D%27%23e07a5f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-10%20-36v72M-17%20-18h34M-17%2018h34%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M6%20-36v22l5%20-5l5%205v-22%27%20fill%3D%27%23e9b44c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%284%20119%29%20scale%28.45%29%27%3E%3Cpath%20d%3D%27M0%20-14L4%20-4L14%200L4%204L0%2014L-4%204L-14%200L-4%20-4Z%27%20fill%3D%27%237b6fa8%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28227%2086%29%20rotate%28-16%29%20scale%280.87%29%27%3E%3Cpath%20d%3D%27M-44%20-22Q-22%20-34%200%20-22Q22%20-34%2044%20-22V24Q22%2012%200%2024Q-22%2012%20-44%2024Z%27%20fill%3D%27%233d8c8c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%20-22V24%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-34%20-12Q-22%20-17%20-10%20-12M-34%20-2Q-22%20-7%20-10%20-2M10%20-12Q22%20-17%2034%20-12M10%20-2Q22%20-7%2034%20-2%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28373%2068%29%20rotate%283%29%20scale%280.86%29%27%3E%3Crect%20x%3D%27-40%27%20y%3D%274%27%20width%3D%2780%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%23e9b44c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%27-32%27%20y%3D%27-16%27%20width%3D%2766%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%236a994e%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%27-36%27%20y%3D%27-36%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%234d6a8f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-28%2014h56M-22%20-6h44M-26%20-26h40%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28527%2088%29%20rotate%287%29%20scale%280.97%29%27%3E%3Cg%20transform%3D%27rotate%28-16%29%27%3E%3Crect%20x%3D%27-30%27%20y%3D%27-34%27%20width%3D%2726%27%20height%3D%2768%27%20rx%3D%274%27%20fill%3D%27%237b6fa8%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-22%20-34v68%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27rotate%288%2024%2034%29%27%3E%3Crect%20x%3D%274%27%20y%3D%27-30%27%20width%3D%2728%27%20height%3D%2764%27%20rx%3D%274%27%20fill%3D%27%234d6a8f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M12%20-30v64%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28461%20142%29%20scale%28.45%29%27%3E%3Cpath%20d%3D%27M0%20-14L4%20-4L14%200L4%204L0%2014L-4%204L-14%200L-4%20-4Z%27%20fill%3D%27%234d6a8f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2862%20217%29%20rotate%283%29%20scale%280.88%29%27%3E%3Cpath%20d%3D%27M-10%20-34h20v68l-10%20-14l-10%2014z%27%20fill%3D%27%236a994e%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%20-22l3%207l7%201l-5%205l1%207l-6%20-4l-6%204l1%20-7l-5%20-5l7%20-1z%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28223%20226%29%20rotate%284%29%20scale%280.96%29%27%3E%3Crect%20x%3D%27-24%27%20y%3D%27-34%27%20width%3D%2748%27%20height%3D%2768%27%20rx%3D%275%27%20fill%3D%27%23c8553d%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27-6%27%20r%3D%2711%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-14%2016h28M-10%2024h20%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28380%20214%29%20rotate%284%29%20scale%280.89%29%27%3E%3Cpath%20d%3D%27M-44%20-22Q-22%20-34%200%20-22Q22%20-34%2044%20-22V24Q22%2012%200%2024Q-22%2012%20-44%2024Z%27%20fill%3D%27%234d6a8f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%20-22V24%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-34%20-12Q-22%20-17%20-10%20-12M-34%20-2Q-22%20-7%20-10%20-2M10%20-12Q22%20-17%2034%20-12M10%20-2Q22%20-7%2034%20-2%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28314%20162%29%20scale%28.45%29%27%3E%3Cpath%20d%3D%27M0%20-14L4%20-4L14%200L4%204L0%2014L-4%204L-14%200L-4%20-4Z%27%20fill%3D%27%23e9b44c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28527%20228%29%20rotate%28-0%29%20scale%280.96%29%27%3E%3Crect%20x%3D%27-17%27%20y%3D%27-36%27%20width%3D%2734%27%20height%3D%2772%27%20rx%3D%274%27%20fill%3D%27%23e07a5f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-10%20-36v72M-17%20-18h34M-17%2018h34%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M6%20-36v22l5%20-5l5%205v-22%27%20fill%3D%27%23e9b44c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2883%20374%29%20rotate%2824%29%20scale%280.92%29%27%3E%3Crect%20x%3D%27-40%27%20y%3D%274%27%20width%3D%2780%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%233d8c8c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%27-32%27%20y%3D%27-16%27%20width%3D%2766%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%237b6fa8%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%27-36%27%20y%3D%27-36%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%23c8553d%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-28%2014h56M-22%20-6h44M-26%20-26h40%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28218%20366%29%20rotate%2816%29%20scale%280.87%29%27%3E%3Crect%20x%3D%27-24%27%20y%3D%27-34%27%20width%3D%2748%27%20height%3D%2768%27%20rx%3D%275%27%20fill%3D%27%23e9b44c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27-6%27%20r%3D%2711%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-14%2016h28M-10%2024h20%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28280%20420%29%20scale%28.45%29%27%3E%3Cpath%20d%3D%27M0%20-14L4%20-4L14%200L4%204L0%2014L-4%204L-14%200L-4%20-4Z%27%20fill%3D%27%23c8553d%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28386%20381%29%20rotate%28-12%29%20scale%281.05%29%27%3E%3Cg%20transform%3D%27rotate%28-16%29%27%3E%3Crect%20x%3D%27-30%27%20y%3D%27-34%27%20width%3D%2726%27%20height%3D%2768%27%20rx%3D%274%27%20fill%3D%27%237b6fa8%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-22%20-34v68%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27rotate%288%2024%2034%29%27%3E%3Crect%20x%3D%274%27%20y%3D%27-30%27%20width%3D%2728%27%20height%3D%2764%27%20rx%3D%274%27%20fill%3D%27%234d6a8f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M12%20-30v64%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3C/g%3E%3Cg%20transform%3D%27translate%28514%20373%29%20rotate%2814%29%20scale%280.88%29%27%3E%3Cpath%20d%3D%27M-10%20-34h20v68l-10%20-14l-10%2014z%27%20fill%3D%27%236a994e%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%20-22l3%207l7%201l-5%205l1%207l-6%20-4l-6%204l1%20-7l-5%20-5l7%20-1z%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%2875%20512%29%20rotate%289%29%20scale%281.00%29%27%3E%3Crect%20x%3D%27-17%27%20y%3D%27-36%27%20width%3D%2734%27%20height%3D%2772%27%20rx%3D%274%27%20fill%3D%27%23c8553d%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-10%20-36v72M-17%20-18h34M-17%2018h34%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M6%20-36v22l5%20-5l5%205v-22%27%20fill%3D%27%23e9b44c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28137%20566%29%20scale%28.45%29%27%3E%3Cpath%20d%3D%27M0%20-14L4%20-4L14%200L4%204L0%2014L-4%204L-14%200L-4%20-4Z%27%20fill%3D%27%233d8c8c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28230%20528%29%20rotate%284%29%20scale%280.94%29%27%3E%3Cpath%20d%3D%27M-44%20-22Q-22%20-34%200%20-22Q22%20-34%2044%20-22V24Q22%2012%200%2024Q-22%2012%20-44%2024Z%27%20fill%3D%27%234d6a8f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M0%20-22V24%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-34%20-12Q-22%20-17%20-10%20-12M-34%20-2Q-22%20-7%20-10%20-2M10%20-12Q22%20-17%2034%20-12M10%20-2Q22%20-7%2034%20-2%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28385%20537%29%20rotate%28-1%29%20scale%280.98%29%27%3E%3Crect%20x%3D%27-24%27%20y%3D%27-34%27%20width%3D%2748%27%20height%3D%2768%27%20rx%3D%275%27%20fill%3D%27%23e07a5f%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%27-6%27%20r%3D%2711%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-14%2016h28M-10%2024h20%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28513%20531%29%20rotate%288%29%20scale%281.05%29%27%3E%3Crect%20x%3D%27-40%27%20y%3D%274%27%20width%3D%2780%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%233d8c8c%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%27-32%27%20y%3D%27-16%27%20width%3D%2766%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%237b6fa8%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Crect%20x%3D%27-36%27%20y%3D%27-36%27%20width%3D%2760%27%20height%3D%2720%27%20rx%3D%274%27%20fill%3D%27%23c8553d%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M-28%2014h56M-22%20-6h44M-26%20-26h40%27%20fill%3D%27none%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%272.5%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28575%20585%29%20scale%28.45%29%27%3E%3Cpath%20d%3D%27M0%20-14L4%20-4L14%200L4%204L0%2014L-4%204L-14%200L-4%20-4Z%27%20fill%3D%27%236a994e%27%20fill-opacity%3D%270.26%27%20stroke%3D%27%232d2f36%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27/%3E%3C/g%3E%3C/svg%3E")}
@@ -552,8 +577,13 @@ body.bkMode{padding-bottom:18px}
 :root[data-theme=dark][data-mode=books][data-kind=papers]{--ink:#e0d9b0;--hard:rgba(0,0,0,.45);--bg:#1b190d;--bpDoodle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cpath d=%22M0 0V600M0 0H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cpath d=%22M20 0V600M0 20H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M40 0V600M0 40H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M60 0V600M0 60H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M80 0V600M0 80H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M100 0V600M0 100H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cpath d=%22M120 0V600M0 120H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M140 0V600M0 140H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M160 0V600M0 160H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M180 0V600M0 180H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M200 0V600M0 200H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cpath d=%22M220 0V600M0 220H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M240 0V600M0 240H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M260 0V600M0 260H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M280 0V600M0 280H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M300 0V600M0 300H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cpath d=%22M320 0V600M0 320H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M340 0V600M0 340H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M360 0V600M0 360H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M380 0V600M0 380H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M400 0V600M0 400H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cpath d=%22M420 0V600M0 420H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M440 0V600M0 440H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M460 0V600M0 460H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M480 0V600M0 480H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M500 0V600M0 500H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cpath d=%22M520 0V600M0 520H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M540 0V600M0 540H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M560 0V600M0 560H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M580 0V600M0 580H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.45%22 opacity=%220.10%22/%3E%3Cpath d=%22M600 0V600M0 600H600%22 stroke=%22%23d6c56a%22 stroke-width=%220.9%22 opacity=%220.19%22/%3E%3Cg fill=%22none%22 stroke=%22%23d6c56a%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.4%22 color=%22%23d6c56a%22 font-family=%22Arial%2Csans-serif%22%3E%3Cg transform=%22translate%28120 120%29%22%3E%3Ccircle r=%2246%22/%3E%3Ccircle r=%223%22/%3E%3Cpath d=%22M-62 0H62M0-62V62%22 stroke-dasharray=%228 3 2 3%22/%3E%3Cpath d=%22M0 0L33 -32%22/%3E%3Cpath d=%22M-46 62H46M-46 56v12M46 56v12%22/%3E%3Cpath d=%22M-40 68l8-4v8zM40 68l-8-4v8z%22 fill=%22currentColor%22/%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%220%22 y=%2286%22 font-size=%2211%22 text-anchor=%22middle%22%3E%C3%98 92%3C/text%3E%3C/g%3E%3Cg%3E%3Cpath d=%22M290 150H530M300 100V200%22/%3E%3Cpath d=%22M526 146l6 4l-6 4M296 106l4-6l4 6%22/%3E%3Cpolyline points=%22300.0%2C150.0 302.2%2C145.9 304.4%2C141.9 306.6%2C138.2 308.8%2C134.7 311.0%2C131.6 313.2%2C128.7 315.4%2C126.3 317.6%2C124.2 319.8%2C122.5 322.0%2C121.2 324.2%2C120.3 326.4%2C119.8 328.6%2C119.6 330.8%2C119.9 333.0%2C120.5 335.2%2C121.5 337.4%2C122.8 339.6%2C124.4 341.8%2C126.3 344.0%2C128.3 346.2%2C130.6 348.4%2C133.1 350.6%2C135.7 352.8%2C138.4 355.0%2C141.1 357.2%2C143.8 359.4%2C146.6 361.6%2C149.3 363.8%2C151.9 366.0%2C154.4 368.2%2C156.8 370.4%2C159.0 372.6%2C161.0 374.8%2C162.8 377.0%2C164.4 379.2%2C165.8 381.4%2C166.9 383.6%2C167.8 385.8%2C168.4 388.0%2C168.8 390.2%2C169.0 392.4%2C168.9 394.6%2C168.5 396.8%2C168.0 399.0%2C167.2 401.2%2C166.3 403.4%2C165.2 405.6%2C163.9 407.8%2C162.5 410.0%2C161.0 412.2%2C159.4 414.4%2C157.7 416.6%2C156.0 418.8%2C154.3 421.0%2C152.6 423.2%2C150.9 425.4%2C149.3 427.6%2C147.7 429.8%2C146.2 432.0%2C144.8 434.2%2C143.5 436.4%2C142.3 438.6%2C141.3 440.8%2C140.4 443.0%2C139.6 445.2%2C139.0 447.4%2C138.6 449.6%2C138.3 451.8%2C138.2 454.0%2C138.2 456.2%2C138.4 458.4%2C138.7 460.6%2C139.1 462.8%2C139.7 465.0%2C140.3 467.2%2C141.1 469.4%2C142.0 471.6%2C142.9 473.8%2C143.9 476.0%2C144.9 478.2%2C145.9 480.4%2C147.0 482.6%2C148.1 484.8%2C149.1 487.0%2C150.2 489.2%2C151.2 491.4%2C152.1 493.6%2C153.0 495.8%2C153.9 498.0%2C154.6 500.2%2C155.3 502.4%2C155.9 504.6%2C156.4 506.8%2C156.8 509.0%2C157.1 511.2%2C157.3 513.4%2C157.4 515.6%2C157.4 517.8%2C157.3%22 fill=%22none%22/%3E%3Cpath d=%22M340 205v-10M400 205v-10M460 205v-10%22 /%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%22518%22 y=%22168%22 font-size=%2210%22%3Et%3C/text%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%22306%22 y=%22106%22 font-size=%2210%22%3Ey%28t%29%3C/text%3E%3C/g%3E%3Cg transform=%22translate%2860 300%29%22%3E%3Cpath d=%22M0 120L150 120L150 20Z%22/%3E%3Cpath d=%22M130 120v-14h20M0 120 m30 0 a30 30 0 0 0 -4 -14%22/%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%2238%22 y=%22115%22 font-size=%2211%22%3E%CE%B8%3C/text%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%2276%22 y=%22140%22 font-size=%2210%22%3Ea%3C/text%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%22156%22 y=%2276%22 font-size=%2210%22%3Eb%3C/text%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%2264%22 y=%2262%22 font-size=%2210%22 transform=%22rotate%28-34 64 62%29%22%3Ec%3C/text%3E%3Cpath d=%22M0 140H150M0 134v12M150 134v12%22/%3E%3C/g%3E%3Cg transform=%22translate%28400 330%29%22%3E%3Ccircle r=%226%22 fill=%22currentColor%22/%3E%3Cellipse rx=%2262%22 ry=%2222%22/%3E%3Cellipse rx=%2262%22 ry=%2222%22 transform=%22rotate%2860%29%22/%3E%3Cellipse rx=%2262%22 ry=%2222%22 transform=%22rotate%28120%29%22/%3E%3Ccircle cx=%2260%22 cy=%220%22 r=%223.5%22 fill=%22currentColor%22/%3E%3Ccircle cx=%22-31%22 cy=%22-19%22 r=%223.5%22 fill=%22currentColor%22 /%3E%3Ccircle cx=%22-30%22 cy=%2219%22 r=%223.5%22 fill=%22currentColor%22/%3E%3C/g%3E%3Cg transform=%22translate%28250 430%29%22%3E%3Cpath d=%22M-12 0V50L-50 120Q-56 134 -40 134H40Q56 134 50 120L12 50V0%22/%3E%3Cpath d=%22M-18 0H18%22/%3E%3Cpath d=%22M-36 100Q-10 90 0 100T36 100%22 /%3E%3Cpath d=%22M-30 120H30%22/%3E%3C/g%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%2240%22 y=%22500%22 font-size=%2215%22 font-family=%22Georgia%2Cserif%22 font-style=%22italic%22%3EE = mc%C2%B2   %E2%88%87%C2%B7B = 0%3C/text%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%22300%22 y=%22560%22 font-size=%2215%22 font-family=%22Georgia%2Cserif%22 font-style=%22italic%22%3EF%28%CF%89%29 = %E2%88%AB f%28t%29 e%5E%7B-i%CF%89t%7D dt%3C/text%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%2240%22 y=%22560%22 font-size=%2213%22 font-family=%22Georgia%2Cserif%22 font-style=%22italic%22%3E%CE%A3 x_n%C2%B2 %E2%89%A4 P%3C/text%3E%3Cg transform=%22translate%28470 460%29%22%3E%3Cpath d=%22M0 0V100H110%22/%3E%3Crect x=%2214%22 y=%2250%22 width=%2216%22 height=%2250%22/%3E%3Crect x=%2240%22 y=%2230%22 width=%2216%22 height=%2270%22/%3E%3Crect x=%2266%22 y=%2262%22 width=%2216%22 height=%2238%22/%3E%3Crect x=%2292%22 y=%2216%22 width=%2214%22 height=%2284%22/%3E%3C/g%3E%3Cpath d=%22M200 250c30-20 60-20 80 6%22 fill=%22none%22/%3E%3Cpath d=%22M276 252l6 6l-10 2%22 fill=%22currentColor%22/%3E%3Ctext fill=%22%23d6c56a%22 stroke=%22none%22 x=%22196%22 y=%22244%22 font-size=%2210%22%3Esee Fig. 2%3C/text%3E%3C/g%3E%3C/svg%3E");--surface:#25230f;--field:#2e2c18;--fg:#eee9cc;--mut:#b3ab80;--card:#2c2a16;--line:#4a4724;--acc:#b8a547;--onacc:#1c1800;--head:#d9c96e;--pop:#cdb85a;--glow:rgba(40,36,12,.5)}
 :root[data-mode=books][data-kind=papers] body::before{background-image:var(--bpDoodle),radial-gradient(ellipse 80% 55% at 50% 0%,var(--glow),transparent 70%);background-size:600px 600px,auto;background-position:0 0,0 0;background-repeat:repeat,no-repeat}
 .modeCard[data-mode=papers]{background:#ece5bd;color:#2b2812;border-color:#5a4f1a}
+.modeCard[data-mode=meta]{background:#e4defa;color:#241d4a;border-color:#4a3c96}
+.modeCard[data-mode=meta] b{font-weight:700}
+:root[data-ui=new][data-ui=new] .modeCard[data-mode=meta] svg{background:color-mix(in srgb,#5b4bb0 14%,var(--card));color:#5b4bb0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .modeCard[data-mode=meta]{background:#3a3470;color:#ece8ff}}
+:root[data-theme=dark] .modeCard[data-mode=meta]{background:#3a3470;color:#ece8ff}
 .modeCard[data-mode=papers] b{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700}
-.modeGrid{grid-template-columns:repeat(3,1fr)!important}
+.modeGrid{grid-template-columns:repeat(2,1fr)!important}
 @media (max-width:760px){.modeGrid{grid-template-columns:1fr!important}}
 .expTag{font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border:1.5px solid currentColor;border-radius:99px;opacity:.85}
 .exp{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:1px 6px;margin-left:4px;vertical-align:middle;opacity:.85}
@@ -681,7 +711,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div class="topBtns"><button type="button" class="btn2" id="uiBtn" title="Switch between the Classic look and the Desktop mode. Same features either way.">Desktop mode</button><button type="button" class="btn2" id="themeBtn" aria-label="Colour theme">Theme: Auto</button><a class="kofi" id="kofi" href="https://ko-fi.com/curseofthebanana" target="_blank" rel="noopener noreferrer" title="Buy me a coffee on Ko-fi">&#9749; Buy me a coffee</a><button type="button" class="btn2" id="recOpen">Recommended Settings</button><button type="button" class="btn2" id="helpOpen" data-help="start">How to use</button><button type="button" class="btn2" id="tipsOpen" data-help="tips">Tips and fixes</button><button type="button" class="btn2" id="newOpen">What's new</button><select id="langSel" aria-label="Language" title="Language"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="ja">日本語</option></select></div>
 </div>
 
-<div class="pgTabs"><button type="button" class="btn2 on" data-pg="comics">Comics and manga</button><button type="button" class="btn2" data-pg="books">Books</button><button type="button" class="btn2" data-pg="papers">Scientific papers <small class="exp">Experimental</small></button></div>
+<div class="pgTabs"><button type="button" class="btn2 on" data-pg="comics">Comics and manga</button><button type="button" class="btn2" data-pg="books">Books</button><button type="button" class="btn2" data-pg="papers">Scientific papers <small class="exp">Experimental</small></button><button type="button" class="btn2" data-pg="meta">Metadata</button></div>
 <div id="pgComics">
 <div class="bkLayout cvLayout">
 <aside class="bkLeft cvLeft" id="stPreview" aria-label="Screen preview">
@@ -975,6 +1005,25 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 
 </div></div>
 </div>
+<div id="pgMeta" hidden>
+<div class="mtWrap">
+<section class="step" id="mtFiles"><div class="stH"><span class="num">1</span><span class="stitle">Add your files</span><span class="ssum" id="mtSum">none yet</span></div><div class="stBody">
+<label class="bkDrop" id="mtDrop"><input type="file" id="mtFile" multiple accept=".cbz,.zip,.epub,.xtc,.xtch" hidden><b>Drop files here, or click to browse</b><span>CBZ, EPUB, XTC or XTCH. Only the details stored inside each file are changed. Pages, text, pictures and everything else stay exactly as they are. Nothing is converted.</span></label>
+<div id="mtErrs"></div>
+</div></section>
+<section class="step" id="mtEdit"><div class="stH"><span class="num">2</span><span class="stitle">Details</span><span class="ssum" id="mtSum2"></span></div><div class="stBody">
+<small>Each file shows what it has now. Change what you like. A blank field keeps what the file already has. XTC and XTCH files store only title, author, publisher and language.</small>
+<div class="edBtns mtBtns"><button type="button" class="btn2" id="mtName" disabled>Fill from file names</button><button type="button" class="btn2" id="mtCopy" disabled>Copy author, series, publisher, year, language from file 1 to all</button><button type="button" class="btn2" id="mtOnline" disabled>Look up all online</button><button type="button" class="btn2" id="mtClear" disabled>Remove all files</button></div>
+<small id="mtMsg2"></small>
+<div id="mtCards"></div>
+</div></section>
+<section class="step" id="mtSave"><div class="stH"><span class="num">3</span><span class="stitle">Save</span><span class="ssum" id="mtSum3"></span></div><div class="stBody">
+<label class="chk"><input type="checkbox" id="mtSuffix" checked><span>Add " (updated)" to each file name, so your original is never overwritten</span></label>
+<div class="edBtns"><button type="button" class="btn2 tPri mtGo" id="mtGo" disabled>Save updated files</button></div>
+<progress id="mtProg" value="0" max="1" hidden></progress><p id="mtMsg"></p><div id="mtLinks" class="linksBox"></div>
+</div></section>
+</div>
+</div>
 <div id="pgBooks" hidden>
 <div class="bkLayout">
 <aside class="bkLeft" aria-label="Page preview">
@@ -1015,7 +1064,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <label class="opt"><input type="checkbox" id="bkPbSl"><span>Make the bar slim where it would cover artwork</span></label>
 <label>Space from the screen edge <input type="range" id="bkPbIn" min="0" max="12" step="1" value="0"> <b id="bkPbInV">0 px</b></label>
 </div></details></div></div>
-<label class="chk"><input type="checkbox" id="bkEpubOut"><span>EPUB: the same pages for any reader or app (also opens on Xteink)</span></label></div></section>
+<label class="chk"><input type="checkbox" id="bkEpubOut"><span>EPUB: keeps the text, small and fully readable on any reader. An EPUB you add keeps its own content and only gets your new details</span></label></div></section>
 <section class="step bkPaperOnly" id="bkPaper" hidden><div class="stH" data-help="Papers: Reading"><span class="num">&sect;</span><span class="stitle">Paper layout</span><span class="ssum" id="bkSumPp"></span></div><div class="stBody">
 <div class="f"><label for="ppLayout">Text</label><select id="ppLayout"><option value="reflow" selected>Reflow: text in your font, in reading order</option><option value="orig">Original look: every block as a picture of the page</option></select></div>
 <div class="f"><label for="ppMath">Paragraphs with formulas</label><select id="ppMath"><option value="pic" selected>Keep as a sharp picture (best for maths)</option><option value="text">Reflow as text anyway</option></select></div>
@@ -1103,6 +1152,11 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
       <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h26l12 12v40H14z"/><path d="M40 6v12h12"/><path d="M21 26h14M21 32h22"/><path d="M21 52V40M28 52V44M35 52V38M42 52V46" opacity=".8"/></svg>
       <b>Scientific papers</b><em class="expTag">Experimental</em>
       <span>Papers and reports with columns, figures, tables and equations, kept whole and in reading order.</span>
+    </button>
+    <button type="button" class="modeCard" data-mode="meta">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h30l10 10v34H8z"/><path d="M38 10v10h10"/><path d="M16 30h24M16 38h24M16 46h14"/><path d="M44 52l12-12 4 4-12 12-6 2z"/></svg>
+      <b>Metadata only</b>
+      <span>Just update the title, author, series and other details inside CBZ, EPUB, XTC or XTCH files. Nothing else is touched.</span>
     </button>
   </div>
 </dialog>
@@ -1203,7 +1257,8 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <dialog id="newDlg">
   <h2>&#127820; What's new</h2>
   <small>Recent updates to Banana Converter. You can open this again from the What's new button at the top.</small>
-  <ul class="nl"><li><b>Progress bar tab</b> – For XTC and XTCH files in every mode, with its own tab. Choose the position (top or bottom), thickness, style, ticks and a text label (percentage, page counter or chapter name). A live preview shows the result, and the bar always fills left to right.</li><li><b>Second bar and chapter names</b> – Add a thin second bar for progress inside the current chapter, and show the chapter name next to the bar. This needs chapter data, so it appears in converted files but not in the quick preview.</li><li><b>Your own bar presets</b> – Save the bar settings under a name and pick them again later, next to the ready-made presets.</li><li><b>Chapters tab</b> – Chapters moved out of Files into their own tab. Rename, remove or add chapters, and pick where each one starts.</li><li><b>Online lookup for metadata</b> – Find title, author, series, volume, year, cover and description online, for one file or for many at once. You review what was found before anything is applied. The 'i' buttons and the Web page field are gone.</li><li><b>Smarter lookup</b> – File names are cleaned up before searching (scan tags, brackets, 'v01', 'Vol. 1'). The volume number is detected, with a warning if it is higher than the series total. Details from several sources are merged, and Remember results can be cleared or switched off.</li><li><b>Fix many files at once</b> – After a batch lookup, an editable table lets you correct title, author, series, volume and more for every file. Undo last lookup puts the old details back.</li><li><b>Write details into a copy</b> – Save the found details into a copy of your CBZ/ZIP (ComicInfo.xml) or EPUB (OPF). Your original is not touched. Other formats are skipped.</li><li><b>New tab order</b> – Comics: Files, Reader, Output, Panels, Image, Progress bar, Chapters, Metadata, Export. Books and Papers follow the same idea. Recommended Settings is now a button at the top, next to How to use and Tips and fixes.</li><li><b>Earlier updates still here</b> – Trim empty margins, Manhwa / webtoon mode, interface languages, shareable settings, Desktop mode and Keep panel size are all still available.</li></ul>
+  <ul class="nl"><li><b>Progress bar tab</b> – For XTC and XTCH files in every mode, with its own tab. Choose the position (top or bottom), thickness, style, ticks and a text label (percentage, page counter or chapter name). A live preview shows the result, and the bar always fills left to right.</li><li><b>Second bar and chapter names</b> – Add a thin second bar for progress inside the current chapter, and show the chapter name next to the bar. This needs chapter data, so it appears in converted files but not in the quick preview.</li><li><b>Your own bar presets</b> – Save the bar settings under a name and pick them again later, next to the ready-made presets.</li><li><b>Chapters tab</b> – Chapters moved out of Files into their own tab. Rename, remove or add chapters, and pick where each one starts.</li><li><b>Online lookup for metadata</b> – Find title, author, series, volume, year, cover and description online, for one file or for many at once. You review what was found before anything is applied. The 'i' buttons and the Web page field are gone.</li><li><b>Smarter lookup</b> – File names are cleaned up before searching (scan tags, brackets, 'v01', 'Vol. 1'). The volume number is detected, with a warning if it is higher than the series total. Details from several sources are merged, and Remember results can be cleared or switched off.</li><li><b>Fix many files at once</b> – After a batch lookup, an editable table lets you correct title, author, series, volume and more for every file. Undo last lookup puts the old details back.</li><li><b>Write details into a copy</b> – Save the found details into a copy of your CBZ/ZIP (ComicInfo.xml) or EPUB (OPF). Your original is not touched. Other formats are skipped.</li><li><b>New Metadata mode</b> – A fourth tab for when you only want to fix the details of files you already have. Add CBZ, EPUB, XTC or XTCH files, edit the title, author, series, volume and more (or fill from file names, or look up online), and save. Only the details inside the file change; the pages and text are copied across untouched.</li>
+  <li><b>EPUB stays an EPUB (Books)</b> – EPUB output no longer turns pages into pictures. An EPUB you add keeps its own content and only gets your new details, and TXT, FB2 and text PDFs become a small text EPUB. Only XTC and XTCH make page images.</li><li><b>New tab order</b> – Comics: Files, Reader, Output, Panels, Image, Progress bar, Chapters, Metadata, Export. Books and Papers follow the same idea. Recommended Settings is now a button at the top, next to How to use and Tips and fixes.</li><li><b>Earlier updates still here</b> – Trim empty margins, Manhwa / webtoon mode, interface languages, shareable settings, Desktop mode and Keep panel size are all still available.</li></ul>
   <div class="nbar"><button type="button" class="btn2" id="newClose">Got it</button></div>
 </dialog>
 <dialog id="helpDlg">
@@ -1218,6 +1273,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
     <button type="button" class="btn2" data-tab="books" data-for="books" style="display:none">Getting started</button>
     <button type="button" class="btn2" data-tab="extras" data-for="books" style="display:none">Progress bar, chapters, metadata</button>
     <button type="button" class="btn2" data-tab="btips" data-for="books" style="display:none">Tips and fixes</button>
+    <button type="button" class="btn2" data-tab="meta" data-for="meta" style="display:none">Metadata only</button>
     <button type="button" class="btn2" data-tab="papers" data-for="papers" style="display:none">Getting started</button>
     <button type="button" class="btn2" data-tab="extras" data-for="papers" style="display:none">Progress bar, chapters, metadata</button>
     <button type="button" class="btn2" data-tab="ptips" data-for="papers" style="display:none">Tips and fixes</button>
@@ -1294,6 +1350,29 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
     </ul>
   </div>
 
+  <div id="tab-meta" class="tabBody" hidden>
+    <h2>Metadata only</h2>
+    <p>For when you only want to fix the details of files you already have. Pick the <b>Metadata</b> tab at the top, add your files and edit. Nothing is converted, resized or re-encoded.</p>
+    <h3>What it works on</h3>
+    <ul>
+      <li><b>CBZ and ZIP comics</b> – the details go into the <i>ComicInfo.xml</i> inside the file. Every page picture is copied across byte for byte. Details you do not manage, such as extra tags in an existing ComicInfo.xml, are kept.</li>
+      <li><b>EPUB</b> – the details go into the book's package file. Text, pictures, fonts, styles and chapters are copied across byte for byte.</li>
+      <li><b>XTC and XTCH</b> – the title, author, publisher and language are changed in place in the file header. The pages are not touched. These formats store only those four details.</li>
+    </ul>
+    <h3>How to use it</h3>
+    <ol>
+      <li>Add one or many files of the same or mixed types. Each file shows what it has now.</li>
+      <li>Edit the fields, or use <b>Fill from file names</b>, <b>Copy author, series, publisher, year, language from file 1 to all</b> or <b>Look up all online</b> (or the lookup on one file's card). Changed fields are marked.</li>
+      <li>Press <b>Save updated files</b>. You get a file of the same type for each one. By default " (updated)" is added to the name so your original is never overwritten; untick that to keep the original name.</li>
+    </ol>
+    <h3>Good to know</h3>
+    <ul>
+      <li>A blank field keeps what the file already has, so a detail can be changed but not emptied here.</li>
+      <li>Only fields you actually changed are written, so everything else in the file stays as it was.</li>
+      <li>XTC and XTCH titles are limited to 127 characters, authors to 63, publishers to 31 and languages to 15. Longer text is cut to fit and you are told.</li>
+      <li>Files stay on your device. Only a lookup sends the title, author or ISBN you typed to the lookup sites.</li>
+    </ul>
+  </div>
   <div id="tab-papers" class="tabBody" hidden>
     <h2>What this does</h2>
     <p><b>Experimental:</b> this mode is new and still being tuned, so check the preview and expect some pages to need a different setting.</p>
@@ -1482,7 +1561,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
       <li>Other formats are skipped. Very large archives (over 4 GB, zip64) are not supported for this.</li>
     </ul>
     <h3>What each output stores</h3>
-    <p>EPUB stores everything, CBZ stores it in ComicInfo.xml (with a right-to-left manga flag), and XTC and XTCH store only title, author, publisher and language; the rest is used for file names. In Books, <b>Fill from file name</b> reads "Title - Author" names, <b>Reset this book</b> undoes edits, and <b>Copy to all books</b> shares author, series, publisher and language.</p>
+    <p>EPUB stores everything, CBZ stores it in ComicInfo.xml (with a right-to-left manga flag), and XTC and XTCH store only title, author, publisher and language; the rest is used for file names. In Books, <b>EPUB</b> never turns pages into pictures. An EPUB you add is copied as it is and only gets the details you set, so you can use it just to update metadata. TXT, FB2, HTML and text PDFs become a small EPUB with the words as text. Only books that are pictures with no text (scans) are packed as picture pages. The page settings (margins, font) apply to XTC and XTCH only. <b>Fill from file name</b> reads "Title - Author" names, <b>Reset this book</b> undoes edits, and <b>Copy to all books</b> shares author, series, publisher and language.</p>
   </div>
 
   <div id="tab-tips" class="tabBody" hidden>
@@ -2121,6 +2200,9 @@ details.sec>summary{padding:7px 12px}details.sec .stitle{font-size:.98rem!import
   :root[data-ui=new][data-ui=new] .topT small{display:none!important}
   :root[data-ui=new][data-ui=new] .topBtns{margin-left:auto;flex-wrap:nowrap;gap:6px}
   :root[data-ui=new][data-ui=new] .topBtns .btn2{padding:6px 11px!important;font-size:.8rem!important;white-space:nowrap}
+  :root[data-ui=new][data-ui=new] .pgTabs .btn2{padding:6px 9px!important;font-size:.8rem!important}
+  :root[data-ui=new][data-ui=new] .pgTabs.tight .btn2{padding:6px 5px!important;font-size:.72rem!important}
+  :root[data-ui=new][data-ui=new] .pgTabs.tighter .btn2{padding:6px 3px!important;font-size:.66rem!important}
   :root[data-ui=new][data-ui=new] .pgTabs{position:absolute;top:8px;left:232px;transform:none;width:auto;max-width:none;margin:0;z-index:5;padding:3px!important}
   :root[data-ui=new][data-ui=new] .pgTabs .btn2{white-space:nowrap;padding:6px 14px!important;font-size:.86rem!important;display:inline-flex;align-items:center;gap:6px}
   :root[data-ui=new][data-ui=new] .bkLeft>.btn2[aria-label='Show or hide the preview'],:root[data-ui=new][data-ui=new] .bkLeft>.btn2:first-child:not(#cvBack){display:none}
@@ -3804,6 +3886,37 @@ function buildEpub(mode, chapters, meta){
 <style>html,body{margin:0;padding:0;background:#fff}img{display:block;width:${pw}px;height:${ph}px}</style></head><body><img src="../images/${n}.jpg" alt=""/></body></html>`);
     z.add(`OEBPS/images/${n}.jpg`, s.data);
   });
+  return z.blob('application/epub+zip');
+}
+// A small, ordinary EPUB that keeps the book's text and pictures (for reading with the reader's own font and page size)
+async function buildTextEpub(book, meta){
+  const uid = 'urn:uuid:' + (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), ser = new XMLSerializer(), z = new ZipW(), man = [], spine = [], toc = [], t = esc(meta.title || 'Book');
+  z.add('mimetype', 'application/epub+zip');
+  z.add('META-INF/container.xml', '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>');
+  let imgN = 0;
+  for(let i = 0; i < book.segs.length; i++){
+    const sg = book.segs[i], el = sg.el.cloneNode(true), n = String(i + 1).padStart(4, '0');
+    for(const im of Array.from(el.querySelectorAll('img'))){
+      const u = im.getAttribute('src') || ''; if(!/^data:image\//.test(u)){ im.remove(); continue; }
+      try{ const bl = await (await fetch(u)).blob(), nm = 'images/i' + String(++imgN).padStart(4, '0') + '.jpg'; z.add('OEBPS/' + nm, new Uint8Array(await bl.arrayBuffer())); man.push(`<item id="im${imgN}" href="${nm}" media-type="image/jpeg"/>`); im.setAttribute('src', '../' + nm); if(!im.getAttribute('alt')) im.setAttribute('alt', ''); }catch(e){ im.remove(); }
+    }
+    const title = (sg.title || '').trim() || (book.segs.length > 1 ? 'Section ' + (i + 1) : meta.title || 'Book'), head = sg.title && !el.querySelector('h1,h2') ? '<h2>' + esc(sg.title) + '</h2>' : '';
+    z.add(`OEBPS/text/s${n}.xhtml`, `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>${esc(title)}</title><style>img{max-width:100%;height:auto}</style></head><body>${head}${Array.from(el.childNodes).map(c => ser.serializeToString(c)).join('').replace(/ xmlns="http:\/\/www\.w3\.org\/1999\/xhtml"/g, '')}</body></html>`);
+    man.push(`<item id="s${n}" href="text/s${n}.xhtml" media-type="application/xhtml+xml"/>`); spine.push(`<itemref idref="s${n}"/>`); toc.push([title, `text/s${n}.xhtml`]);
+  }
+  const lst = v => String(v || '').split(/[,;]/).map(x => x.trim()).filter(Boolean);
+  let md = `<dc:identifier id="id">${uid}</dc:identifier><dc:title>${t}</dc:title><dc:language>${esc(meta.lang || 'en')}</dc:language>`;
+  if(meta.author) md += `<dc:creator>${esc(meta.author)}</dc:creator>`;
+  if(meta.publisher) md += `<dc:publisher>${esc(meta.publisher)}</dc:publisher>`;
+  if(meta.desc) md += `<dc:description>${esc(meta.desc)}</dc:description>`;
+  if(meta.date && /^\d{4}(-\d\d){0,2}$/.test(meta.date)) md += `<dc:date>${esc(meta.date)}</dc:date>`; else if(meta.year) md += `<dc:date>${esc(String(meta.year))}</dc:date>`;
+  for(const g of new Set([...lst(meta.genre), ...lst(meta.tags)])) md += `<dc:subject>${esc(g)}</dc:subject>`;
+  md += `<meta property="dcterms:modified">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</meta>`;
+  if(meta.series){ md += `<meta property="belongs-to-collection" id="series1">${esc(meta.series)}</meta><meta refines="#series1" property="collection-type">series</meta><meta name="calibre:series" content="${esc(meta.series)}"/>`; if(meta.volume) md += `<meta refines="#series1" property="group-position">${esc(meta.volume)}</meta><meta name="calibre:series_index" content="${esc(meta.volume)}"/>`; }
+  const opf = `<?xml version="1.0" encoding="UTF-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">${md}</metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>${man.join('')}</manifest><spine toc="ncx">${spine.join('')}</spine></package>`;
+  const nav = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>${t}</title></head><body><nav epub:type="toc"><ol>${toc.map(([x, h]) => `<li><a href="${h}">${esc(x)}</a></li>`).join('')}</ol></nav></body></html>`;
+  const ncx = `<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${uid}"/></head><docTitle><text>${t}</text></docTitle>${meta.author ? '<docAuthor><text>' + esc(meta.author) + '</text></docAuthor>' : ''}<navMap>${toc.map(([x, h], i) => `<navPoint id="n${i + 1}" playOrder="${i + 1}"><navLabel><text>${esc(x)}</text></navLabel><content src="${h}"/></navPoint>`).join('')}</navMap></ncx>`;
+  z.add('OEBPS/content.opf', opf); z.add('OEBPS/nav.xhtml', nav); z.add('OEBPS/toc.ncx', ncx);
   return z.blob('application/epub+zip');
 }
 function comicInfo(mode, meta, rtl){
@@ -6114,7 +6227,7 @@ function stripReload(){
     bkOri: "Portrait (held upright) or Landscape (turned sideways). In picture modes, landscape gives the biggest text.",
     bkXtch: "XTCH: 4 shades of grey and smooth text. You can tick both XTCH and XTC.",
     bkXtc: "XTC: black and white only, with smaller files. You can tick both XTCH and XTC.",
-    bkEpubOut: "EPUB: every finished page is packed as a picture page with the title, author, series, year, publisher, description and chapters in it. It opens on Xteink and on any other reader. You can tick it together with XTCH or XTC.",
+    bkEpubOut: "EPUB: no page pictures. An EPUB you add is copied as it is and only gets the title, author, series, year, publisher and description you set. TXT, FB2, HTML and text PDFs become an ordinary EPUB with the words as text, plus the chapters and your details. Only books that are just pictures (scans) are packed as picture pages, because they have no text to keep.",
     ppLayout: "Reflow sets the text in your font while figures, tables and equations stay whole pictures with their labels. Original look keeps every block as printed, cut by column and in reading order.",
     ppMath: "What happens to paragraphs that contain formulas: keep them as a sharp picture (best for maths) or reflow them as text anyway.",
     ppCap: "Figure and table captions: set in your font next to the figure, or kept as part of the picture.",
@@ -6506,7 +6619,7 @@ function stripReload(){
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-12-07c', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-09a', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -8543,17 +8656,30 @@ function updateSums(){
   B('bkSum4').textContent = !BK.files.length ? 'add a book' : !(s.xtch || s.xtc || s.epub) ? 'pick XTCH, XTC or EPUB' : !B('bkConsent').checked ? 'tick the box to convert' : 'ready';
 }
 async function run(){
-  const s = S(); BK.busy = true; BK.cancel = false; B('bkLinks').innerHTML = ''; B('bkCancel').hidden = false; B('bkProg').hidden = false; updateSums(); const used = new Set(), failed = [];
+  const s = S(); BK.busy = true; BK.cancel = false; B('bkLinks').innerHTML = ''; B('bkCancel').hidden = false; B('bkProg').hidden = false; updateSums(); const used = new Set(), usedE = new Set(), failed = [];
   try{
     for(let fi = 0; fi < BK.files.length; fi++){
       const f = BK.files[fi]; msg('Reading ' + f.name + '…');
       try{
-        const book = await getBook(f), m = meta(f, book), cov = await coverFor(f, book, s, m), pag = chapBook(await paginate(book, s, cov, m.title), f), pages = []; let no = 0; B('bkProg').max = pag.total; B('bkProg').value = 0;
+        const book0 = await getBook(f); let pageEpub = false;
+        if(s.epub){
+          const m0 = meta(f, book0), isEp = /\.epub$/i.test(f.name), noText = book0.pic || book0.paper || !book0.segs || !book0.segs.length;
+          if(!isEp && noText) pageEpub = true;   // pictures only: nothing else to keep
+          else{
+            let b0 = outName(f, m0), u0 = b0, n0 = 2; while(usedE.has(u0.toLowerCase())) u0 = b0 + ' (' + (n0++) + ')'; usedE.add(u0.toLowerCase());
+            let tb, how;
+            if(isEp){ try{ tb = await epubPatchCopy(f, Object.assign({}, m0, {volume: m0.vol})); how = 'your EPUB with new details'; }catch(e){ console.warn(e); } }
+            if(!tb){ if(noText) pageEpub = true; else{ tb = await buildTextEpub(book0, Object.assign({}, m0, {title: m0.title || u0, lang: m0.lang || 'en', volume: m0.vol})); how = 'text EPUB'; } }
+            if(tb){ const a = document.createElement('a'); a.href = URL.createObjectURL(tb); a.download = u0 + '.epub'; a.textContent = `Download ${u0}.epub (${(tb.size / 1048576).toFixed(1)} MB, ${how})`; B('bkLinks').appendChild(a); }
+          }
+        }
+        if(!(s.xtch || s.xtc || pageEpub)) continue;
+        const book = book0, m = meta(f, book), cov = await coverFor(f, book, s, m), pag = chapBook(await paginate(book, s, cov, m.title), f), pages = []; let no = 0; B('bkProg').max = pag.total; B('bkProg').value = 0;
         for(const seg of pag.segs) for(let k = 0; k < seg.pages; k++){
           if(BK.cancel) throw new Error('cancelled'); no++;
           const c = await pageCanvas(s, seg, k, no, pag.total, pageTitle(s, m.title, pag, seg)), x = c.getContext('2d', {willReadFrequently: true}), dm = seg.cover ? coverDm(s) : (seg.hasImg ? s.idm : 'none'), rot = s.land && c.width === s.W ? 'cw' : false;
           const chapIx = seg.chapAt ? seg.chapAt[k] : seg.chap; let jd = null;
-          if(s.epub){ const jb = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88)); jd = new Uint8Array(await jb.arrayBuffer()); }
+          if(pageEpub){ const jb = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88)); jd = new Uint8Array(await jb.arrayBuffer()); }
           pages.push({chap: chapIx, ej: jd, ew: c.width, eh: c.height, rot: rot || null, xth: s.xtch ? xthPage(x, c.width, c.height, dm, rot) : null, xtg: s.xtc ? xtgPage(x, c.width, c.height, dm, rot, s.thr) : null});
           if(no % 4 === 0){ B('bkProg').value = no; msg(`${f.name}: page ${no} of ${pag.total}`); await new Promise(r => setTimeout(r)); }
         }
@@ -8561,7 +8687,7 @@ async function run(){
         const md = {title: m.title, author: m.author, publisher: m.publisher, lang: m.lang || 'en'};
         const mode = {screens: pages, W: s.W, H: s.H, rot: s.land, suffix: false}, chs = pag.chapters.length ? pag.chapters : [{title: m.title}];
         const add = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.textContent = `Download ${name} (${(blob.size / 1048576).toFixed(1)} MB, ${pag.total} pages)`; B('bkLinks').appendChild(a); };
-        if(s.epub){
+        if(pageEpub){
           const ep = pages.map(g => ({chap: g.chap || 0, data: g.ej, w: g.ew, h: g.eh}));
           add(buildEpub({W: ep[0].w, H: ep[0].h, land: ep[0].w > ep[0].h, screens: ep, suffix: false, mixed: false}, chs, Object.assign({}, m, {title: m.title || base, lang: m.lang || 'en', volume: m.vol})), base + '.epub');
           pages.forEach(g => { g.ej = null; });
@@ -8753,20 +8879,20 @@ addEventListener('resize', fitBooks);
 if(innerWidth <= 720) document.querySelectorAll('.bkMore').forEach(d => { d.open = false; });
 /* ---------- Books or Comics ---------- */
 function showTab(p){
-  const paper = p === 'papers', bk = p === 'books' || paper, root = document.documentElement;
-  B('pgComics').hidden = bk; B('pgBooks').hidden = !bk;
+  const paper = p === 'papers', bk = p === 'books' || paper, mt = p === 'meta', root = document.documentElement;
+  B('pgComics').hidden = bk || mt; B('pgBooks').hidden = !bk; B('pgMeta').hidden = !mt;
   document.querySelectorAll('.pgTabs button').forEach(b => b.classList.toggle('on', b.dataset.pg === p));
-  const dk = B('runDock'); if(dk) dk.style.display = bk ? 'none' : '';
+  const dk = B('runDock'); if(dk) dk.style.display = (bk || mt) ? 'none' : '';
   document.querySelectorAll('#helpDlg [data-for]').forEach(b => { b.style.display = b.dataset.for === p ? '' : 'none'; });
-  const ho = B('helpOpen'), to = B('tipsOpen'); if(ho) ho.dataset.help = paper ? 'papers' : bk ? 'books' : 'start'; if(to) to.dataset.help = paper ? 'ptips' : bk ? 'btips' : 'tips';
-  if(bk) root.dataset.mode = 'books'; else delete root.dataset.mode;
+  const ho = B('helpOpen'), to = B('tipsOpen'); if(ho) ho.dataset.help = mt ? 'meta' : paper ? 'papers' : bk ? 'books' : 'start'; if(to) to.dataset.help = mt ? 'meta' : paper ? 'ptips' : bk ? 'btips' : 'tips';
+  if(bk) root.dataset.mode = 'books'; else if(mt) root.dataset.mode = 'meta'; else delete root.dataset.mode;
   delete root.dataset.start;
   if(paper) root.dataset.kind = 'papers'; else delete root.dataset.kind;
   B('bkPaper').hidden = !paper; B('bkPdfBox').hidden = paper;
   if(bk && (paper ? 'papers' : 'books') !== KIND){ KIND = paper ? 'papers' : 'books'; BK.loading = true; loadSet(paper); document.querySelectorAll('#pgBooks select').forEach(e => e.dispatchEvent(new Event('change', {bubbles: true}))); BK.loading = false; B('bkCustom').hidden = B('bkDev').value !== 'custom'; { const L = B('bkOri').value === 'land'; B('bkCovPort').disabled = !L; B('bkCovPortRow').style.opacity = L ? '' : '.55'; B('bkCovPortNote').hidden = L; } }
   document.body.classList.toggle('bkMode', bk); const fl = document.querySelector('.flow'); if(fl) fl.classList.toggle('bkWide', true);
-  const tc = document.querySelector('meta[name=theme-color]'); if(tc) tc.content = paper ? '#a8962f' : bk ? '#7a2a24' : '#f5c518';
-  try{ if(bk) syncShared(); else if(window.__cx) window.__cx.sync(BK.files); }catch(e){ console.warn('file sync', e); }
+  const tc = document.querySelector('meta[name=theme-color]'); if(tc) tc.content = mt ? '#5b4bb0' : paper ? '#a8962f' : bk ? '#7a2a24' : '#f5c518';
+  try{ if(bk) syncShared(); else if(!mt && window.__cx) window.__cx.sync(BK.files); }catch(e){ console.warn('file sync', e); }
   try{ localStorage.setItem('bcc_page', p); }catch(e){}
   requestAnimationFrame(fitBooks); if(bk) refresh();
 }
@@ -8777,11 +8903,181 @@ updateSums();
   const MD = B('modeDlg'); let chosen = false, last = ''; try{ last = localStorage.getItem('bcc_page') || ''; }catch(e){}
   MD.querySelectorAll('.modeCard').forEach(c => { c.classList.toggle('last', c.dataset.mode === last); c.addEventListener('click', () => { chosen = true; showTab(c.dataset.mode); MD.close(); }); });
   MD.addEventListener('click', e => { if(e.target === MD) MD.close(); });
-  MD.addEventListener('close', () => { if(!chosen) showTab(last === 'books' || last === 'papers' ? last : 'comics'); setTimeout(() => { if(window.__wnShow) window.__wnShow(); }, 350); });
+  MD.addEventListener('close', () => { if(!chosen) showTab(last === 'books' || last === 'papers' || last === 'meta' ? last : 'comics'); setTimeout(() => { if(window.__wnShow) window.__wnShow(); }, 350); });
   const h = location.hash.replace('#', '');
-  if(h === 'books' || h === 'comics' || h === 'papers') showTab(h);
+  if(h === 'books' || h === 'comics' || h === 'papers' || h === 'meta') showTab(h);
   else MD.showModal();
 })();
+})();
+
+(function(){   // ===== Metadata page: change only the details stored inside CBZ, EPUB, XTC and XTCH files =====
+const M = id => document.getElementById(id), dec8 = new TextDecoder('utf-8'), enc8 = new TextEncoder();
+const fmtOf = f => { const e = ((/\.([a-z0-9]+)$/i.exec(f.name) || [])[1] || '').toLowerCase(); return e === 'cbz' || e === 'zip' ? 'cbz' : e === 'epub' ? 'epub' : e === 'xtc' ? 'xtc' : e === 'xtch' ? 'xtch' : ''; };
+const NAMES = {cbz: 'CBZ', epub: 'EPUB', xtc: 'XTC', xtch: 'XTCH'};
+const SET = {
+  cbz: ['title', 'author', 'series', 'volume', 'publisher', 'year', 'lang', 'genre', 'tags', 'artist', 'translator', 'count', 'desc'],
+  epub: ['title', 'author', 'series', 'volume', 'publisher', 'year', 'lang', 'tags', 'desc'],
+  xtc: ['title', 'author', 'publisher', 'lang'], xtch: ['title', 'author', 'publisher', 'lang']
+};
+const LB = {title: 'Title', author: 'Author', series: 'Series', volume: 'Volume / number', publisher: 'Publisher', year: 'Year', lang: 'Language code', genre: 'Genres', tags: 'Tags / subjects', artist: 'Artist / illustrator', translator: 'Translator', count: 'Total volumes', desc: 'Description'};
+const XLIM = {title: 127, author: 63, publisher: 31, lang: 15};   // bytes that fit in the XTC and XTCH details block
+const items = []; let busy = false;
+const stemOf = n => n.replace(/\.[^.]+$/, '');
+const pName = n => parseName(n.replace(/\.(xtch?)$/i, '.epub'));
+const cstr = (u, off, len) => { let e = off; while(e < off + len && u[e]) e++; return dec8.decode(u.subarray(off, e)); };
+
+/* ---- readers: what each file has now ---- */
+async function readXtc(f){
+  if(f.size < 56 + 256) throw new Error('This file is too small to be an XTC or XTCH file.');
+  const h = new DataView(await f.slice(0, 56).arrayBuffer()), mg = h.getUint32(0, true);
+  if(mg !== 0x48435458 && mg !== 0x00435458) throw new Error('This is not an XTC or XTCH file.');
+  const mo = Number(h.getBigUint64(16, true));
+  if(!mo || mo < 56 || mo + 256 > f.size) throw new Error('This file has no details block to change.');
+  const u = new Uint8Array(await f.slice(mo, mo + 256).arrayBuffer());
+  return {mo, vals: {title: cstr(u, 0, 128), author: cstr(u, 0x80, 64), publisher: cstr(u, 0xC0, 32), lang: cstr(u, 0xE0, 16)}};
+}
+async function readCbz(f){
+  const ents = await readZip(f), ci = ents.find(x => /(^|\/)comicinfo\.xml$/i.test(x.name));
+  if(!ci) return {vals: {}};
+  let m = {}; try{ m = parseComicInfo(await (await extract(f, ci)).text()); }catch(e){}
+  const v = {}; SET.cbz.forEach(k => { v[k] = m[k] == null ? '' : String(m[k]); }); return {vals: v};
+}
+async function readEpub(f){
+  const ents = await readZip(f), by = n => ents.find(x => x.name === n), P = new DOMParser(), cont = by('META-INF/container.xml');
+  if(!cont) throw new Error('This EPUB has no container file.');
+  const rf = P.parseFromString(await (await extract(f, cont)).text(), 'application/xml').getElementsByTagName('rootfile')[0], path = rf && rf.getAttribute('full-path'), oe = path && by(path);
+  if(!oe) throw new Error('This EPUB has no package file.');
+  const doc = P.parseFromString(await (await extract(f, oe)).text(), 'application/xml'), md = doc.getElementsByTagName('metadata')[0] || doc.getElementsByTagName('opf:metadata')[0];
+  if(!md || doc.getElementsByTagName('parsererror').length) throw new Error('The package file could not be read.');
+  const tx = t => Array.from(md.getElementsByTagName('dc:' + t)).map(e => e.textContent.trim()).filter(Boolean), metas = Array.from(md.getElementsByTagName('meta'));
+  const named = n => { const e = metas.find(x => x.getAttribute('name') === n); return e ? (e.getAttribute('content') || '').trim() : ''; };
+  let series = named('calibre:series'), vol = named('calibre:series_index');
+  if(!series){ const c = metas.find(x => x.getAttribute('property') === 'belongs-to-collection'); if(c){ series = c.textContent.trim(); const g = metas.find(x => x.getAttribute('property') === 'group-position'); if(g && !vol) vol = g.textContent.trim(); } }
+  const yr = (/\d{4}/.exec(tx('date')[0] || '') || [''])[0];
+  return {vals: {title: tx('title')[0] || '', author: tx('creator').join(' & '), series, volume: vol, publisher: tx('publisher')[0] || '', year: yr, lang: tx('language')[0] || '', tags: tx('subject').join(', '), desc: tx('description')[0] || ''}};
+}
+const readers = {cbz: readCbz, epub: readEpub, xtc: readXtc, xtch: readXtc};
+
+/* ---- writers ---- */
+async function patchXtc(f, info, d){
+  const head = new Uint8Array(await f.slice(0, info.mo + 256).arrayBuffer()), cut = [], F = {title: [0, 128], author: [0x80, 64], publisher: [0xC0, 32], lang: [0xE0, 16]};
+  for(const k in d){
+    const [off, len] = F[k]; if(!off && k !== 'title') continue;
+    const b = enc8.encode(d[k]); let n = Math.min(b.length, len - 1); while(n > 0 && n < b.length && (b[n] & 0xC0) === 0x80) n--;
+    head.fill(0, info.mo + off, info.mo + off + len); head.set(b.subarray(0, n), info.mo + off); if(n < b.length) cut.push(LB[k]);
+  }
+  return {blob: new Blob([head, f.slice(info.mo + 256)], {type: 'application/octet-stream'}), cut};
+}
+function diffOf(it){
+  const d = {}; SET[it.fmt].forEach(k => { const e = it.el[k]; if(!e) return; const v = e.value.trim(); if(v && v !== (it.orig[k] || '').trim()) d[k] = v; });
+  if(it.fmt !== 'xtc' && it.fmt !== 'xtch' && (d.series || d.volume)){ const s = it.el.series.value.trim(), v = it.el.volume.value.trim(); if(s) d.series = s; if(v) d.volume = v; }
+  return d;
+}
+
+/* ---- the file cards ---- */
+function refreshInfo(){
+  const n = items.length, ok = items.filter(i => !i.err), ch = ok.filter(i => Object.keys(diffOf(i)).length).length;
+  M('mtSum').textContent = n ? n + (n === 1 ? ' file' : ' files') : 'none yet';
+  M('mtSum2').textContent = ok.length ? (ch ? ch + ' changed' : 'no changes yet') : '';
+  M('mtSum3').textContent = ch ? ch + (ch === 1 ? ' file' : ' files') + ' to save' : '';
+  ['mtName', 'mtOnline', 'mtClear'].forEach(id => { M(id).disabled = !ok.length && !(id === 'mtClear' && n); });
+  M('mtCopy').disabled = ok.length < 2; M('mtGo').disabled = busy || !ch;
+  items.forEach(i => { if(!i.chg) return; const c = Object.keys(diffOf(i)).length; i.chg.textContent = c ? 'changed' : ''; });
+}
+function mkField(it, k){
+  const l = document.createElement('label'); l.textContent = LB[k] + ' ';
+  const e = document.createElement(k === 'desc' ? 'textarea' : 'input'); if(k === 'desc'){ e.rows = 2; l.style.gridColumn = '1/-1'; } else e.type = (k === 'year' || k === 'count') ? 'number' : 'text';
+  if(k === 'lang') e.placeholder = 'en'; if(k === 'year'){ e.min = 1000; e.max = 2999; }
+  e.value = it.orig[k] || ''; e.addEventListener('input', refreshInfo); l.append(e); it.el[k] = e; return l;
+}
+function buildCard(it, open){
+  const d = document.createElement('details'); d.className = 'mtCard'; d.open = open; it.card = d;
+  const sm = document.createElement('summary'), tag = document.createElement('span'); tag.className = 'mtFmt'; tag.textContent = NAMES[it.fmt];
+  it.chg = document.createElement('span'); it.chg.className = 'mtChg'; sm.append(tag, document.createTextNode(it.f.name + ' '), it.chg); d.append(sm);
+  const ob = document.createElement('div'); ob.className = 'edBtns'; const bo = document.createElement('button'); bo.type = 'button'; bo.className = 'btn2'; bo.textContent = 'Look up online'; ob.append(bo);
+  const br = document.createElement('button'); br.type = 'button'; br.className = 'btn2'; br.textContent = 'Remove this file'; ob.append(br); d.append(ob);
+  bo.addEventListener('click', () => lookupOne(it)); br.addEventListener('click', () => { items.splice(items.indexOf(it), 1); it.card.remove(); refreshInfo(); });
+  const g = document.createElement('div'); g.className = 'mgrid'; SET[it.fmt].forEach(k => g.append(mkField(it, k))); d.append(g);
+  if(it.fmt === 'xtc' || it.fmt === 'xtch'){ const n = document.createElement('small'); n.textContent = NAMES[it.fmt] + ' files store only title, author, publisher and language, in a small details block. Titles up to 127 characters, authors 63, publishers 31.'; d.append(n); }
+  M('mtCards').append(d);
+}
+async function addFiles(list){
+  const errs = M('mtErrs'); errs.textContent = '';
+  const bad = [];
+  for(const f of list){
+    const fmt = fmtOf(f); if(!fmt){ bad.push(f.name + ': only CBZ, ZIP, EPUB, XTC and XTCH files can be used here.'); continue; }
+    if(items.some(i => i.f.name === f.name && i.f.size === f.size)) continue;
+    const it = {f, fmt, orig: {}, el: {}};
+    try{ const r = await readers[fmt](f); it.orig = r.vals || {}; it.info = r; }catch(e){ bad.push(f.name + ': ' + (e && e.message || 'could not be read') + '.'); continue; }
+    if(!it.orig.title) it.orig.title = '';
+    items.push(it); buildCard(it, items.length === 1);
+  }
+  bad.forEach(t => { const p = document.createElement('div'); p.className = 'mtErr'; p.textContent = t; errs.append(p); });
+  refreshInfo();
+}
+M('mtFile').addEventListener('change', () => { const l = Array.from(M('mtFile').files); M('mtFile').value = ''; addFiles(l); });
+try{ if(/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) M('mtFile').removeAttribute('accept'); }catch(e){}
+const dz = M('mtDrop'); ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); })); ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+window.addEventListener('drop', e => { if(M('pgMeta').hidden || !e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return; e.preventDefault(); e.stopPropagation(); addFiles(Array.from(e.dataTransfer.files)); }, true);
+M('mtClear').addEventListener('click', () => { items.length = 0; M('mtCards').textContent = ''; M('mtErrs').textContent = ''; M('mtMsg2').textContent = ''; refreshInfo(); });
+
+/* ---- helpers on all files ---- */
+M('mtName').addEventListener('click', () => {
+  items.forEach(it => {
+    if(it.err) return; const r = pName(it.f.name), set = (k, v, force) => { const e = it.el[k]; if(e && v && (force || !e.value)) { e.value = v; } };
+    if(it.fmt === 'xtc' || it.fmt === 'xtch'){ set('title', stemOf(it.f.name).replace(/_+/g, ' ').replace(/[(\[{][^)\]}]*[)\]}]/g, ' ').replace(/\s+/g, ' ').trim(), true); set('author', r.author); return; }
+    set('title', r.title, true); set('volume', r.vol, true); set('author', r.author); set('year', r.year); if(r.vol) set('series', r.title);
+  });
+  M('mtMsg2').textContent = 'Each file filled from its name (title and volume replaced, other blanks filled). Check and edit if needed.'; refreshInfo();
+});
+M('mtCopy').addEventListener('click', () => {
+  const a = items[0]; if(!a) return;
+  for(const k of ['author', 'series', 'publisher', 'year', 'lang']){ const v = a.el[k] && a.el[k].value; if(v) items.slice(1).forEach(i => { if(i.el[k]) i.el[k].value = v; }); }
+  refreshInfo();
+});
+const kindFor = it => it.fmt === 'epub' ? 'book' : 'manga';
+const mld = it => { const k = SET[it.fmt].filter(x => x !== 'volume'), el = x => it.el[x], px = it.fmt === 'xtc' || it.fmt === 'xtch'; return {
+  name: it.f.name, keys: k, volKey: px ? undefined : 'volume', fileVol: pName(it.f.name).vol, title: () => (el('title').value || pName(it.f.name).title),
+  get: x => (el(x) || {}).value || '', set: (x, v) => { const e = el(x); if(!e) return; e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); },
+  snap: () => Object.fromEntries(SET[it.fmt].map(x => [x, (el(x) || {}).value || ''])), restore: st => { SET[it.fmt].forEach(x => { const e = el(x); if(e){ e.value = st[x]; } }); refreshInfo(); }}; };
+function lookupOne(it){
+  const c = mld(it), r = pName(it.f.name);
+  MLD.open(Object.assign(c, {kind: kindFor(it), msgEl: M('mtMsg2'), title: c.title() || r.title, author: it.el.author.value || r.author, isbn: '', done: t => { M('mtMsg2').textContent = it.f.name + ': ' + t; refreshInfo(); }}));
+}
+M('mtOnline').addEventListener('click', () => {
+  const ok = items.filter(i => !i.err); if(!ok.length) return;
+  MLD.batch(ok.map(mld), ok.every(i => i.fmt === 'epub') ? 'book' : 'manga', {msgEl: M('mtMsg2'), refresh: refreshInfo, done: t => { M('mtMsg2').textContent = t; refreshInfo(); }});
+});
+
+/* ---- save ---- */
+const sz = n => n < 1048576 ? (n / 1024).toFixed(0) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+M('mtGo').addEventListener('click', async () => {
+  if(busy) return; busy = true; refreshInfo();
+  const links = M('mtLinks'), msg = M('mtMsg'), pg = M('mtProg'); links.textContent = ''; msg.textContent = ''; pg.hidden = false; pg.value = 0;
+  const todo = items.filter(i => !i.err && Object.keys(diffOf(i)).length), used = new Set(), fails = [], notes = []; let ok = 0;
+  for(let n = 0; n < todo.length; n++){
+    const it = todo[n], d = diffOf(it), f = it.f; msg.textContent = 'Saving ' + (n + 1) + ' of ' + todo.length + '…'; pg.value = n / todo.length;
+    try{
+      let blob;
+      if(it.fmt === 'cbz') blob = await cbzPatchCopy(f, d);
+      else if(it.fmt === 'epub'){ blob = await epubPatchCopy(f, d); }
+      else{ const r = await patchXtc(f, it.info, d); blob = r.blob; if(r.cut.length) notes.push(f.name + ': ' + r.cut.join(', ') + ' shortened to fit.'); }
+      // read the new file back to be sure it opens and holds the new title
+      const back = await readers[it.fmt](new File([blob], f.name)), bt = (back.vals && back.vals.title) || '';
+      if(d.title && it.fmt !== 'cbz' && bt !== d.title && !(it.fmt.startsWith('xtc') && enc8.encode(d.title).length > XLIM.title)) throw new Error('The saved file did not keep the new title.');
+      if(it.fmt === 'xtc' || it.fmt === 'xtch'){ if(blob.size !== f.size) throw new Error('The size changed, so the file was not used.'); }
+      const ext = (/\.[^.]+$/.exec(f.name) || [''])[0]; let nm = stemOf(f.name) + (M('mtSuffix').checked ? ' (updated)' : ''), u = nm, k = 2; while(used.has((u + ext).toLowerCase())) u = nm + ' (' + (k++) + ')'; used.add((u + ext).toLowerCase());
+      const diff = blob.size - f.size, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = u + ext;
+      a.textContent = 'Download ' + u + ext + ' (' + sz(blob.size) + ', ' + (diff === 0 ? 'same size' : (diff > 0 ? '+' : '') + diff.toLocaleString() + ' bytes') + ')'; links.append(a); ok++;
+    }catch(e){ console.warn(e); fails.push(f.name + ': ' + (e && e.message || 'could not be saved') + '.'); }
+  }
+  pg.value = 1; setTimeout(() => { pg.hidden = true; }, 400); busy = false;
+  const skipped = items.filter(i => !i.err).length - todo.length;
+  msg.textContent = ok ? 'Done. ' + ok + (ok === 1 ? ' file' : ' files') + ' saved with the new details.' + (skipped ? ' ' + skipped + ' unchanged, skipped.' : '') : 'Nothing was saved.';
+  [[notes, 'mtNote'], [fails, 'mtErr']].forEach(([arr, cl]) => { if(!arr.length) return; const b = document.createElement('div'); b.className = cl; arr.forEach(t => { const p = document.createElement('p'); p.textContent = t; b.append(p); }); links.prepend(b); });
+  refreshInfo(); links.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+});
+window.__meta = {items, addFiles, fmtOf};
 })();
 
 (function(){   // ===== first-run tour: four short steps, shown once =====
@@ -8792,7 +9088,7 @@ const vis = sel => { for(const s of sel.split(',')){ const e = document.querySel
 const mode = () => R.dataset.mode !== 'books' ? 'comics' : R.dataset.kind === 'papers' ? 'papers' : 'books';
 const STEPS = () => {
   const m = mode(), S = (t, h, p) => ({t, h, p});
-  const tabs = S('.pgTabs', 'Three converters in one', 'Switch between Comics and manga, Books and Scientific papers at the top. Each one keeps its own settings.');
+  const tabs = S('.pgTabs', 'Four tools in one', 'Switch between Comics and manga, Books, Scientific papers and Metadata at the top. Each one keeps its own settings. Metadata only edits the details inside CBZ, EPUB, XTC and XTCH files.');
   if(m === 'comics') return [tabs,
     S('#stPreview', 'Preview', 'The real screens, before you convert. Use Back and Next, pick the shape and look. It updates as you change settings.'),
     S('#stFiles>.stH', '1. Add your comics', 'Drop CBZ, CBR, EPUB, ZIP or PDF files or whole folders here, or click to browse. Open Pages to reorder or hide pages.'),
@@ -9091,8 +9387,11 @@ window.__cv = {build, cv};
   if(lang !== 'en') setLang(lang, false);
   function fitTabs(){
     const t = document.querySelector('.pgTabs'), b = document.querySelector('.topBtns'); if(!t || !b) return;
+    t.classList.remove('tight', 'tighter');
     if(getComputedStyle(t).position !== 'absolute'){ t.style.maxWidth = ''; return; }
     const room = b.getBoundingClientRect().left - t.getBoundingClientRect().left - 8; t.style.maxWidth = room > 150 ? room + 'px' : '';
+    const over = () => t.scrollWidth > t.clientWidth + 1 || Array.from(t.querySelectorAll('.btn2')).some(x => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > t.getBoundingClientRect().right + 1);
+    if(room > 150 && over()){ t.classList.add('tight'); if(over()) t.classList.add('tighter'); }
   }
   addEventListener('resize', fitTabs); new MutationObserver(() => setTimeout(fitTabs, 30)).observe(document.body, {attributes:true, attributeFilter:['data-ui', 'data-mode'], subtree:false});
   const _sl = setLang; setLang = function(l, save){ _sl(l, save); setTimeout(fitTabs, 60); }; setTimeout(fitTabs, 400); setInterval(fitTabs, 1500);
