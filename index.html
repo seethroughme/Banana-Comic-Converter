@@ -82,6 +82,8 @@
   .top img{width:44px;height:44px;border-radius:12px;box-shadow:var(--shadow);flex:0 0 auto}
   .topT{min-width:0;flex:1}
   .topBtns{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+  :root:not([data-ui=new]) .topBtns{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+  @media (min-width:561px) and (max-width:1099px){:root[data-ui=new][data-ui=new] .topBtns{flex-wrap:wrap;max-width:100%}}
   .kofi{display:inline-block;padding:9px 16px;border-radius:99px;background:#ff5e5b;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 rgba(120,30,30,.25)}
   .kofi:hover{filter:brightness(1.06)}
   .kofi:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -574,7 +576,7 @@ body.bkMode{padding-bottom:18px}
 :root[data-ui=new][data-ui=new] .mtXn{grid-column:1/-1;padding-left:4px}
 }
 .mtErr{margin:6px 0;padding:8px 12px;border:2px solid #c0392b;border-radius:10px;background:rgba(192,57,43,.14);overflow-wrap:anywhere}
-:root[data-ui=new][data-ui=new] #pgMeta:not([hidden]){display:block;padding:14px 16px 40px}
+@media (min-width:901px){:root[data-ui=new][data-ui=new] #pgMeta:not([hidden]){display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px}}@media (max-width:900px){:root[data-ui=new][data-ui=new] #pgMeta:not([hidden]){display:block;overflow:visible;padding:8px 0 40px}}
 
 /* ===== Start screen (before you pick Books or Comics): neutral page with doodle books ===== */
 :root[data-mode=start] #pgComics,:root[data-mode=start] #pgBooks,:root[data-mode=start] #runDock{display:none!important}
@@ -744,7 +746,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div class="topBtns"><button type="button" class="btn2" id="uiBtn" title="Switch between the Classic look and the Desktop mode. Same features either way.">Desktop mode</button><button type="button" class="btn2" id="themeBtn" aria-label="Colour theme">Theme: Auto</button><a class="kofi" id="kofi" href="https://ko-fi.com/curseofthebanana" target="_blank" rel="noopener noreferrer" title="Buy me a coffee on Ko-fi">&#9749; Buy me a coffee</a><button type="button" class="btn2" id="recOpen">Recommended Settings</button><button type="button" class="btn2" id="helpOpen" data-help="start">How to use</button><button type="button" class="btn2" id="tipsOpen" data-help="tips">Tips and fixes</button><button type="button" class="btn2" id="newOpen">What's new</button><select id="langSel" aria-label="Language" title="Language"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="ja">日本語</option></select></div>
 </div>
 
-<div class="pgTabs"><button type="button" class="btn2 on" data-pg="comics">Comics and manga</button><button type="button" class="btn2" data-pg="books">Books</button><button type="button" class="btn2" data-pg="papers">Scientific papers <small class="exp">Experimental</small></button><button type="button" class="btn2" data-pg="meta">Metadata</button></div>
+<div class="pgTabs"><button type="button" class="btn2 on" data-pg="comics" data-s="Comics">Comics and manga</button><button type="button" class="btn2" data-pg="books">Books</button><button type="button" class="btn2" data-pg="papers" data-s="Papers">Scientific papers <small class="exp">Experimental</small></button><button type="button" class="btn2" data-pg="meta">Metadata</button></div>
 <div id="pgComics">
 <div class="bkLayout cvLayout">
 <aside class="bkLeft cvLeft" id="stPreview" aria-label="Screen preview">
@@ -2215,7 +2217,7 @@ details.sec>summary{padding:7px 12px}details.sec .stitle{font-size:.98rem!import
 :root[data-ui=new][data-ui=new] .wsTabs button.on svg{stroke:var(--acc2)}
 :root[data-ui=new][data-ui=new] .wsTabs button.done::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:#1f9d55}
 :root[data-ui=new][data-ui=new] .wsTabs button:focus-visible{outline-offset:-3px!important}
-:root[data-ui=new][data-ui=new] .wsTabs{gap:4px}:root[data-ui=new][data-ui=new] .wsTabs button{font-size:.66rem;letter-spacing:-.02em;padding-left:2px!important;padding-right:2px!important;overflow:hidden}
+:root[data-ui=new][data-ui=new] .wsTabs{gap:4px}@media (max-width:430px){:root[data-ui=new][data-ui=new] .wsTabs button{font-size:.56rem!important;letter-spacing:-.04em}}:root[data-ui=new][data-ui=new] .wsTabs button{font-size:.62rem;letter-spacing:-.02em;padding-left:2px!important;padding-right:2px!important;overflow:hidden}
 /* the tab filter */
 :root[data-ui=new][data-ui=new] [data-ws=on]:not([data-tab=all]) [data-wstab]{display:none!important}
 :root[data-ui=new][data-ui=new] [data-ws=on][data-tab=files] [data-wstab=files],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=reader] [data-wstab=reader],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=output] [data-wstab=output],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=cut] [data-wstab=cut],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=image] [data-wstab=image],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=info] [data-wstab=info],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=layout] [data-wstab=layout],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=cover] [data-wstab=cover],:root[data-ui=new][data-ui=new] [data-ws=on][data-tab=convert] [data-wstab=convert]{display:block!important}
@@ -2245,6 +2247,7 @@ details.sec>summary{padding:7px 12px}details.sec .stitle{font-size:.98rem!import
   :root[data-ui=new][data-ui=new] .pgTabs .btn2{padding:6px 9px!important;font-size:.8rem!important}
   :root[data-ui=new][data-ui=new] .pgTabs.tight .btn2{padding:6px 5px!important;font-size:.72rem!important}
   :root[data-ui=new][data-ui=new] .pgTabs.tighter .btn2{padding:6px 3px!important;font-size:.66rem!important}
+  :root[data-ui=new][data-ui=new] .pgTabs.short .btn2[data-s]{font-size:0!important}:root[data-ui=new][data-ui=new] .pgTabs.short .btn2[data-s]::before{content:attr(data-s);font-size:.7rem}:root[data-ui=new][data-ui=new] .pgTabs.short .exp{display:none}
   :root[data-ui=new][data-ui=new] .pgTabs{position:absolute;top:8px;left:232px;transform:none;width:auto;max-width:none;margin:0;z-index:5;padding:3px!important}
   :root[data-ui=new][data-ui=new] .pgTabs .btn2{white-space:nowrap;padding:6px 14px!important;font-size:.86rem!important;display:inline-flex;align-items:center;gap:6px}
   :root[data-ui=new][data-ui=new] .bkLeft>.btn2[aria-label='Show or hide the preview'],:root[data-ui=new][data-ui=new] .bkLeft>.btn2:first-child:not(#cvBack){display:none}
@@ -6666,7 +6669,7 @@ function stripReload(){
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-12-09b', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-10b', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -9610,11 +9613,11 @@ window.__cv = {build, cv};
   if(lang !== 'en') setLang(lang, false);
   function fitTabs(){
     const t = document.querySelector('.pgTabs'), b = document.querySelector('.topBtns'); if(!t || !b) return;
-    t.classList.remove('tight', 'tighter');
+    t.classList.remove('tight', 'tighter', 'short');
     if(getComputedStyle(t).position !== 'absolute'){ t.style.maxWidth = ''; return; }
     const room = b.getBoundingClientRect().left - t.getBoundingClientRect().left - 8; t.style.maxWidth = room > 150 ? room + 'px' : '';
     const over = () => t.scrollWidth > t.clientWidth + 1 || Array.from(t.querySelectorAll('.btn2')).some(x => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > t.getBoundingClientRect().right + 1);
-    if(room > 150 && over()){ t.classList.add('tight'); if(over()) t.classList.add('tighter'); }
+    if(room > 150 && over()){ t.classList.add('tight'); if(over()){ t.classList.add('tighter'); if(over()) t.classList.add('short'); } }
   }
   addEventListener('resize', fitTabs); new MutationObserver(() => setTimeout(fitTabs, 30)).observe(document.body, {attributes:true, attributeFilter:['data-ui', 'data-mode'], subtree:false});
   const _sl = setLang; setLang = function(l, save){ _sl(l, save); setTimeout(fitTabs, 60); }; setTimeout(fitTabs, 400); setInterval(fitTabs, 1500);
