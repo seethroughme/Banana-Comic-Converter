@@ -227,10 +227,14 @@
   #helpDlg p,#helpDlg li{font-size:.93rem}
   #helpDlg ol,#helpDlg ul{padding-left:1.3em}
   #helpDlg li{margin:.3em 0}
+.kbDlg{width:min(560px,94vw);max-height:90vh;overflow:auto;padding:14px 16px}.kbHead{display:flex;align-items:center;gap:8px}.kbHead h3{margin:0;font-size:1.1rem}.kbNote{font-size:.86rem;margin:8px 0}
+.kbGrp{margin:12px 0 4px;font-weight:700;font-size:.9rem}.kbRow{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);flex-wrap:wrap}.kbRow .kbLbl{flex:1 1 150px;font-size:.9rem}.kbRow .kbKeys{flex:0 1 auto;min-width:70px;text-align:right}.kbRow kbd{margin-left:3px}.kbRow .btn2{height:30px;padding:0 10px;font-size:.8rem}.kbRow.cap .kbKeys{font-style:italic}.kbRow.cap{outline:2px solid var(--ink);outline-offset:2px}.kbBtns{display:flex;gap:6px}@media (max-width:540px){.kbRow .kbLbl{flex:1 1 40%}.kbRow .kbKeys{flex:1 1 50%}.kbBtns{flex:0 0 100%}}
+.kbFoot{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   kbd{font:600 .8em ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
   .sw{display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px dashed}
   /* ---- pages ---- */
   #pgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(101px,1fr));gap:8px;margin:10px 0;max-height:420px;overflow:auto;padding:2px}
+  @media (pointer:coarse),(max-width:760px){#pgGrid{max-height:none;overflow:visible}}
   .pgT{position:relative;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:3px;cursor:grab;text-align:center;font-size:.72rem;color:var(--mut);user-select:none}
   .pgT canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:4px}
   .pgT.sel{border-color:var(--acc)}
@@ -645,9 +649,10 @@ body.bkMode{padding-bottom:18px}
 #mlBat{width:min(820px,96vw);height:auto;max-height:92vh}#mlBat[open]{display:block;height:auto}
 .mbBar{height:5px;background:rgba(128,128,128,.25);border-radius:3px;margin:6px 0;overflow:hidden}.mbBar i{display:block;height:100%;width:0;background:var(--accent,#e0a800);transition:width .2s}
 .mbR{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)}.mbR b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mbR select{grid-column:2;max-width:100%}.mbR>small{grid-column:2}.mbR.mbNo{opacity:.65}.mbRev,.mlAll{grid-column:1/-1;font-size:.82rem}.mbRev summary,.mlAll summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mbT{width:100%;border-collapse:collapse;margin:4px 0}.mbT th,.mbT td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top;word-break:break-word}.mbDim{opacity:.6}.mlWarn{color:#b3261e;font-weight:600}.mlCache{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}.mbTW{max-height:62vh;overflow-y:auto;overflow-x:hidden}#mlBat.mbWide{width:min(1240px,98vw)}
+.mbR select{grid-column:2;max-width:100%}.mbR>small{grid-column:2}.mbR.mbNo{opacity:.65}.mbRev,.mlAll{grid-column:1/-1;font-size:.82rem}.mbRev summary,.mlAll summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mbT{width:100%;border-collapse:collapse;margin:4px 0}.mbT th,.mbT td{text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:top;word-break:break-word}.mbDim{opacity:.6}.mlWarn{color:#b3261e;font-weight:600}.mlSet{margin-top:10px;font-size:.82rem}.mlSet>summary{cursor:pointer;color:var(--muted,#6b5a2a)}.mlSetT{font-weight:700;margin:8px 0 4px}.mlSetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px}.mlSetGrid .opt{align-items:flex-start}.mlSetGrid small{color:inherit;opacity:.85}.mlSetPrio{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 12px}.mlSetPrio label{display:flex;flex-direction:column;gap:2px;min-width:0}.mlSetPrio select{max-width:100%;min-width:0}
+.mlCache{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem}.mbTW{max-height:62vh;overflow-y:auto;overflow-x:hidden}#mlBat.mbWide{width:min(1240px,98vw)}
 .mbTbl{table-layout:fixed;width:100%;min-width:0}.mbTbl th{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
-.mbTbl th:nth-child(1){width:30px}.mbTbl th:nth-child(2){width:11%}.mbTbl th:nth-child(3){width:16%}.mbTbl th.c-volume{width:6%}.mbTbl th.c-year{width:6%}.mbTbl th.c-lang{width:7%}.mbTbl th.c-cover{width:17%}.mbTbl td.c-cover img{width:34px;height:50px;object-fit:cover;border:1px solid var(--ink);border-radius:3px;vertical-align:middle;background:#ddd}.mbCvk{display:block;font-size:.74rem;margin-top:3px}.mbTbl td.c-cover select{margin-top:3px;font-size:.74rem}.mbNc{display:inline-block;font-size:.72rem;opacity:.65;padding:0 4px}
+.mbTbl th:nth-child(1){width:30px}.mbTbl th:nth-child(2){width:9%}.mbTbl th:nth-child(3){width:13%}.mbTbl th.c-title{width:26%}.mbTbl th.c-volume{width:6%}.mbTbl th.c-year{width:6%}.mbTbl th.c-lang{width:7%}.mbTbl th.c-cover{width:17%}.mbTbl td.c-cover img{width:34px;height:50px;object-fit:cover;border:1px solid var(--ink);border-radius:3px;vertical-align:middle;background:#ddd}.mbCvk{display:block;font-size:.74rem;margin-top:3px}.mbTbl td.c-cover select{margin-top:3px;font-size:.74rem}.mbNc{display:inline-block;font-size:.72rem;opacity:.65;padding:0 4px}
 .mbTbl td{min-width:0}.mbTbl td.c-file{white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis}.mbTbl select{width:100%;max-width:100%;min-width:0}
 .mbTbl input[type=text]{width:100%;min-width:0;box-sizing:border-box;padding:4px 6px}.mbTbl td.ch input[type=text]{background:rgba(240,185,15,.22)}.mbTbl td.ed input[type=text]{outline:2px solid var(--accent,#e0a800)}
 @media (max-width:900px){
@@ -753,6 +758,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <div class="bkDevice"><canvas id="cvPrev" width="480" height="800"></canvas></div>
 <div class="bkPrevBar"><button type="button" class="btn2" id="cvBack" disabled>&larr; Back</button><span id="cvN">No preview yet</span><button type="button" class="btn2" id="cvNext" disabled>Next &rarr;</button></div>
 <details class="bkMore" open><summary>Preview options</summary>
+<div class="f" id="cvFileRow" hidden><label for="cvFile">File to preview</label><select id="cvFile"></select></div>
 <div class="f"><label for="cvPage">Start at page</label><input type="number" id="cvPage" value="1" min="1"></div>
 <div class="f"><label for="cvShape">Screen shape to preview</label><select id="cvShape"><option value="auto">Auto (your first ticked shape)</option><option value="port">Portrait</option><option value="land">Landscape</option><option value="mix">Mixed</option></select></div><div class="f"><label for="cvLook">Show it as</label><select id="cvLook"><option value="auto">Auto (your first file type)</option><option value="xtch">XTCH (4 greys)</option><option value="xtc">XTC (black and white)</option><option value="img">EPUB / CBZ picture</option></select></div>
 <div class="f"><button type="button" class="btn2" id="cvRefresh">Refresh preview</button></div>
@@ -860,11 +866,6 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div class="f"><label for="trimMode"><b>Trim empty margins</b></label><select id="trimMode"><option value="off">Off</option><option value="auto">Automatic: crop the blank edges of every page</option></select></div>
   <div class="f" id="trimPadRow" hidden><label for="trimPad">Space to keep around the artwork (%)</label><input type="number" id="trimPad" min="0" max="10" step="0.5" value="2"></div>
   <small>Cuts away blank white borders before the page is split, so no screen space is wasted. To crop single pages by hand, select them in the page grid and press <b>Crop pages</b>.</small>
-  <div class="sub2">File names</div>
-  <label class="chk"><input type="checkbox" id="nmShape"><span>Add portrait / landscape / mixed to the file names <small>(off: your original file name is kept. With several shapes ticked it is added anyway so files do not overwrite each other)</small></span></label>
-  <label class="chk"><input type="checkbox" id="mRename"><span>Rename output files from the metadata <small>(title, volume, author, series)</small></span></label>
-  <div id="orderRow" hidden><div class="ordGrid"><div class="ordSlot"><label for="mOrd1">First</label><select id="mOrd1"><option value="">None</option><option value="title" selected>Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mOrd2">Second</label><select id="mOrd2"><option value="">None</option><option value="title">Title</option><option value="vol" selected>Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mOrd3">Third</label><select id="mOrd3"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mOrd4">Fourth</label><select id="mOrd4"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div></div><small id="ordPrev"></small></div>
-  <small id="orderNote" hidden>Pick what goes first, second and so on. Each field is used once, empty fields are skipped, and if nothing is left the original name is kept.</small>
   <div class="sub2">Before you convert</div>
   <label class="chk"><input type="checkbox" id="saveEditsWith"><span><b>Save my edits with the downloads:</b> adds a small edits file next to your converted files whenever you have edited panels, hidden pages or page order, so you can carry them to another device <small>(load it with &ldquo;Load edits file&rdquo; under your file list)</small></span></label>
   <div style="margin:8px 0"><button type="button" class="btn2" id="estBtn">Estimate file size</button></div>
@@ -1013,6 +1014,11 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   </div>
   <label>Description <textarea id="mDesc" rows="3"></textarea></label>
   </details>
+  <div class="sub2">File names</div>
+  <label class="chk"><input type="checkbox" id="nmShape"><span>Add portrait / landscape / mixed to the file names <small>(off: your original file name is kept. With several shapes ticked it is added anyway so files do not overwrite each other)</small></span></label>
+  <label class="chk"><input type="checkbox" id="mRename"><span>Rename output files from the metadata <small>(title, volume, author, series)</small></span></label>
+  <div id="orderRow" hidden><div class="ordGrid"><div class="ordSlot"><label for="mOrd1">First</label><select id="mOrd1"><option value="">None</option><option value="title" selected>Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mOrd2">Second</label><select id="mOrd2"><option value="">None</option><option value="title">Title</option><option value="vol" selected>Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mOrd3">Third</label><select id="mOrd3"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mOrd4">Fourth</label><select id="mOrd4"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div></div><small id="ordPrev"></small></div>
+  <small id="orderNote" hidden>Pick what goes first, second and so on. Each field is used once, empty fields are skipped, and if nothing is left the original name is kept.</small>
   </div>
 </div></details>
 
@@ -1035,7 +1041,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div><button type="button" class="btn2" id="cfgSave">Save preset</button> <small id="cfgMsg"></small></div>
   <div class="f"><label for="cfgCode">Share settings</label><textarea id="cfgCode" rows="2" spellcheck="false" autocomplete="off" placeholder="Paste a settings code here"></textarea></div>
   <div><button type="button" class="btn2" id="cfgCopy">Copy my settings code</button><button type="button" class="btn2" id="cfgUse">Use this code</button> <small id="cfgCodeMsg"></small></div>
-  <div style="margin-top:8px"><button type="button" class="btn2" id="cfgExport">Export presets to a file</button><button type="button" class="btn2" id="cfgImport">Import presets from a file</button><input type="file" id="cfgFile" accept=".json,application/json" hidden></div>
+  <div style="margin-top:8px"><button type="button" class="btn2" id="kbOpenCfg">Keyboard shortcuts</button><button type="button" class="btn2" id="cfgExport">Export presets to a file</button><button type="button" class="btn2" id="cfgImport">Import presets from a file</button><input type="file" id="cfgFile" accept=".json,application/json" hidden></div>
 </div></details>
 
 </div></div>
@@ -1055,6 +1061,9 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 </div></section>
 <section class="step" id="mtSave"><div class="stH"><span class="num">3</span><span class="stitle">Save</span><span class="ssum" id="mtSum3"></span></div><div class="stBody">
 <label class="chk"><input type="checkbox" id="mtSuffix" checked><span>Add " (updated)" to each file name, so your original is never overwritten</span></label>
+  <label class="chk"><input type="checkbox" id="mtRename"><span>Rename output files from the metadata <small>(title, volume, author, series)</small></span></label>
+  <div id="mtOrderRow" hidden><div class="ordGrid"><div class="ordSlot"><label for="mtOrd1">First</label><select id="mtOrd1"><option value="">None</option><option value="title" selected>Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mtOrd2">Second</label><select id="mtOrd2"><option value="">None</option><option value="title">Title</option><option value="vol" selected>Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mtOrd3">Third</label><select id="mtOrd3"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="mtOrd4">Fourth</label><select id="mtOrd4"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div></div><small id="mtOrdPrev"></small></div>
+  <small id="mtOrderNote" hidden>Pick what goes first, second and so on. Each field is used once, empty fields are skipped, and if nothing is left the original name is kept.</small>
 <div class="edBtns"><button type="button" class="btn2 tPri mtGo" id="mtGo" disabled>Save updated files</button></div>
 <progress id="mtProg" value="0" max="1" hidden></progress><p id="mtMsg"></p><div id="mtLinks" class="linksBox"></div>
 </div></section>
@@ -1160,7 +1169,10 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <div id="bkMetaList"></div>
 <div class="edBtns" style="margin:6px 0"><button type="button" class="btn2" id="bkMetaAll">Copy author, series, publisher, language from the selected book to all others</button><button type="button" class="btn2" id="bkMetaOnline">Look up all online</button><button type="button" class="btn2" id="bkMetaSave" title="Makes a copy of each EPUB with these details written inside it. The book is not changed otherwise.">Save details into a copy of the EPUB</button></div>
 <small id="bkMetaMsg"></small>
-<div class="f"><label for="bkName">Output file names</label><select id="bkName"><option value="file" selected>Keep the original file name</option><option value="title">Title</option><option value="author-title">Author - Title</option><option value="title-author">Title - Author</option><option value="series">Series Volume - Title</option></select></div>
+<div class="sub2">File names</div>
+  <label class="chk"><input type="checkbox" id="bkRename"><span>Rename output files from the metadata <small>(title, volume, author, series)</small></span></label>
+  <div id="bkOrderRow" hidden><div class="ordGrid"><div class="ordSlot"><label for="bkOrd1">First</label><select id="bkOrd1"><option value="">None</option><option value="title" selected>Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="bkOrd2">Second</label><select id="bkOrd2"><option value="">None</option><option value="title">Title</option><option value="vol" selected>Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="bkOrd3">Third</label><select id="bkOrd3"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div><div class="ordSlot"><label for="bkOrd4">Fourth</label><select id="bkOrd4"><option value="">None</option><option value="title">Title</option><option value="vol">Volume</option><option value="author">Author</option><option value="series">Series</option></select></div></div><small id="bkOrdPrev"></small></div>
+  <small id="bkOrderNote" hidden>Pick what goes first, second and so on. Each field is used once, empty fields are skipped, and if nothing is left the original name is kept.</small>
 </div></section>
 <section class="step" id="bkRun"><div class="stH" data-help="Books: Convert"><span class="num">6</span><span class="stitle">Convert</span><span class="ssum" id="bkSum4"></span></div><div class="stBody">
 <label class="chk consentL"><input type="checkbox" id="bkConsent"><span>I own these files, or have the right to convert them for personal use.</span></label>
@@ -1207,6 +1219,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <ul id="mlNotes" class="mlNotes"></ul>
   <div id="mlRes"></div><div id="mlFields"></div>
   <div class="edBtns" style="margin-top:8px"><button type="button" class="btn2 tPri" id="mlApply" disabled>Use the ticked details</button></div>
+  <details class="mlSet"><summary>Look-up settings: sites to use and favourites</summary><div class="mlSetBody"></div></details>
   <div class="mlCache"><small class="cN"></small> <button type="button" class="btn2 cClr">Clear them</button> <label class="opt"><input type="checkbox" class="cOn"><span>Remember results</span></label></div>
 </dialog>
 <dialog id="mlBat">
@@ -1215,11 +1228,12 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div class="mlQ"><label>Look in <select id="mbK"><option value="manga">Manga and comic sites</option><option value="book">Book sites</option><option value="paper">Scientific paper sites</option></select></label>
   <label>When a field already has a value <select id="mbM"><option value="blank">Keep it, only fill blank fields</option><option value="all">Replace it with what is found</option></select></label></div>
   <div class="edBtns"><label class="opt"><input type="checkbox" id="mbT"><span>Also change titles</span></label><label class="opt" id="mbCL"><input type="checkbox" id="mbC" checked><span>Also add covers</span></label><label class="opt"><input type="checkbox" id="mbMg" checked><span>Fill gaps from other sites</span></label></div>
-  <div class="edBtns"><button type="button" class="btn2 tPri" id="mbGo">Look up all</button><button type="button" class="btn2" id="mbStop" disabled>Stop</button><small id="mbSt"></small></div>
+  <div class="edBtns"><button type="button" class="btn2 tPri" id="mbGo">Look up all</button><button type="button" class="btn2" id="mbStop" disabled>Stop</button><button type="button" class="btn2" id="mbRetry" disabled>Retry the ones with problems</button><small id="mbSt"></small></div>
   <div class="mbBar"><i id="mbPg"></i></div>
   <ul id="mbNotes" class="mlNotes"></ul>
   <div id="mbRows"></div>
   <div class="edBtns" style="margin-top:8px"><button type="button" class="btn2" id="mbAll">Tick all</button><button type="button" class="btn2" id="mbNone">Untick all</button><button type="button" class="btn2" id="mbView">Edit all in a table</button><button type="button" class="btn2 tPri" id="mbApply" disabled>Apply to ticked files</button></div>
+  <details class="mlSet"><summary>Look-up settings: sites to use and favourites</summary><div class="mlSetBody"></div></details>
   <div class="mlCache"><small class="cN"></small> <button type="button" class="btn2 cClr">Clear them</button> <label class="opt"><input type="checkbox" class="cOn"><span>Remember results</span></label></div>
 </dialog>
 <dialog id="bgDlg">
@@ -1293,12 +1307,18 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <dialog id="newDlg">
   <h2>&#127820; What's new</h2>
   <small>Recent updates to Banana Converter. You can open this again from the What's new button at the top.</small>
-  <ul class="nl"><li><b>Progress bar tab</b> – For XTC and XTCH files in every mode, with its own tab. Choose the position (top or bottom), thickness, style, ticks and a text label (percentage, page counter or chapter name). A live preview shows the result, and the bar always fills left to right.</li><li><b>Second bar and chapter names</b> – Add a thin second bar for progress inside the current chapter, and show the chapter name next to the bar. This needs chapter data, so it appears in converted files but not in the quick preview.</li><li><b>Your own bar presets</b> – Save the bar settings under a name and pick them again later, next to the ready-made presets.</li><li><b>Chapters tab</b> – Chapters moved out of Files into their own tab. Rename, remove or add chapters, and pick where each one starts.</li><li><b>Online lookup for metadata</b> – Find title, author, series, volume, year, cover and description online, for one file or for many at once. You review what was found before anything is applied. The 'i' buttons and the Web page field are gone.</li><li><b>Smarter lookup</b> – File names are cleaned up before searching (scan tags, brackets, 'v01', 'Vol. 1'). The volume number is detected, with a warning if it is higher than the series total. Details from several sources are merged, and Remember results can be cleared or switched off.</li><li><b>Fix many files at once</b> – After a batch lookup, an editable table lets you correct title, author, series, volume and more for every file. Undo last lookup puts the old details back.</li><li><b>Write details into a copy</b> – Save the found details into a copy of your CBZ/ZIP (ComicInfo.xml) or EPUB (OPF). Your original is not touched. Other formats are skipped.</li><li><b>New Metadata mode</b> – A fourth tab for when you only want to fix the details of files you already have. Add CBZ, EPUB, XTC or XTCH files, edit the title, author, series, volume and more (or fill from file names, or look up online), and save. Covers too: replace or add page 1 in a CBZ, set the cover picture of an EPUB, and replace or add page 1 or a thumbnail in XTC and XTCH. Everything on one screen with no sideways scrolling, and a spreadsheet-style layout in Desktop mode.</li>
+  <ul class="nl"><li><b>Keyboard shortcuts you can change</b> – Open Help, or the Keys button in the panel editor, and set your own key for every editor action, the zoom choices and the Books page keys. Clear or reset any of them.</li><li><b>Preview follows the file you pick</b> – With several files, the live preview shows the one chosen in Pages or in the new File to preview box. In Classic, the progress bar now stays on screen while converting.</li><li><b>Sharper text with Moiré</b> – The Moiré blur and sharpening now work on screentone areas only, so text and line edges stay crisp.</li><li><b>Progress bar tab</b> – For XTC and XTCH files in every mode, with its own tab. Choose the position (top or bottom), thickness, style, ticks and a text label (percentage, page counter or chapter name). A live preview shows the result, and the bar always fills left to right.</li><li><b>Second bar and chapter names</b> – Add a thin second bar for progress inside the current chapter, and show the chapter name next to the bar. This needs chapter data, so it appears in converted files but not in the quick preview.</li><li><b>Your own bar presets</b> – Save the bar settings under a name and pick them again later, next to the ready-made presets.</li><li><b>Chapters tab</b> – Chapters moved out of Files into their own tab. Rename, remove or add chapters, and pick where each one starts.</li><li><b>Online lookup for metadata</b> – Find title, author, series, volume, year, cover and description online, for one file or for many at once. You review what was found before anything is applied. The 'i' buttons and the Web page field are gone.</li><li><b>Smarter lookup</b> – File names are cleaned up before searching (scan tags, brackets, 'v01', 'Vol. 1'). The volume number is detected, with a warning if it is higher than the series total. Details from several sources are merged, and Remember results can be cleared or switched off.</li><li><b>Fix many files at once</b> – After a batch lookup, an editable table lets you correct title, author, series, volume and more for every file. Undo last lookup puts the old details back.</li><li><b>Write details into a copy</b> – Save the found details into a copy of your CBZ/ZIP (ComicInfo.xml) or EPUB (OPF). Your original is not touched. Other formats are skipped.</li><li><b>New Metadata mode</b> – A fourth tab for when you only want to fix the details of files you already have. Add CBZ, EPUB, XTC or XTCH files, edit the title, author, series, volume and more (or fill from file names, or look up online), and save. Covers too: replace or add page 1 in a CBZ, set the cover picture of an EPUB, and replace or add page 1 or a thumbnail in XTC and XTCH. Everything on one screen with no sideways scrolling, and a spreadsheet-style layout in Desktop mode.</li>
   <li><b>EPUB stays an EPUB (Books)</b> – EPUB output no longer turns pages into pictures. An EPUB you add keeps its own content and only gets your new details, and TXT, FB2 and text PDFs become a small text EPUB. Only XTC and XTCH make page images.</li><li><b>New tab order</b> – Comics: Files, Reader, Output, Panels, Image, Progress bar, Chapters, Metadata, Export. Books and Papers follow the same idea. Recommended Settings is now a button at the top, next to How to use and Tips and fixes.</li><li><b>Earlier updates still here</b> – Trim empty margins, Manhwa / webtoon mode, interface languages, shareable settings, Desktop mode and Keep panel size are all still available.</li></ul>
   <div class="nbar"><button type="button" class="btn2" id="newClose">Got it</button></div>
 </dialog>
+<dialog id="kbDlg" class="kbDlg" aria-labelledby="kbH">
+  <div class="kbHead"><h3 id="kbH">Keyboard shortcuts</h3><span class="grow"></span><button type="button" class="btn2 sm" id="kbClose">Done</button></div>
+  <p class="kbNote">Tap <b>Change</b>, then press the key you want (add Ctrl, Shift or Alt if you like). <b>Esc</b> cancels. Your choices are kept on this device.</p>
+  <div id="kbList"></div>
+  <div class="kbFoot"><button type="button" class="btn2" id="kbResetAll">Reset all to defaults</button><small id="kbMsg" role="status" aria-live="polite"></small></div>
+</dialog>
 <dialog id="helpDlg">
-  <div class="tourRow"><button type="button" class="btn2" id="tourBtn">Take the quick tour</button></div>
+  <div class="tourRow"><button type="button" class="btn2" id="kbOpenHelp">Keyboard shortcuts</button> <button type="button" class="btn2" id="tourBtn">Take the quick tour</button></div>
   <div class="tabs" role="tablist">
     <button type="button" class="btn2" data-tab="start" data-for="comics">Getting started</button>
     <button type="button" class="btn2" data-tab="modes" data-for="comics">Comic modes and output</button>
@@ -1530,6 +1550,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
       <li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd> go to the previous / next page (<kbd>PageUp</kbd> / <kbd>PageDown</kbd> and <kbd>P</kbd> / <kbd>N</kbd> work too). <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> or <kbd>1</kbd>&ndash;<kbd>9</kbd> pick a box.</li>
       <li><kbd>H</kbd> halves, <kbd>T</kbd> thirds, <kbd>O</kbd> no zoom, <kbd>A</kbd> auto for the selected box. <kbd>D</kbd> draw, <kbd>G</kbd> re-detect with black gutters (<kbd>R</kbd> goes back to normal detection), <kbd>Delete</kbd> remove, <kbd>[</kbd> / <kbd>]</kbd> earlier / later, <kbd>W</kbd> whole page, <kbd>R</kbd> re-detect, <kbd>S</kbd> sort, <kbd>F</kbd> flagged pages only, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo.</li>
       <li><kbd>Shift</kbd> + arrows nudge the selected box; add <kbd>Ctrl</kbd> for bigger steps.</li>
+      <li>These are the default keys. Change any of them with the <b>Keys</b> button above, or <b>Keyboard shortcuts</b> in Help.</li>
     </ul>
     <h2>Good to know</h2>
     <ul>
@@ -1670,6 +1691,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
     <aside class="edSide">
       <section class="edNavCard">
         <div class="edHead"><h3>Page</h3><select id="edFile" hidden></select><span class="grow"></span>
+          <button type="button" class="btn2 sm" id="edKeys" title="Change the keyboard shortcuts">Keys</button>
           <button type="button" class="btn2 sm" id="edHelp" data-help="editor">Help</button>
           <button type="button" class="btn2 sm" id="edClose" title="Close the editor (Esc)">Done <kbd>Esc</kbd></button></div>
         <div class="blurRow"><label class="opt"><input type="checkbox" id="edBlur"><span>Spoiler blur <kbd>B</kbd></span></label><input type="range" id="edBlurAmt" min="1" max="100" value="45" aria-label="Blur strength" title="Blur strength"></div>
@@ -2454,6 +2476,7 @@ details.sec>summary{padding:7px 12px}details.sec .stitle{font-size:.98rem!import
   #runDock #go{width:auto}
 }
 :root:not([data-ui=new]):not([data-ui=new]) #runDock{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;margin:12px 0 0}
+:root:not([data-ui=new]):not([data-ui=new]) #runDock.busy{position:sticky!important;bottom:10px!important;z-index:30}   /* while converting, Classic keeps the progress on screen */
 :root:not([data-ui=new]):not([data-ui=new]) #pgComics .cvRight{padding-bottom:20px}
 :root:not([data-ui=new]):not([data-ui=new]) #pgComics .cvLeft{padding-bottom:12px}
 :root:not([data-ui=new]):not([data-ui=new]) body{padding-bottom:18px}
@@ -2573,7 +2596,7 @@ async function openEpubComic(file, ents){
   const md = t => { const e = opf.getElementsByTagName('dc:' + t)[0]; return e ? e.textContent.trim() || undefined : undefined; };
   return {
     count: pages.length,
-    async getMeta(){ const all = t => Array.from(opf.getElementsByTagName('dc:' + t)).map(e => e.textContent.trim()).filter(Boolean), dt = md('date') || ''; return {title: md('title'), author: md('creator'), publisher: md('publisher'), desc: md('description'), lang: md('language'), year: dt.slice(0, 4) || undefined, date: /^\d{4}-\d\d-\d\d/.test(dt) ? dt.slice(0, 10) : undefined, genre: all('subject').join(', ') || undefined, rights: md('rights'), isbn: (all('identifier').map(x => /(?:isbn[:\s]*)?(97[89][-\d]{10,14}|\d{9}[\dXx])\b/i.exec(x)).filter(Boolean)[0] || [])[1]}; },
+    async getMeta(){ const all = t => Array.from(opf.getElementsByTagName('dc:' + t)).map(e => e.textContent.trim()).filter(Boolean), dt = md('date') || ''; return {title: md('title'), author: md('creator'), publisher: md('publisher'), desc: md('description'), lang: md('language'), year: dt.slice(0, 4) || undefined, date: /^\d{4}-\d\d-\d\d/.test(dt) ? dt.slice(0, 10) : undefined, genre: all('subject').join(', ') || undefined, rights: md('rights'), isbn: (all('identifier').map(x => /(?:isbn[:\s]*)?(97[89][-\d]{10,14}|\d{9}[\dXx])\b/i.exec(x)).filter(Boolean)[0] || [])[1], doi: (all('identifier').map(x => /(10\.\d{4,9}\/[^\s"<>]+)/i.exec(x)).filter(Boolean)[0] || [])[1]}; },
     chapterOf: i => chapterOf(pages[i]),
     async getPage(i){
       const bmp = await createImageBitmap(await extract(file, map.get(pages[i])));
@@ -2898,13 +2921,18 @@ function postProcess(ctx, W, H){
   }
   if(OPT.sharpen > 0){
     const s = new Float32Array(n);
+    // screentone guard: where most of a 9x9 neighbourhood is mid-grey (halftone / tone patterns), sharpening only adds grit, so it backs off there; edges and text keep it
+    const mid = toneMask(g, W, H);
     for(let y = 0; y < H; y++){
       const y0 = Math.max(0, y - 1) * W, y1 = y * W, y2 = Math.min(H - 1, y + 1) * W;
       for(let x = 0; x < W; x++){
         const xa = Math.max(0, x - 1), xb = Math.min(W - 1, x + 1);
         const blur = (g[y0 + xa] + g[y0 + x] + g[y0 + xb] + g[y1 + xa] + g[y1 + x] + g[y1 + xb] + g[y2 + xa] + g[y2 + x] + g[y2 + xb]) / 9;
         const v = g[y1 + x];
-        s[y1 + x] = v + OPT.sharpen * (v - blur);
+        const dd = v - blur, fm = mid[y1 + x];
+        let wt = fm <= 0.35 ? 1 : fm >= 0.6 ? 0.15 : 1 - (fm - 0.35) / 0.25 * 0.85;
+        const ed = dd < 0 ? -dd : dd; if(ed > 70){ const k = Math.min(1, (ed - 70) / 60) * 0.6; if(k > wt) wt = k; }
+        s[y1 + x] = v + OPT.sharpen * wt * dd;
       }
     }
     g = s;
@@ -2940,10 +2968,21 @@ function boxBlur1(g, w, h, r){
   }
   return out;
 }
+function toneMask(g, W, H){   // 0..1 share of mid-grey pixels in the 9x9 around each pixel: high in screentone / halftone, low on text and line art
+  const n = W * H, mid = new Float32Array(n), tmp = new Float32Array(n), R = 4;
+  for(let i = 0; i < n; i++) mid[i] = (g[i] > 50 && g[i] < 205) ? 1 : 0;
+  for(let y = 0; y < H; y++){ const o = y * W; let a = 0; for(let x = -R; x <= R; x++) a += mid[o + Math.min(W - 1, Math.max(0, x))]; for(let x = 0; x < W; x++){ tmp[o + x] = a; a += mid[o + Math.min(W - 1, x + R + 1)] - mid[o + Math.max(0, x - R)]; } }
+  for(let x = 0; x < W; x++){ let a = 0; for(let y = -R; y <= R; y++) a += tmp[Math.min(H - 1, Math.max(0, y)) * W + x]; for(let y = 0; y < H; y++){ mid[y * W + x] = a / 81; a += tmp[Math.min(H - 1, y + R + 1) * W + x] - tmp[Math.max(0, y - R) * W + x]; } }
+  const mean = boxBlur1(g, W, H, R);   // dense tone also shows as a grey average (hi-res halftone dots are pure black and white, so few single pixels are mid-grey)
+  for(let i = 0; i < n; i++){ const v = mean[i], t = v < 60 || v > 185 ? 0 : v < 80 ? (v - 60) / 20 : v > 165 ? (185 - v) / 20 : 1; if(t > mid[i]) mid[i] = t; }
+  return mid;
+}
 function descreen(u, scale){
   if(!OPT.moire || scale >= 0.9 || u.c) return u;
-  const r = Math.min(5, Math.max(1, Math.round(OPT.moire / scale)));
-  return {...u, g: boxBlur1(boxBlur1(u.g, u.w, u.h, r), u.w, u.h, r)};
+  const r = Math.min(5, Math.max(1, Math.round(OPT.moire / scale))), bl = boxBlur1(boxBlur1(u.g, u.w, u.h, r), u.w, u.h, r), m = toneMask(u.g, u.w, u.h), o = new Uint8Array(u.g.length);
+  // blur only where there is screentone; text and line edges stay sharp
+  for(let i = 0; i < o.length; i++){ const f = m[i], k = f <= 0.3 ? 0 : f >= 0.55 ? 1 : (f - 0.3) / 0.25; o[i] = Math.round(u.g[i] + (bl[i] - u.g[i]) * k); }
+  return {...u, g: o};
 }
 function makeThumb(src){   // 120x200 1-bit XTG image for the cover thumbnail
   const TW = 120, TH = 200, c = mkCanvas(TW, TH);
@@ -3071,7 +3110,7 @@ async function renderScreen(job){
 // The page keeps reading, cropping and packing while the workers draw, dither and encode screens (and detect panels).
 // If workers or OffscreenCanvas are missing, or one fails, the same functions run on the page instead.
 function workerSource(){
-  const fns = [mkCanvas, canvasToBlob, unitCanvas, postProcess, boxBlur1, descreen, makeThumb, xthPage, xtgPage, renderScreen, packGrid,
+  const fns = [mkCanvas, canvasToBlob, unitCanvas, postProcess, boxBlur1, toneMask, descreen, makeThumb, xthPage, xtgPage, renderScreen, packGrid,
     trim, runs, boundsFrom, xycut, readingOrder, orderBoxes, ccSplit, darkMargin, panelsFor, separateOverlaps, softSplit, panelsLight];
   return '"use strict";\nconst CFG = ' + JSON.stringify(CFG) + ';\nconst OPT = {};\nconst XTH_CODE = ' + JSON.stringify(XTH_CODE) + ';\nlet __gm = "auto";\n' +
     'const $ = id => id === "gutterMode" ? {value: __gm} : null;\n' + fns.map(f => f.toString()).join('\n') + '\n' +
@@ -3513,20 +3552,21 @@ function sortEntries(list){
 
 /* ---------- online details lookup (opt-in; sends only a title, author, ISBN or DOI) ---------- */
 const ML = (() => {
-  const TMO = 8000, GAP = {googlebooks: 700, openlibrary: 1100, archive: 1000, crossref: 600, openalex: 500, semantic: 1300, pubmed: 450, anilist: 800, jikan: 1000, kitsu: 700, mangaupdates: 900};
+  const TMO = 8000, GAP = {googlebooks: 700, openlibrary: 1100, archive: 1000, crossref: 600, openalex: 500, semantic: 1300, pubmed: 450, anilist: 800, jikan: 1000, kitsu: 700, mangaupdates: 900, wikidata: 650};
+  const GAP0 = Object.assign({}, GAP), okRun = {};
   const last = {}, fails = {}, pausedUntil = {}, wait = ms => new Promise(r => setTimeout(r, ms));
   const enc = encodeURIComponent, clean = s => String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const yr = s => { const m = /\b(1[0-9]{3}|20[0-9]{2})\b/.exec(String(s || '')); return m ? m[1] : ''; };
   const L3 = {eng: 'en', fre: 'fr', fra: 'fr', ger: 'de', deu: 'de', spa: 'es', ita: 'it', jpn: 'ja', por: 'pt', rus: 'ru', chi: 'zh', zho: 'zh', kor: 'ko', dut: 'nl', nld: 'nl', pol: 'pl', swe: 'sv', tur: 'tr', ara: 'ar'};
   const flip = n => { const m = /^([^,]+),\s*([^,]+)$/.exec(n || ''); return m ? m[2].trim() + ' ' + m[1].trim() : (n || ''); };
-  const NAMES = {googlebooks: 'Google Books', openlibrary: 'Open Library', archive: 'Internet Archive', crossref: 'Crossref', openalex: 'OpenAlex', semantic: 'Semantic Scholar', pubmed: 'PubMed', anilist: 'AniList', jikan: 'MyAnimeList', kitsu: 'Kitsu', mangaupdates: 'MangaUpdates'};
+  const NAMES = {googlebooks: 'Google Books', openlibrary: 'Open Library', archive: 'Internet Archive', crossref: 'Crossref', openalex: 'OpenAlex', semantic: 'Semantic Scholar', pubmed: 'PubMed', anilist: 'AniList', jikan: 'MyAnimeList', kitsu: 'Kitsu', mangaupdates: 'MangaUpdates', wikidata: 'Wikidata'};
   // one request: spaced per source, time-limited, one retry for slow or busy answers
   async function once(src, url, init){
     const now = Date.now(), at = Math.max(now, (last[src] || 0) + (GAP[src] || 1000)); last[src] = at; if(at > now) await wait(at - now);
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TMO);
     try{
       const r = await fetch(url, Object.assign({signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer'}, init || {}));
-      if(r.status === 429) throw Object.assign(new Error('limit'), {kind: 'limit'});
+      if(r.status === 429){ GAP[src] = Math.min(4500, Math.round((GAP[src] || 1000) * 1.7)); okRun[src] = 0; throw Object.assign(new Error('limit'), {kind: 'limit'}); }
       if(r.status >= 500) throw Object.assign(new Error('busy'), {kind: 'busy'});
       if(!r.ok) throw Object.assign(new Error('HTTP ' + r.status), {kind: 'http'});
       return await r.json();
@@ -3540,8 +3580,8 @@ const ML = (() => {
       let j;
       try{ j = await once(src, url, init); }
       catch(e){ if(e.kind === 'timeout' || e.kind === 'busy' || e.kind === 'limit'){ await wait(e.kind === 'limit' ? 2500 : 1200); j = await once(src, url, init); } else throw e; }
-      fails[src] = 0; return j;
-    }catch(e){ if(++fails[src] >= 2){ pausedUntil[src] = Date.now() + 90000; fails[src] = 0; } throw e; }
+      fails[src] = 0; if(++okRun[src] >= 6 && GAP[src] > GAP0[src]){ GAP[src] = Math.max(GAP0[src], Math.round(GAP[src] / 1.3)); okRun[src] = 0; } return j;
+    }catch(e){ okRun[src] = 0; if((fails[src] = (fails[src] || 0) + 1) >= 2){ pausedUntil[src] = Date.now() + 90000; fails[src] = 0; } throw e; }
   }
   const L3b = c => L3[String(c || '').toLowerCase()] || (String(c || '').length === 2 ? String(c).toLowerCase() : '');
   const full = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(d || '')); return m ? m[0] : ''; };
@@ -3617,13 +3657,29 @@ const ML = (() => {
       return (j.data || []).map(d => { const a = d.attributes || {}, t = a.titles || {}, name = t.en || t.en_us || a.canonicalTitle || '', ids = (((d.relationships || {}).genres || {}).data || []).map(x => gen[x.id]);
         return R({src: 'kitsu', title: clean(name), series: clean(name), count: a.volumeCount ? String(a.volumeCount) : '', year: yr(a.startDate), date: full(a.startDate), genre: join(ids), web: a.slug ? 'https://kitsu.io/manga/' + a.slug : '', age: ageK(a.ageRating), desc: clean(a.synopsis), cover: ((a.posterImage || {}).large || (a.posterImage || {}).original || ''), alt: {title: [a.canonicalTitle, t.en, t.en_jp, t.ja_jp].filter(Boolean), series: [a.canonicalTitle, t.en, t.en_jp, t.ja_jp].filter(Boolean)}}); });
     },
+    wikidata: async q => {
+      if(!q.title) return [];
+      const API = 'https://www.wikidata.org/w/api.php?format=json&origin=*&';
+      const s1 = await req('wikidata', API + 'action=wbsearchentities&type=item&language=en&uselang=en&limit=7&search=' + enc(q.title)), ids = ((s1.search || []).map(x => x.id)).filter(Boolean); if(!ids.length) return [];
+      const j = await req('wikidata', API + 'action=wbgetentities&props=claims%7Clabels%7Cdescriptions&languages=en&ids=' + ids.join('%7C')), E = j.entities || {};
+      const cl = (e, p) => ((e.claims || {})[p] || []).map(c => (c.mainsnak || {}).datavalue).filter(Boolean).map(d => d.value);
+      const qids = (e, p) => cl(e, p).map(v => v && v.id).filter(Boolean), want = new Set(), pk = ['P50', 'P110', 'P123', 'P136', 'P179', 'P31'];
+      const good = ids.filter(id => E[id] && !E[id].missing && !qids(E[id], 'P31').some(t => ['Q5', 'Q4167410', 'Q13406463', 'Q4167836'].includes(t)) && ['P50', 'P110', 'P123', 'P136', 'P179', 'P577', 'P212', 'P957', 'P8731', 'P4087'].some(p => (E[id].claims || {})[p]));
+      if(!good.length) return [];
+      good.forEach(id => ['P50', 'P110', 'P123', 'P136', 'P179'].forEach(p => qids(E[id], p).forEach(x => want.add(x))));
+      const lab = {}; if(want.size){ const l = await req('wikidata', API + 'action=wbgetentities&props=labels&languages=en&ids=' + [...want].slice(0, 50).join('%7C')); Object.keys(l.entities || {}).forEach(k => { lab[k] = (((l.entities[k].labels || {}).en) || {}).value || ''; }); }
+      const names = (e, p) => join(qids(e, p).map(x => lab[x]).filter(Boolean));
+      return good.map(id => { const e = E[id], t = ((e.labels || {}).en || {}).value || '', d = cl(e, 'P577')[0], tm = d && /^\+?(\d{4})-(\d\d)-(\d\d)/.exec(d.time || ''), prec = d ? d.precision : 0;
+        const isb = String(cl(e, 'P212')[0] || cl(e, 'P957')[0] || '').replace(/[^0-9Xx]/g, ''), img = cl(e, 'P18')[0], isSeries = !!((e.claims || {}).P8731 || (e.claims || {}).P4087);
+        return R({src: 'wikidata', title: clean(t), author: names(e, 'P50'), artist: names(e, 'P110'), series: names(e, 'P179') || (isSeries ? clean(t) : ''), publisher: names(e, 'P123'), year: tm ? tm[1] : '', date: tm && prec >= 11 && tm[2] !== '00' && tm[3] !== '00' ? tm[1] + '-' + tm[2] + '-' + tm[3] : '', genre: names(e, 'P136'), isbn: isb, web: 'https://www.wikidata.org/wiki/' + id, desc: clean(((e.descriptions || {}).en || {}).value), cover: typeof img === 'string' ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + enc(img) + '?width=600' : ''}); }).filter(r => r.title);
+    },
     mangaupdates: async q => {
       if(!q.title) return [];
       const j = await req('mangaupdates', 'https://api.mangaupdates.com/v1/series/search', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({search: q.title, perpage: 5})});
       return (j.results || []).map(x => { const m = x.record || {}; return R({src: 'mangaupdates', title: clean(m.title), series: clean(m.title), year: String(m.year || '').slice(0, 4), genre: join((m.genres || []).map(g => g.genre)), web: m.url || '', desc: clean(m.description), cover: (((m.image || {}).url) || {}).original || ''}); });
     }
   };
-  const KINDS = {manga: ['anilist', 'jikan', 'kitsu', 'mangaupdates', 'googlebooks'], book: ['googlebooks', 'openlibrary', 'archive'], paper: ['crossref', 'openalex', 'semantic', 'pubmed']};
+  const KINDS = {manga: ['anilist', 'jikan', 'kitsu', 'mangaupdates', 'wikidata', 'googlebooks'], book: ['googlebooks', 'openlibrary', 'archive', 'wikidata'], paper: ['crossref', 'openalex', 'semantic', 'pubmed']};
   const toks = s => new Set(String(s || '').toLowerCase().replace(/[^a-z0-9\u0080-￿]+/g, ' ').split(' ').filter(Boolean));
   function score(q, r){
     const a = toks(q.title), b = toks(r.title); let n = 0; a.forEach(x => { if(b.has(x)) n++; });
@@ -3632,26 +3688,72 @@ const ML = (() => {
     return s;
   }
   // cache of finished searches (only good answers), 2 weeks
-  const ck = (k, q) => [k, q.title, q.author, q.isbn, q.doi].map(v => String(v || '').toLowerCase().trim()).join('|');
-  const cacheOff = () => { try{ return localStorage.getItem('bcc_ml_off') === '1'; }catch(e){ return false; } };
   function cget(key){ if(cacheOff()) return null; try{ const o = JSON.parse(localStorage.getItem('bcc_ml2') || '{}'), e = o[key]; return e && Date.now() - e.t < 12096e5 ? e.r : null; }catch(x){ return null; } }
   function cput(key, r){ if(cacheOff()) return; try{ const o = JSON.parse(localStorage.getItem('bcc_ml2') || '{}'); o[key] = {t: Date.now(), r}; const ks = Object.keys(o); if(ks.length > 150) ks.sort((a, b) => o[a].t - o[b].t).slice(0, ks.length - 150).forEach(k => delete o[k]); localStorage.setItem('bcc_ml2', JSON.stringify(o)); }catch(x){} }
+  // ---- settings: which sites to use, and which site is preferred for a detail (kept on this device) ----
+  const PRIO_F = [['cover', 'Cover picture'], ['author', 'Author / writer'], ['artist', 'Artist / illustrator'], ['genre', 'Genres'], ['desc', 'Description'], ['date', 'Publication date'], ['publisher', 'Publisher'], ['isbn', 'ISBN'], ['age', 'Age rating']];
+  const LS = {off: [], prio: {}};
+  try{ const j = JSON.parse(localStorage.getItem('bcc_ml_set') || '{}'); if(Array.isArray(j.off)) LS.off = j.off.filter(x => SRC[x]); if(j.prio && typeof j.prio === 'object') Object.keys(j.prio).forEach(f => { if(SRC[j.prio[f]] && PRIO_F.some(p => p[0] === f)) LS.prio[f] = j.prio[f]; }); }catch(e){}
+  const saveSet = () => { try{ localStorage.setItem('bcc_ml_set', JSON.stringify(LS)); }catch(e){} };
+  const setSig = () => LS.off.slice().sort().join(',') + '/' + Object.keys(LS.prio).sort().map(k => k + '=' + LS.prio[k]).join(',');
+  const srcOn = s => !LS.off.includes(s), srcsFor = kind => (KINDS[kind] || []).filter(srcOn);
+  const setSource = (s, on) => { LS.off = LS.off.filter(x => x !== s); if(!on) LS.off.push(s); saveSet(); };
+  const setPrio = (f, s) => { if(s) LS.prio[f] = s; else delete LS.prio[f]; saveSet(); };
+  const FAILWORD = {timeout: ' did not answer in time, so it was skipped.', limit: ' asked us to slow down, so it was skipped.', busy: ' is busy right now, so it was skipped.', network: ' could not be reached from this page (offline, or the site blocks web pages).', paused: ' is paused for a minute after not answering.'};
+  const failNote = (s, kind) => NAMES[s] + (FAILWORD[kind] || ' gave an error, so it was skipped.');
+  const isbnKey = x => String(x || '').replace(/[^0-9Xx]/g, '').toUpperCase();
+  // a title without its volume marker: "Series, Vol. 2" and "Series 2" both become "Series"
+  const stripVol = t => { t = String(t || '').trim(); const a = t.replace(/[\s,:;(\-–—]*(?:vol(?:ume)?|v|book|no|tome|band|bd|#)\.?\s*0*\d+\b.*$/i, '').trim(); return a !== t && a ? a : t.replace(/\s+0*\d{1,3}\s*$/, '').trim() || t; };
+  // a second search for the one volume: its own cover, ISBN, date and publisher (series sites only describe the whole series)
+  async function volStep(q, res, notes, fl){
+    const n = String(parseInt(String(q.vol || '').replace(/\D/g, ''), 10) || ''); if(!n || n === '0' || n.length > 3 || !q.title) return;
+    const vq = {title: q.title + ' vol ' + n, author: q.author || ''}, ss = ['googlebooks', 'openlibrary'].filter(srcOn); if(!ss.length) return;
+    const raw = await Promise.all(ss.map(async s => { try{ return await SRC[s](vq); }catch(e){ fl.push({src: s, kind: e.kind || 'network'}); notes.push(failNote(s, e.kind)); return []; } }));
+    const re = new RegExp('(?:^|[^0-9])0*' + n + '(?![0-9])'), bt = toks(q.title);
+    const hits = [].concat(...raw).filter(r => r.title && (re.test(r.title) || re.test(r.subtitle || ''))).map(r => { const t = toks(stripVol(r.title)); let m = 0; bt.forEach(x => { if(t.has(x)) m++; }); r._m = bt.size ? m / bt.size : 0; return r; }).filter(r => r._m >= 0.6);
+    if(!hits.length) return; const w = r => (r.cover ? 2 : 0) + (r.isbn ? 1 : 0); hits.sort((a, b) => b._m - a._m || w(b) - w(a)); const h = hits[0]; delete h._m; h.volN = n;
+    const tag = NAMES[h.src] + ' (volume ' + n + ')';
+    res.forEach(r => {
+      if(['googlebooks', 'openlibrary', 'archive'].includes(r.src)) return; r.srcOf = r.srcOf || {};
+      if(h.cover && r.cover !== h.cover){ r.alt = r.alt || {}; if(r.cover) r.alt.cover = [r.cover].concat(r.alt.cover || []); r.cover = h.cover; r.srcOf.cover = tag; }
+      ['isbn', 'publisher', 'date'].forEach(k => { if(h[k] && !String(r[k] || '').trim()){ r[k] = h[k]; r.srcOf[k] = tag; } });
+    });
+    res.push(h);
+  }
+  // the site named in the settings gives a detail when it has one that matches
+  function applyPrio(res){
+    Object.keys(LS.prio).forEach(f => { const s = LS.prio[f]; res.forEach(r => { if(r.src === s) return; const o = res.find(x => x.src === s && x.score >= 0.5 && String(x[f] || '').trim()); if(o){ r[f] = o[f]; (r.srcOf = r.srcOf || {})[f] = NAMES[s]; } }); });
+  }
+  // cache of finished searches (only good answers), 2 weeks
+  const ck = (k, q) => [k, q.title, q.author, q.isbn, q.doi, q.vol, setSig()].map(v => String(v || '').toLowerCase().trim()).join('|');
+  const cacheOff = () => { try{ return localStorage.getItem('bcc_ml_off') === '1'; }catch(e){ return false; } };
   async function lookup(q, kind, opt){
-    opt = opt || {}; const key = ck(kind, q), hit = !opt.fresh && cget(key); if(hit) return {results: hit, notes: [], cached: true};
-    const notes = [], all = await Promise.all((KINDS[kind] || []).map(async s => {
-      if(pausedUntil[s] > Date.now()){ notes.push(NAMES[s] + ' is paused for a minute after not answering.'); return []; }
-      try{ return await SRC[s](q); }
-      catch(e){ notes.push(NAMES[s] + (e.kind === 'timeout' ? ' did not answer in time, so it was skipped.' : e.kind === 'limit' ? ' asked us to slow down, so it was skipped.' : e.kind === 'busy' ? ' is busy right now, so it was skipped.' : e.kind === 'network' ? ' could not be reached from this page (offline, or the site blocks web pages).' : ' gave an error, so it was skipped.')); return []; }
-    }));
-    const seen = new Set(), res = [].concat(...all).filter(r => r.title).filter(r => { const k = (r.title + '|' + r.author + '|' + r.year).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
-    res.forEach(r => { r.score = score(q, r); }); res.sort((a, b) => b.score - a.score);
-    const best = res.length ? res[0].score : 0, keep = q.title && best >= 0.3 ? res.filter(r => r.score >= 0.3) : res;   // drop unrelated hits when something matches well
+    opt = opt || {}; const key = ck(kind, q), hit = !opt.fresh && cget(key); if(hit) return {results: hit, notes: [], fails: [], cached: true};
+    const notes = [], fl = [], names = srcsFor(kind);
+    if(!names.length) return {results: [], notes: ['Every site for this kind of search is switched off in the look-up settings.'], fails: []};
+    const run = async (list, qq) => [].concat(...await Promise.all(list.map(async s => {
+      if(pausedUntil[s] > Date.now()){ notes.push(failNote(s, 'paused')); fl.push({src: s, kind: 'paused'}); return []; }
+      try{ return await SRC[s](qq); }
+      catch(e){ notes.push(failNote(s, e.kind)); fl.push({src: s, kind: e.kind || 'error'}); return []; }
+    })));
+    // an ISBN with no title (manga): ask the book sites first, then search the series sites with the title they gave
+    let q2 = q, first = [], skip = [];
+    if(kind === 'manga' && q.isbn && !q.title && !q._r){
+      skip = ['googlebooks', 'openlibrary'].filter(srcOn); first = await run(skip, q); const t = first.find(r => r.title);
+      if(t) q2 = Object.assign({}, q, {title: stripVol(t.title), author: q.author || String(t.author || '').split(',')[0].trim()});
+    }
+    const all = first.concat(await run(names.filter(s => !skip.includes(s)), q2));
+    const seen = new Set(), res = all.filter(r => r.title).filter(r => { const k = (r.title + '|' + r.author + '|' + r.year).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
+    if(kind === 'manga' && q.vol && !q._r) await volStep(q2, res, notes, fl);
+    res.forEach(r => { r.score = score(q2, r); if(q.isbn && isbnKey(r.isbn) && isbnKey(r.isbn) === isbnKey(q.isbn)) r.score = 1; if(q.doi && r.doi && doiOf(r.doi).toLowerCase() === doiOf(q.doi).toLowerCase()) r.score = 1; });
+    applyPrio(res); res.sort((a, b) => b.score - a.score);
+    const best = res.length ? res[0].score : 0, keep = q2.title && best >= 0.3 ? res.filter(r => r.score >= 0.3) : res;   // drop unrelated hits when something matches well
     const out = keep.slice(0, 8); if(out.length && !notes.length) cput(key, out);
     if(!out.length && q.title && !q._r){   // nothing found: try again with only the part of the title before a colon, dash or bracket
       const alt = q.title.split(/\s*[:\-–—(\[]\s*/)[0].trim();
-      if(alt.length >= 3 && alt.toLowerCase() !== q.title.toLowerCase()){ const r2 = await lookup(Object.assign({}, q, {title: alt, _r: 1}), kind, opt); if(r2.results.length) r2.notes = notes.concat(r2.notes, ['Nothing matched the full title, so the shorter title "' + alt + '" was searched.']); return r2; }
+      if(alt.length >= 3 && alt.toLowerCase() !== q.title.toLowerCase()){ const r2 = await lookup(Object.assign({}, q, {title: alt, _r: 1}), kind, opt); if(r2.results.length) r2.notes = notes.concat(r2.notes, ['Nothing matched the full title, so the shorter title "' + alt + '" was searched.']); r2.fails = fl.concat(r2.fails || []); return r2; }
     }
-    return {results: out, notes};
+    return {results: out, notes, fails: fl};
   }
   async function coverBlob(url){
     if(!url) return null; const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TMO);
@@ -3660,7 +3762,8 @@ const ML = (() => {
   const cacheCount = () => { try{ return Object.keys(JSON.parse(localStorage.getItem('bcc_ml2') || '{}')).length; }catch(e){ return 0; } };
   const cacheClear = () => { try{ localStorage.removeItem('bcc_ml2'); }catch(e){} };
   const setCacheOn = on => { try{ if(on) localStorage.removeItem('bcc_ml_off'); else localStorage.setItem('bcc_ml_off', '1'); }catch(e){} };
-  return {lookup, coverBlob, score, NAMES, KINDS, cacheCount, cacheClear, cacheOn: () => !cacheOff(), setCacheOn};
+  const unpause = () => { Object.keys(pausedUntil).forEach(k => { pausedUntil[k] = 0; fails[k] = 0; }); }, pace = () => { Object.keys(GAP0).forEach(k => { GAP[k] = GAP0[k]; }); };
+  return {lookup, coverBlob, score, NAMES, KINDS, PRIO_F, cacheCount, cacheClear, cacheOn: () => !cacheOff(), setCacheOn, settings: LS, setSource, setPrio, srcOn, unpause, pace, failNote};
 })();
 const MLD = (() => {
   const g = id => document.getElementById(id);
@@ -3683,7 +3786,7 @@ const MLD = (() => {
   document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.mlCache .cClr')){ ML.cacheClear(); cacheRender(); } });
   document.addEventListener('change', e => { if(e.target.classList && e.target.classList.contains('cOn')){ ML.setCacheOn(e.target.checked); cacheRender(); } });
   function query(){
-    const v = g('mlI').value.trim().replace(/[\s-]/g, ''), q = {title: g('mlT').value.trim(), author: g('mlA').value.trim(), isbn: '', doi: ''};
+    const v = g('mlI').value.trim().replace(/[\s-]/g, ''), q = {title: g('mlT').value.trim(), author: g('mlA').value.trim(), isbn: '', doi: '', vol: cfg && cfg.volKey ? String((cfg.get && cfg.get(cfg.volKey)) || cfg.fileVol || '') : ''};
     if(/^10\.\d{4,9}\//.test(g('mlI').value.trim())) q.doi = g('mlI').value.trim(); else if(/^(\d{9}[\dXx]|\d{13})$/.test(v)) q.isbn = v.toUpperCase();
     return q;
   }
@@ -3708,7 +3811,7 @@ const MLD = (() => {
         o.map((x, i) => `<option value="${i}"${i === start ? ' selected' : ''} title="${esc2(x.v)}">${esc2(short(x.v, 90))} — ${esc2(x.from.join(', '))}</option>`).join('') + '</select></div>';
     }
     if(cfg.cover){
-      const seen = new Set(); res.forEach(x => { if(x.cover && !seen.has(x.cover)){ seen.add(x.cover); covs.push({u: x.cover, s: ML.NAMES[x.src]}); } });
+      const seen = new Set(); res.forEach(x => { if(x.cover && !seen.has(x.cover)){ seen.add(x.cover); covs.push({u: x.cover, s: srcName(x, 'cover')}); } ((x.alt || {}).cover || []).forEach(u => { if(u && !seen.has(u)){ seen.add(u); covs.push({u, s: ML.NAMES[x.src] + ' (whole series)'}); } }); });
       if(covs.length){ const st = Math.max(0, covs.findIndex(c => c.u === r.cover)); h += `<div class="mlFR"><label><b>Cover picture</b></label><div class="mlCovs"><label class="mlCv"><input type="radio" name="mlCov" value="-1">${cfg.curCover ? `<img src="${esc2(cfg.curCover)}" alt="">` : '<span class="mlNo"></span>'}<small>${cfg.curCover ? 'Current (keep)' : 'Keep'}</small></label>` + covs.map((c, i) => `<label class="mlCv"><input type="radio" name="mlCov" value="${i}"${i === st ? ' checked' : ''}><img src="${esc2(c.u)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><small>${esc2(c.s)}</small></label>`).join('') + '</div></div>'; any = true; }
     }
     let all = '<details class="mlAll"><summary>Everything found in this match</summary><table class="mbT"><thead><tr><th>Field</th><th>Now</th><th>Found</th></tr></thead><tbody>';
@@ -3740,7 +3843,7 @@ const MLD = (() => {
   function open(c){
     cfg = c; tok++; res = []; pick = -1; g('mlT').value = c.title || ''; g('mlA').value = c.author || ''; g('mlI').value = c.isbn || c.doi || ''; g('mlK').value = c.kind || 'book';
     g('mlName').textContent = c.name || ''; g('mlRes').innerHTML = ''; g('mlFields').innerHTML = ''; g('mlNotes').innerHTML = ''; g('mlSt').textContent = ''; g('mlApply').disabled = true; g('mlGo').disabled = false;
-    cacheRender(); g('mlDlg').showModal(); go();
+    cacheRender(); setRender(); g('mlDlg').showModal(); go();
   }
   async function apply(){
     const r = res[pick]; if(!r) return; const done = [], before = {}, snap = cfg.snap ? cfg.snap() : null; keysOf(cfg).forEach(([k]) => { before[k] = String(cfg.get(k) || ''); });
@@ -3751,6 +3854,19 @@ const MLD = (() => {
     const c0 = cfg; g('mlDlg').close(); if(cfg.done) cfg.done(note.trim() || 'Nothing was changed.');
     if(c0.msgEl && (done.length || ci >= 0)) attachUndo(c0.msgEl, async () => { if(c0.restore && snap !== null) c0.restore(snap); else Object.keys(before).forEach(k => c0.set(k, before[k])); }, c0.refresh);
   }
+  // ---- look-up settings (sites to use, favourite site per detail) ----
+  const HINT = {anilist: 'manga', jikan: 'manga', kitsu: 'manga', mangaupdates: 'manga', googlebooks: 'books, manga volumes', openlibrary: 'books, manga volumes', archive: 'books', wikidata: 'books, manga', crossref: 'papers', openalex: 'papers', semantic: 'papers', pubmed: 'papers'};
+  function setRender(){
+    const S = ML.settings, nm = ML.NAMES, ks = Object.keys(nm);
+    const h = '<div class="mlSetT">Sites to use</div><div class="mlSetGrid">' + ks.map(k => `<label class="opt"><input type="checkbox" data-src="${k}"${ML.srcOn(k) ? ' checked' : ''}><span>${esc2(nm[k])} <small>${esc2(HINT[k] || '')}</small></span></label>`).join('') + '</div>' +
+      '<div class="mlSetT">When several sites know a detail, prefer</div><div class="mlSetPrio">' + ML.PRIO_F.map(([f, l]) => `<label><span>${esc2(l)}</span><select data-prio="${f}"><option value="">The best match</option>${ks.map(k => `<option value="${k}"${S.prio[f] === k ? ' selected' : ''}>${esc2(nm[k])}</option>`).join('')}</select></label>`).join('') + '</div><small>Used from the next search on. Saved on this device only.</small>';
+    document.querySelectorAll('.mlSetBody').forEach(el => { el.innerHTML = h; });
+  }
+  document.addEventListener('change', e => {
+    const t = e.target; if(!t || !t.dataset) return;
+    if(t.dataset.src){ ML.setSource(t.dataset.src, t.checked); document.querySelectorAll('input[data-src="' + t.dataset.src + '"]').forEach(x => { x.checked = t.checked; }); }
+    else if(t.dataset.prio){ ML.setPrio(t.dataset.prio, t.value); document.querySelectorAll('select[data-prio="' + t.dataset.prio + '"]').forEach(x => { x.value = t.value; }); }
+  });
   // ---- batch: look up every item, review (list or table), then apply ----
   let bt = null;
   const WHY = {same: 'already the same', kept: 'already filled, kept', title: 'titles are not changed'};
@@ -3822,22 +3938,31 @@ const MLD = (() => {
     });
   }
   const c0 = (cols, k) => (cols.find(c => c[0] === k) || [k, k])[1];
-  async function bRun(){
-    const t = bt, st = g('mbSt'); t.stop = false; t.items.forEach(it => { it.res = null; it.on = false; it.pick = -1; it.off = new Set(); it.force = new Set(); it.edit = {}; it._eff = null; }); bRows(); g('mbNotes').innerHTML = ''; g('mbApply').disabled = true;
-    g('mbGo').disabled = true; g('mbStop').disabled = false; let found = 0; const bad = new Set(), failed = [];
-    for(let i = 0; i < t.items.length && !t.stop && bt === t; i++){
-      const it = t.items[i]; st.textContent = `Looking up ${i + 1} of ${t.items.length}: ${short(it.title(), 40)}…`; g('mbPg').style.width = (i / t.items.length * 100) + '%';
+  const FWORD = {limit: 'asked us to slow down', timeout: 'did not answer in time', busy: 'was busy', network: 'could not be reached', paused: 'was paused after not answering earlier', error: 'gave an error'};
+  const isFailNote = n => Object.values(ML.NAMES).some(v => String(n).startsWith(v));
+  async function bRun(only){
+    const t = bt, st = g('mbSt'), redo = Array.isArray(only) ? only : null; t.stop = false; ML.unpause(); if(!redo) ML.pace();
+    const idxs = redo || t.items.map((x, i) => i);
+    idxs.forEach(i => { const it = t.items[i]; it.res = null; it.on = false; it.pick = -1; it.off = new Set(); it.force = new Set(); it.edit = {}; it._eff = null; }); bRows(); g('mbNotes').innerHTML = ''; g('mbApply').disabled = true; g('mbRetry').disabled = true;
+    g('mbGo').disabled = true; g('mbStop').disabled = false; const agg = {}, info = new Set(), failed = [];
+    for(let n = 0; n < idxs.length && !t.stop && bt === t; n++){
+      const i = idxs[n], it = t.items[i]; st.textContent = `Looking up ${n + 1} of ${idxs.length}: ${short(it.title(), 40)}…`; g('mbPg').style.width = (n / idxs.length * 100) + '%';
       const idv = String(it.get('isbn') || '').trim(), dv = String(it.get('doi') || '').trim(), c = idv.replace(/[\s-]/g, '');
-      const q = {title: it.title(), author: it.get('author') || '', isbn: /^(\d{9}[\dXx]|\d{13})$/.test(c) ? c.toUpperCase() : '', doi: /^10\.\d{4,9}\//.test(dv) ? dv : ''};
-      let r; try{ r = await ML.lookup(q, g('mbK').value); }catch(e){ r = {results: [], notes: ['A lookup failed.']}; }
-      r.notes.forEach(n => bad.add(n)); it.res = r.results.slice(0, 6); putVol(it.res, it);
-      if(it.res.length){ it.pick = 0; it.on = ML.score({title: q.title, author: q.author}, it.res[0]) >= 0.6 || !!(q.isbn || q.doi); if(it.on) found++; } else if(r.notes.length) failed.push(i);
+      const q = {title: it.title(), author: it.get('author') || '', isbn: /^(\d{9}[\dXx]|\d{13})$/.test(c) ? c.toUpperCase() : '', doi: /^10\.\d{4,9}\//.test(dv) ? dv : '', vol: it.volKey ? String(it.get(it.volKey) || it.fileVol || '') : ''};
+      let r; try{ r = await ML.lookup(q, g('mbK').value); }catch(e){ r = {results: [], notes: ['A lookup failed.'], fails: [{src: 'googlebooks', kind: 'error'}]}; }
+      (r.fails || []).forEach(f => { const a = (agg[f.src] = agg[f.src] || {}); (a[f.kind] = a[f.kind] || new Set()).add(i); });
+      r.notes.forEach(x => { if(!isFailNote(x)) info.add(x); });
+      it.res = r.results.slice(0, 6); putVol(it.res, it);
+      if(it.res.length){ it.pick = 0; it.on = ML.score({title: q.title, author: q.author}, it.res[0]) >= 0.6 || !!(q.isbn || q.doi); }
+      if((r.fails || []).length) failed.push(i);
       bRows();
     }
-    g('mbPg').style.width = '100%'; g('mbGo').disabled = false; g('mbStop').disabled = true; t.failed = failed;
-    g('mbNotes').innerHTML = [...bad].slice(0, 6).map(n => '<li>' + esc2(n) + '</li>').join('');
-    const got = t.items.filter(x => x.res && x.res.length).length;
-    st.textContent = (t.stop ? 'Stopped. ' : 'Done. ') + got + ' of ' + t.items.length + ' had matches, ' + found + ' look right and are ticked. Check them, then apply.' + (failed.length ? ' ' + failed.length + ' had nothing and some sites did not answer: press Look up all again to retry.' : ''); g('mbApply').disabled = !got; cacheRender();
+    g('mbPg').style.width = '100%'; g('mbGo').disabled = false; g('mbStop').disabled = true; t.failed = failed; g('mbRetry').disabled = !failed.length;
+    const lines = []; Object.keys(agg).forEach(src => { const ks = Object.keys(agg[src]), hit = new Set(); ks.forEach(k => agg[src][k].forEach(x => hit.add(x))); const why = ks.filter(k => k !== 'paused')[0] || 'paused';
+      lines.push(ML.NAMES[src] + ' ' + (FWORD[why] || FWORD.error) + (why !== 'paused' && ks.includes('paused') ? ' and was then paused for a minute' : '') + ' for ' + hit.size + ' of ' + idxs.length + (idxs.length === 1 ? ' file.' : ' files.')); });
+    g('mbNotes').innerHTML = lines.concat([...info].slice(0, 3)).slice(0, 9).map(x => '<li>' + esc2(x) + '</li>').join('');
+    const got = t.items.filter(x => x.res && x.res.length).length, found = t.items.filter(x => x.on).length;
+    st.textContent = (t.stop ? 'Stopped. ' : 'Done. ') + got + ' of ' + t.items.length + ' had matches, ' + found + ' look right and are ticked. Check them, then apply.' + (failed.length ? ' ' + failed.length + (failed.length === 1 ? ' file had a site that did not answer' : ' files had a site that did not answer') + ': press "Retry the ones with problems" to try them again.' : ''); g('mbApply').disabled = !got; cacheRender();
   }
   async function bApply(){
     const t = bt, m = g('mbM').value, ti = g('mbT').checked, cvOn = g('mbC').checked; let files = 0, covs2 = 0, fields = 0; g('mbApply').disabled = true;
@@ -3860,10 +3985,10 @@ const MLD = (() => {
   function batch(items, kind, o){
     o = o || {}; bt = {items: items.map(it => Object.assign(it, {res: null, on: false, pick: -1, off: new Set(), force: new Set(), edit: {}, rev: false, _eff: null})), done: o.done, msgEl: o.msgEl, refresh: o.refresh, stop: false, view: document.documentElement.dataset.ui === 'new' ? 'table' : 'list'};
     g('mbK').value = kind || 'book'; g('mbCL').style.display = items.some(x => x.cover) ? '' : 'none'; g('mbSt').textContent = items.length + (items.length === 1 ? ' file' : ' files') + ' ready.'; g('mbPg').style.width = '0';
-    g('mbNotes').innerHTML = ''; g('mbApply').disabled = true; g('mbGo').disabled = false; g('mbStop').disabled = true; bRows(); cacheRender(); g('mlBat').showModal();
+    g('mbNotes').innerHTML = ''; g('mbApply').disabled = true; g('mbGo').disabled = false; g('mbStop').disabled = true; g('mbRetry').disabled = true; bRows(); cacheRender(); setRender(); g('mlBat').showModal();
     if(o.auto !== false) bRun();
   }
-  g('mbGo').addEventListener('click', bRun); g('mbStop').addEventListener('click', () => { if(bt) bt.stop = true; }); g('mbApply').addEventListener('click', bApply);
+  g('mbGo').addEventListener('click', () => bRun()); g('mbRetry').addEventListener('click', () => { if(bt && bt.failed && bt.failed.length) bRun(bt.failed.slice()); }); g('mbStop').addEventListener('click', () => { if(bt) bt.stop = true; }); g('mbApply').addEventListener('click', bApply);
   g('mbClose').addEventListener('click', () => { if(bt) bt.stop = true; g('mlBat').close(); });
   g('mlBat').addEventListener('close', () => { if(bt) bt.stop = true; });
   g('mbAll').addEventListener('click', () => { if(bt){ bt.items.forEach(x => { if(x.res && x.res.length) x.on = true; }); bRows(); } });
@@ -4834,11 +4959,18 @@ function zipFileName(){
   const v = ($('zipName').value || '').replace(/\.zip$/i, '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').trim().replace(/^\.+|\.+$/g, '');
   return (v || zipDefault()) + '.zip';
 }
+function showDock(){ try{ const d = $('runDock'); if(!d) return; const r = d.getBoundingClientRect(); if(r.bottom > innerHeight - 4 || r.top < 0) d.scrollIntoView({block: 'end'}); }catch(e){} }   // Classic keeps the Convert bar at the end of the page, so bring the progress into view
 async function run(){
   const files = Array.from($('file').files);
   if(!files.length){ log('Choose at least one CBZ or PDF file first.'); return; }
+  try{ readSettings(); }catch(err){   /* nothing to make (no file format or screen shape chosen): say so clearly instead of running and producing nothing */
+    $('prog').hidden = false; $('bar').value = 0; $('barPct').textContent = ''; $('eta').textContent = ''; $('cancel').hidden = true;
+    setLabel('Nothing was converted. ' + err.message); showDock(); log('Nothing was converted. ' + err.message + ' Choose it in the Output tab, then press Convert again.');
+    try{ const box = $('cvRight'); if(box && box._pick) box._pick('output'); }catch(e2){}
+    return;
+  }
   $('links').innerHTML = ''; $('go').disabled = true;
-  const rid = ++runId; $('prog').hidden = false; $('bar').value = 0; $('barPct').textContent = '0%'; setLabel('Starting...');
+  const rid = ++runId; $('prog').hidden = false; $('bar').value = 0; $('barPct').textContent = '0%'; setLabel('Starting...'); $('runDock').classList.add('busy'); showDock();
   window.__done = false; window.__batch = []; window.__outs = [];
   cancelFlag = false; runStart = Date.now(); $('eta').textContent = ''; $('cancel').hidden = false; $('cancel').disabled = false;
   try{
@@ -4865,7 +4997,9 @@ async function run(){
     else if(files.length === 1) log(B[0].error ? 'Error: ' + B[0].error : 'Done. ' + line(B[0]));
     else log(`Finished ${ok.length} of ${files.length} files.\n` + B.map(line).join('\n'));
     window.__stats = ok.length ? ok[ok.length - 1] : null;
-    if($('saveEditsWith').checked){
+    if(ok.length && !cancelFlag && !window.__outs.length) setLabel('Done, but no file was made. Tick at least one file format and screen shape.');
+    if(!ok.length && !cancelFlag){ const fe = B.find(x => x.error); setLabel('Nothing was converted' + (fe ? ': ' + fe.error : '.')); }
+    if($('saveEditsWith').checked && ok.length){   // only offer the edits file next to real converted files
       const eb = edFileBuild(files);
       if(eb) addLink(eb, edFileName(files));
     }
@@ -4903,7 +5037,7 @@ async function run(){
   $('cancel').hidden = true; $('eta').textContent = '';
   setLabel(cancelFlag ? 'Cancelled' : 'Done');
   setTimeout(() => { if(rid === runId) $('prog').hidden = true; }, 6000);
-  window.__done = true; updateGo();
+  window.__done = true; updateGo(); $('runDock').classList.remove('busy'); showDock();
 }
 const META_KEYS = {title:'mTitle', subtitle:'mSub', author:'mAuthor', artist:'mArtist', translator:'mTransl', series:'mSeries', volume:'mVol', count:'mCount', publisher:'mPub', year:'mYear', date:'mDate', lang:'mLang', genre:'mGenre', tags:'mTags', isbn:'mIsbn', doi:'mDoi', rights:'mRights', age:'mAge', desc:'mDesc'};
 const AGE_OPTS = ['', 'Everyone', 'Everyone 10+', 'Teen', 'Mature 17+', 'Adults Only 18+', 'Early Childhood', 'Kids to Adults', 'MA15+', 'R18+', 'X18+'];
@@ -5539,15 +5673,96 @@ $('preset').addEventListener('change', edLockLabels);
 $('edDlg').addEventListener('close', () => { for(const sc of edScans.values()) sc.stop = true; });
 new ResizeObserver(() => { edFit(); }).observe($('edCv').parentElement);
 window.addEventListener('resize', edFit);
+/* ---------- keyboard shortcuts: every key in the panel editor, the cut review and the Books preview can be changed ---------- */
+const KB_GROUPS = {ed: 'Panel editor', cut: 'Zoom choice for a box (cut dialog)', bk: 'Books preview'};
+const KB_ACTIONS = [
+  ['edPrev', 'ed', 'Previous page', ['ArrowLeft', 'PageUp', 'p']], ['edNext', 'ed', 'Next page', ['ArrowRight', 'PageDown', 'n']],
+  ['edBoxPrev', 'ed', 'Previous box', ['ArrowUp']], ['edBoxNext', 'ed', 'Next box', ['ArrowDown']],
+  ['edUndo', 'ed', 'Undo', ['Ctrl+z', 'Ctrl+Shift+z']], ['edDraw', 'ed', 'Draw box', ['d']], ['edCut', 'ed', 'Split by line', ['c']], ['edMerge', 'ed', 'Merge next', ['m']],
+  ['edDel', 'ed', 'Delete box', ['Delete', 'Backspace']], ['edEarlier', 'ed', 'Move box earlier', ['[']], ['edLater', 'ed', 'Move box later', [']']],
+  ['edAuto', 'ed', 'Zoom: auto', ['a']], ['edNoZoom', 'ed', 'Zoom: off', ['o']], ['edHalves', 'ed', 'Zoom: halves', ['h']], ['edThirds', 'ed', 'Zoom: thirds', ['t']],
+  ['edWhole', 'ed', 'Whole page', ['w']], ['edReset', 'ed', 'Re-detect', ['r']], ['edDark', 'ed', 'Black gutters', ['g']], ['edSort', 'ed', 'Sort order', ['s']],
+  ['edFlag', 'ed', 'Flagged only', ['f']], ['edBlur', 'ed', 'Spoiler blur', ['b']],
+  ['cutPrev', 'cut', 'Previous', ['ArrowLeft']], ['cutNext', 'cut', 'Next', ['ArrowRight']], ['cutAuto', 'cut', 'Auto', ['a']], ['cutNone', 'cut', 'No zoom', ['n']], ['cutHalves', 'cut', 'Halves', ['h']], ['cutThirds', 'cut', 'Thirds', ['t']],
+  ['bkPrev', 'bk', 'Previous page', ['ArrowLeft', 'ArrowUp']], ['bkNext', 'bk', 'Next page', ['ArrowRight', 'ArrowDown']]
+].map(([id, grp, label, def]) => ({id, grp, label, def}));
+const KB = {map: {}, cap: null};
+try{ const j = JSON.parse(localStorage.getItem('bcc_keys') || '{}'); for(const a of KB_ACTIONS) if(Array.isArray(j[a.id])) KB.map[a.id] = j[a.id].filter(x => typeof x === 'string'); }catch(e){}
+function kbOf(id){ const a = KB_ACTIONS.find(x => x.id === id); return KB.map[id] || (a ? a.def : []); }
+function kbSig(e){
+  const k = e.key; if(!k || ['Control', 'Shift', 'Alt', 'Meta', 'Dead'].includes(k)) return '';
+  const one = k.length === 1, key = one ? k.toLowerCase() : k;
+  return (e.ctrlKey || e.metaKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.shiftKey && (!one || /[a-z]/.test(key)) ? 'Shift+' : '') + key;
+}
+function kbLabel(sig){
+  if(!sig) return '—';
+  const nice = {ArrowLeft: '\u2190', ArrowRight: '\u2192', ArrowUp: '\u2191', ArrowDown: '\u2193', Delete: 'Del', ' ': 'Space', Backspace: 'Bksp'};
+  return sig.split('+').map((x, i, arr) => i < arr.length - 1 ? x : (nice[x] || (x.length === 1 ? x.toUpperCase() : x))).join(' ');
+}
+function kbAct(e, grp){   // which action of this group the key press is, or ''
+  if($('kbDlg').open) return '';
+  const sig = kbSig(e); if(!sig) return '';
+  const a = KB_ACTIONS.find(x => x.grp === grp && kbOf(x.id).includes(sig)); return a ? a.id : '';
+}
+function kbSave(){ try{ if(Object.keys(KB.map).length) localStorage.setItem('bcc_keys', JSON.stringify(KB.map)); else localStorage.removeItem('bcc_keys'); }catch(e){} }
+const KB_HINTS = [['#edPrev', 'edPrev'], ['#edNext', 'edNext'], ['#edFlagOnly', 'edFlag'], ['#edDel', 'edDel'], ['#edUp', 'edEarlier'], ['#edDown', 'edLater'], ['#edMerge', 'edMerge'], ['#edCut', 'edCut'], ['#edDraw', 'edDraw'], ['#edUndo', 'edUndo'], ['#edWhole', 'edWhole'], ['#edReset', 'edReset'], ['#edSort', 'edSort'], ['#edDark', 'edDark'],
+  ['label:has(#edBlur)', 'edBlur'], ['#edDlg input[name=edz][value=""] + span', 'edAuto'], ['#edDlg input[name=edz][value="n"] + span', 'edNoZoom'], ['#edDlg input[name=edz][value="2"] + span', 'edHalves'], ['#edDlg input[name=edz][value="3"] + span', 'edThirds'],
+  ['#cutDlg [data-c=""]', 'cutAuto'], ['#cutDlg [data-c="n"]', 'cutNone'], ['#cutDlg [data-c="2"]', 'cutHalves'], ['#cutDlg [data-c="3"]', 'cutThirds']];
+function kbHints(){   // keep the little key labels on the buttons in step with the chosen keys
+  for(const [sel, id] of KB_HINTS){ const el = document.querySelector(sel), kd = el && el.querySelector('kbd'); if(!kd) continue; const k = kbOf(id)[0]; kd.textContent = kbLabel(k); kd.style.display = k ? '' : 'none'; }
+}
+function kbRender(){
+  const list = $('kbList'); list.textContent = '';
+  for(const g of Object.keys(KB_GROUPS)){
+    const h = document.createElement('div'); h.className = 'kbGrp'; h.textContent = KB_GROUPS[g]; list.append(h);
+    for(const a of KB_ACTIONS.filter(x => x.grp === g)){
+      const row = document.createElement('div'); row.className = 'kbRow' + (KB.cap === a.id ? ' cap' : ''); row.dataset.act = a.id;
+      const l = document.createElement('span'); l.className = 'kbLbl'; l.textContent = a.label;
+      const ks = document.createElement('span'); ks.className = 'kbKeys';
+      if(KB.cap === a.id) ks.textContent = 'Press a key\u2026'; else { const cur = kbOf(a.id); if(!cur.length) ks.textContent = 'none'; cur.forEach(x => { const kd = document.createElement('kbd'); kd.textContent = kbLabel(x); ks.append(kd); }); }
+      const ch = document.createElement('button'); ch.type = 'button'; ch.className = 'btn2'; ch.textContent = KB.cap === a.id ? 'Cancel' : 'Change'; ch.dataset.kb = 'change';
+      const cl = document.createElement('button'); cl.type = 'button'; cl.className = 'btn2'; cl.textContent = 'Clear'; cl.dataset.kb = 'clear';
+      const rs = document.createElement('button'); rs.type = 'button'; rs.className = 'btn2'; rs.textContent = 'Reset'; rs.dataset.kb = 'reset'; rs.disabled = !KB.map[a.id];
+      const bt = document.createElement('span'); bt.className = 'kbBtns'; bt.append(ch, cl, rs); row.append(l, ks, bt); list.append(row);
+    }
+  }
+}
+function kbMsg(t){ $('kbMsg').textContent = t || ''; }
+$('kbList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-kb]'); if(!b) return; const id = b.closest('.kbRow').dataset.act; kbMsg('');
+  if(b.dataset.kb === 'change'){ KB.cap = KB.cap === id ? null : id; }
+  else if(b.dataset.kb === 'clear'){ KB.map[id] = []; KB.cap = null; kbSave(); kbHints(); }
+  else { delete KB.map[id]; KB.cap = null; kbSave(); kbHints(); }
+  kbRender();
+});
+$('kbResetAll').addEventListener('click', () => { KB.map = {}; KB.cap = null; kbSave(); kbHints(); kbRender(); kbMsg('All shortcuts are back to the defaults.'); });
+function kbOpen(){ KB.cap = null; kbMsg(''); kbRender(); if(!$('kbDlg').open) $('kbDlg').showModal(); }
+['kbOpenHelp', 'kbOpenCfg', 'edKeys'].forEach(i => { const b = $(i); if(b) b.addEventListener('click', kbOpen); });
+$('kbClose').addEventListener('click', () => $('kbDlg').close());
+$('kbDlg').addEventListener('cancel', e => { if(KB.cap){ e.preventDefault(); KB.cap = null; kbRender(); } });
+$('kbDlg').addEventListener('close', () => { KB.cap = null; });
+document.addEventListener('keydown', e => {   // capture the new key while a row is waiting for one
+  if(!KB.cap || !$('kbDlg').open) return;
+  const sig = kbSig(e); if(!sig) return;
+  e.preventDefault(); e.stopPropagation();
+  if(sig === 'Escape'){ KB.cap = null; kbRender(); return; }
+  const act = KB_ACTIONS.find(x => x.id === KB.cap);
+  if(sig === 'Tab' || sig === 'Shift+Tab' || sig === 'Enter'){ kbMsg('Tab and Enter are kept for moving around and pressing buttons. Pick another key.'); return; }
+  if(act.grp === 'ed' && (/^[1-9]$/.test(sig) || /^Shift\+Arrow/.test(sig))){ kbMsg('1-9 pick a box and Shift + arrows nudge it. Those stay as they are. Pick another key.'); return; }
+  const clash = KB_ACTIONS.find(x => x.grp === act.grp && x.id !== act.id && kbOf(x.id).includes(sig));
+  if(clash){ kbMsg(kbLabel(sig) + ' is already used for “' + clash.label + '”. Pick another key, or clear that one first.'); return; }
+  KB.map[act.id] = [sig]; KB.cap = null; kbSave(); kbHints(); kbRender(); kbMsg('Saved: ' + act.label + ' = ' + kbLabel(sig));
+}, true);
+kbHints();
+
 document.addEventListener('keydown', e => {
   if(!$('edDlg').open || ($('helpDlg') && $('helpDlg').open)) return;
   const t = e.target;
   if(t && (t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /^(number|text)$/.test(t.type)))) return;
   if(!ed.pageCv) return;
-  const k = e.key, lk = k.length === 1 ? k.toLowerCase() : k, mod = e.ctrlKey || e.metaKey;
-  if(mod && lk === 'z'){ e.preventDefault(); edUndo(); return; }
-  if(e.altKey) return;
-  if(k.startsWith('Arrow') && e.shiftKey){   // Shift + arrows nudge the selected box (with Ctrl: bigger steps)
+  const k = e.key, mod = e.ctrlKey || e.metaKey, act = kbAct(e, 'ed');
+  if(act === 'edUndo'){ e.preventDefault(); edUndo(); return; }
+  if(!act && k.startsWith('Arrow') && e.shiftKey && !e.altKey){   // Shift + arrows nudge the selected box (with Ctrl: bigger steps)
     e.preventDefault();
     if(ed.sel < 0 || !ed.boxes[ed.sel]) return;
     const st = Math.max(1, Math.round(Math.min(ed.W, ed.H) / 200)) * (mod ? 5 : 1), b = ed.boxes[ed.sel];
@@ -5556,31 +5771,30 @@ document.addEventListener('keydown', e => {
     if(cx || cy) edDo(() => { ed.boxes[ed.sel] = edZKeep([b[0] + cx, b[1] + cy, b[2] + cx, b[3] + cy], b); });
     return;
   }
-  if(mod) return;
   const pick = i => { if(i >= 0 && i < ed.boxes.length){ ed.sel = i; edRender(); } };
-  if(k === 'ArrowLeft' || k === 'PageUp' || lk === 'p'){ e.preventDefault(); edStep(-1); return; }
-  if(k === 'ArrowRight' || k === 'PageDown' || lk === 'n'){ e.preventDefault(); edStep(1); return; }
-  if(k === 'ArrowUp' || k === 'ArrowDown'){
-    e.preventDefault(); const n = ed.boxes.length; if(!n) return;
-    pick(ed.sel < 0 ? (k === 'ArrowDown' ? 0 : n - 1) : (ed.sel + (k === 'ArrowDown' ? 1 : n - 1)) % n); return;
+  if(!act){ if(!mod && !e.altKey && /^[1-9]$/.test(k)) pick(parseInt(k, 10) - 1); return; }
+  if(act === 'edPrev'){ e.preventDefault(); edStep(-1); return; }
+  if(act === 'edNext'){ e.preventDefault(); edStep(1); return; }
+  if(act === 'edBoxPrev' || act === 'edBoxNext'){
+    e.preventDefault(); const n = ed.boxes.length, down = act === 'edBoxNext'; if(!n) return;
+    pick(ed.sel < 0 ? (down ? 0 : n - 1) : (ed.sel + (down ? 1 : n - 1)) % n); return;
   }
-  if(/^[1-9]$/.test(k)){ pick(parseInt(k, 10) - 1); return; }
-  if(lk === 'd'){ edSetDraw(!ed.draw); return; }
-  if(lk === 'b'){ BL.on = !BL.on; blurApply(); return; }
-  if(lk === 'c'){ edSetCut(!ed.cut); return; }
-  if(lk === 'm'){ $('edMerge').click(); return; }
-  if(k === 'Delete' || k === 'Backspace'){ if(ed.sel >= 0){ e.preventDefault(); edDo(() => { ed.boxes.splice(ed.sel, 1); ed.sel = -1; }); } return; }
-  if(lk === 'h'){ edSetZoom('2'); return; }
-  if(lk === 't'){ edSetZoom('3'); return; }
-  if(lk === 'o'){ edSetZoom('n'); return; }
-  if(lk === 'a'){ edSetZoom(''); return; }
-  if(k === '['){ $('edUp').click(); return; }
-  if(k === ']'){ $('edDown').click(); return; }
-  if(lk === 'w'){ $('edWhole').click(); return; }
-  if(lk === 'r'){ $('edReset').click(); return; }
-  if(lk === 'g'){ $('edDark').click(); return; }
-  if(lk === 's'){ $('edSort').click(); return; }
-  if(lk === 'f'){ $('edFlagOnly').click(); return; }
+  if(act === 'edDraw'){ edSetDraw(!ed.draw); return; }
+  if(act === 'edBlur'){ BL.on = !BL.on; blurApply(); return; }
+  if(act === 'edCut'){ edSetCut(!ed.cut); return; }
+  if(act === 'edMerge'){ $('edMerge').click(); return; }
+  if(act === 'edDel'){ if(ed.sel >= 0){ e.preventDefault(); edDo(() => { ed.boxes.splice(ed.sel, 1); ed.sel = -1; }); } return; }
+  if(act === 'edHalves'){ edSetZoom('2'); return; }
+  if(act === 'edThirds'){ edSetZoom('3'); return; }
+  if(act === 'edNoZoom'){ edSetZoom('n'); return; }
+  if(act === 'edAuto'){ edSetZoom(''); return; }
+  if(act === 'edEarlier'){ $('edUp').click(); return; }
+  if(act === 'edLater'){ $('edDown').click(); return; }
+  if(act === 'edWhole'){ $('edWhole').click(); return; }
+  if(act === 'edReset'){ $('edReset').click(); return; }
+  if(act === 'edDark'){ $('edDark').click(); return; }
+  if(act === 'edSort'){ $('edSort').click(); return; }
+  if(act === 'edFlag'){ $('edFlagOnly').click(); return; }
 });
 async function edOpenDlg(flagOnly){
   const files = Array.from($('file').files); if(!files.length) return;
@@ -6197,7 +6411,7 @@ function stripReload(){
     chap:'<svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h16M4 18h10"/><circle cx="19" cy="6" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>',
     pbar:'<svg viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="4" rx="2"/><path d="M3 12h9" stroke-width="4"/></svg>'
   };
-  const L = {files:'Files', reader:'Reader', rec:'Recommended', output:'Output', cut:'Panels', image:'Image', info:'Export', text:'Text', pics:'Pictures', cover:'Cover', papers:'Papers', convert:'Convert', meta:'Metadata', pbar:'Progress bar', chap:'Chapters'};
+  const L = {files:'Files', reader:'Reader', rec:'Recommended', output:'Output', cut:'Panels', image:'Image', info:'Convert', text:'Text', pics:'Pictures', cover:'Cover', papers:'Papers', convert:'Convert', meta:'Metadata', pbar:'Progress bar', chap:'Chapters'};
   let moves = [], shells = [], boxes = [], timer = 0;
   /* ---------- 'i' help next to every setting ---------- */
   const HELP = {
@@ -6303,7 +6517,10 @@ function stripReload(){
     bkCovB: "Brightness of the cover. Dark covers often turn into a black block on e-ink.", bkCovC: "Contrast of the cover.", bkCovM: "Midtones: minus makes the cover darker, plus makes it lighter.",
     bkCovAuto: "Stretches the light and dark range of the cover.", bkCovInv: "Negative: swaps light and dark, for a white-on-black look.",
     bkCovFit: "Fit the whole cover, or fill the screen and crop the edges.", bkCovBg: "The colour around the cover when it does not fill the screen.", bkCovDm: "How the cover's shades are converted for the screen.",
-    bkName: "How output files are named: keep the original file name, or build it from the metadata (title, author, series, volume)."
+    bkRename: "Renames the output files from the metadata (title, volume, author, series). Choose the order below.",
+    bkOrd1: "Pick what goes first, second and so on. Each field is used once, empty fields are skipped, and if nothing is left the original name is kept.",
+    mtRename: "Renames the saved files from the metadata (title, volume, author, series). Choose the order below.",
+    mtOrd1: "Pick what goes first, second and so on. Each field is used once, empty fields are skipped, and if nothing is left the original name is kept."
   };
   const SHORT = {stripOn:'Slice long strips (webtoons)', blackBg:'Dark mode (black gutters)', keepSize:'Keep panel size', nmShape:'Add shape to file names', mRename:'Rename from metadata', saveEditsWith:'Save my edits with the downloads', parOn:'Parallel processing', keepCover:'Keep cover in portrait', splitTall:'Long panels: whole, then halves', denseMode:'Crowded screens', splitOv:'Smart cut overlap', rotAuto:'Rotate large panels', pkGrid:'Arrangement', ratio:'Minimum scale when packing', splitAsp:'Split long panels at', mixAsp:'Mixed: switch to landscape at', panelMinW:'Scale up narrow panels', pdfW:'Webtoon PDF width', pdfMode:'Webtoon PDF content', xDither:'Dither style', xtcThr:'XTC black and white cutoff', splitParts:'Split into parts', eSharp:'Sharpen', eContrast:'E-ink contrast', eAuto:'Auto-levels', sharpAmt:'Sharpen strength', gamma:'Darken midtones', moire:'Reduce moiré', qual:'JPEG quality', cQual:'JPEG quality', cGamma:'Darken midtones', spOv:'Overlap', spN:'Parts per page', spWhole:'Whole page first', gutterMode:'Gap colour', cfgName:'Save as', zipLayout:'ZIP layout', xRot:'Landscape rotation', xThumb:'Cover thumbnail', bkFontFile:'Your own font', bkStroke:'Text darkness', bkImg:'Pictures', bkThr:'XTC cutoff', bkCovPort:'Keep cover upright', bkCovText:'Title page if no cover', bkCovAuto:'Auto levels', bkCovInv:'Negative', bkPdfTrim:'Trim white margins', ppRot:'Turn wide figures sideways', ppMath:'Formulas', ppCap:'Captions'};
   let texts = [];
@@ -6606,8 +6823,7 @@ function stripReload(){
     group(P.image, 'Tone and quality', [$('#bwQ'), $('#colorQ')]);
     group(P.info, 'Downloads', [$('#dlZip'), $('#links')]);
     group(P.info, 'Saved presets', $$('#cfgBox .secBody > *'), '#cfgBox');
-    group(P.info, 'File names', [lab('nmShape'), lab('mRename'), $('#orderRow'), $('#orderNote')]);
-    group(P.pbar, 'Reading progress bar on each page', [$('#pbBox')]);
+        group(P.pbar, 'Reading progress bar on each page', [$('#pbBox')]);
     group(P.chap, 'Chapters', $$('#secChap .secBody > *'), '#secChap'); shell('#stFiles #secChap');
     group(P.meta, 'Details of this file', $$('#metaBox .secBody > *'), '#metaBox');
     group(P.info, 'Delivery', $$('#secDelivery .secBody > *'), '#secDelivery');
@@ -6669,7 +6885,7 @@ function stripReload(){
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-12-10b', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-27c', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -6761,6 +6977,27 @@ function metaFileName(m, base){
   }));
   prev();
 })();
+
+function nameFromMeta(m, keys){
+  const v = m.vol != null && m.vol !== '' ? m.vol : m.volume, vs = v ? String(v).trim() : '';
+  const vol = vs ? (/^\d+(\.\d+)?$/.test(vs) ? 'Vol ' + vs.padStart(2, '0') : vs) : '';
+  const t = {title: m.title, author: m.author, series: m.series, vol};
+  return keys.map(k => t[k]).filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
+}
+function ordKeysOf(pre){ return [1, 2, 3, 4].map(i => document.getElementById(pre + 'Ord' + i).value).filter(Boolean); }
+function ordWire(pre, rn, ext){   // same name choices as Comics, for Books, Papers and Metadata mode
+  const g = id => document.getElementById(id), ids = [1, 2, 3, 4].map(i => pre + 'Ord' + i), nm = {title: 'Title', vol: 'Vol 02', author: 'Author', series: 'Series'};
+  const sync = () => { g(pre + 'OrderRow').hidden = g(pre + 'OrderNote').hidden = !g(rn).checked; };
+  const prev = () => { const k = ordKeysOf(pre); g(pre + 'OrdPrev').textContent = k.length ? 'Example: ' + k.map(x => nm[x]).join(' - ') + ext : 'Nothing picked: the original file name is kept.'; };
+  g(rn).addEventListener('change', sync); sync();
+  ids.forEach(id => g(id).addEventListener('change', () => {
+    const v = g(id).value;
+    if(v) ids.forEach(o => { if(o !== id && g(o).value === v){ g(o).value = ''; g(o).dispatchEvent(new Event('change', {bubbles: true})); } });
+    prev();
+  }));
+  prev();
+}
+ordWire('bk', 'bkRename', '.epub'); ordWire('mt', 'mtRename', '');
 
 
 /* direction test */
@@ -7273,12 +7510,11 @@ document.querySelectorAll('#cutDlg [data-c]').forEach(b => b.addEventListener('c
   pgSummary(); cutDraw();
 }));
 document.addEventListener('keydown', e => {
-  if(!$('cutDlg').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(!$('cutDlg').open) return;
   const tg = e.target && e.target.tagName; if(tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA') return;
-  const k = e.key.toLowerCase();
-  if(e.key === 'ArrowRight' || k === 'p' && false){ $('cutNext').click(); }
-  else if(e.key === 'ArrowLeft'){ $('cutPrev').click(); }
-  else if(k === 'a' || k === 'n' || k === 'h' || k === 't'){ const b = document.querySelector(`#cutDlg [data-c="${{a: '', n: 'n', h: '2', t: '3'}[k]}"]`); if(b) b.click(); }
+  const act = kbAct(e, 'cut'); if(!act) return;
+  if(act === 'cutNext') $('cutNext').click(); else if(act === 'cutPrev') $('cutPrev').click();
+  else { const b = document.querySelector(`#cutDlg [data-c="${{cutAuto: '', cutNone: 'n', cutHalves: '2', cutThirds: '3'}[act]}"]`); if(b) b.click(); }
 });
 
 /* ---------- review cuts grid (Smart halves and thirds) ---------- */
@@ -7728,7 +7964,7 @@ async function epub(file){
   let cover = null; const cm = Array.from(opf.getElementsByTagName('meta')).find(m => m.getAttribute('name') === 'cover'), ci = (cm && items[cm.getAttribute('content')]) || vals.find(i => i.props.includes('cover-image'));
   if(ci && map.get(ci.href)) cover = await imgData(await extract(file, map.get(ci.href)));
   const mets = Array.from(opf.getElementsByTagName('meta')), mv = n => { const m = mets.find(x => x.getAttribute('name') === n); return m ? (m.getAttribute('content') || '').trim() : ''; };
-  return {title: md('title') || file.name.replace(/\.[^.]+$/, ''), author: md('creator'), lang: md('language') || 'en', publisher: md('publisher'), series: mv('calibre:series'), vol: mv('calibre:series_index').replace(/\.0+$/, ''), year: (md('date').match(/\d{4}/) || [''])[0], date: (/^\d{4}-\d\d-\d\d/.exec(md('date')) || [''])[0], genre: Array.from(opf.getElementsByTagName('dc:subject')).map(e => e.textContent.trim()).filter(Boolean).join(', '), rights: md('rights'), isbn: ((Array.from(opf.getElementsByTagName('dc:identifier')).map(e => /(97[89][-\d]{10,14}|\b\d{9}[\dXx]\b)/i.exec(e.textContent)).filter(Boolean)[0]) || [])[1] || '', desc: md('description').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), cover, segs};
+  return {title: md('title') || file.name.replace(/\.[^.]+$/, ''), author: md('creator'), lang: md('language') || 'en', publisher: md('publisher'), series: mv('calibre:series'), vol: mv('calibre:series_index').replace(/\.0+$/, ''), year: (md('date').match(/\d{4}/) || [''])[0], date: (/^\d{4}-\d\d-\d\d/.exec(md('date')) || [''])[0], genre: Array.from(opf.getElementsByTagName('dc:subject')).map(e => e.textContent.trim()).filter(Boolean).join(', '), rights: md('rights'), isbn: ((Array.from(opf.getElementsByTagName('dc:identifier')).map(e => /(97[89][-\d]{10,14}|\b\d{9}[\dXx]\b)/i.exec(e.textContent)).filter(Boolean)[0]) || [])[1] || '', doi: ((Array.from(opf.getElementsByTagName('dc:identifier')).map(e => /(10\.\d{4,9}\/[^\s"<>]+)/i.exec(e.textContent)).filter(Boolean)[0]) || [])[1] || '', desc: md('description').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), cover, segs};
 }
 async function fb2(file){
   const buf = new Uint8Array(await file.arrayBuffer()), enc = (/encoding=["']([^"']+)/.exec(new TextDecoder('latin1').decode(buf.subarray(0, 200))) || [])[1] || 'utf-8';
@@ -8459,9 +8695,9 @@ const own = b => { const o = {}; FIELDS.forEach(k => { o[k] = b[k] || ''; }); re
 const bkSnap = f => { const o = BK.ov.get(f); return o ? Object.assign({}, o) : null; }, bkRestore = (f, st) => { if(st) BK.ov.set(f, st); else BK.ov.delete(f); };
 function meta(f, book){ const o = BK.ov.get(f) || {}, b = own(book), m = {}; FIELDS.forEach(k => { m[k] = o[k] ? o[k] : b[k]; }); return m; }
 function outName(f, m){
-  const base = f.name.replace(/\.[^.]+$/, ''), mode = B('bkName').value, sv = m.series ? m.series + (m.vol ? ' ' + m.vol : '') : '', j = a => a.filter(Boolean).join(' - ');
+  const base = f.name.replace(/\.[^.]+$/, '');
   let n = base;
-  if(mode === 'title') n = m.title; else if(mode === 'author-title') n = j([m.author, m.title]); else if(mode === 'title-author') n = j([m.title, m.author]); else if(mode === 'series') n = j([sv, m.title]);
+  if(B('bkRename').checked){ const x = nameFromMeta(m, ordKeysOf('bk')); if(x) n = x; }
   n = n.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
   return n || base;
 }
@@ -8885,8 +9121,10 @@ B('bkPrevB').addEventListener('click', () => showPage(BK.idx - 1)); B('bkNextB')
 B('bkPrevChap').addEventListener('change', () => { if(!BK.quiet) showPage(+B('bkPrevChap').value); });
 B('bkPick').addEventListener('change', () => { if(!BK.quiet){ const f = BK.files[+B('bkPick').value]; if(f && f !== cur()) selectBook(f); } });
 document.addEventListener('keydown', e => {
-  if(B('pgBooks').hidden || document.querySelector('dialog[open]') || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || '') || e.altKey || e.ctrlKey || e.metaKey) return;
-  if(e.key === 'ArrowRight' || e.key === 'ArrowDown' && e.target === document.body) { e.preventDefault(); showPage(BK.idx + 1); } else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' && e.target === document.body){ e.preventDefault(); showPage(BK.idx - 1); }
+  if(B('pgBooks').hidden || document.querySelector('dialog[open]') || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || '')) return;
+  const act = kbAct(e, 'bk'); if(!act) return;
+  if(/^Arrow(Up|Down)$/.test(e.key) && e.target !== document.body) return;   // up / down only when nothing else has the focus
+  e.preventDefault(); showPage(BK.idx + (act === 'bkNext' ? 1 : -1));
 });
 B('bkGo').addEventListener('click', run); B('bkCancel').addEventListener('click', () => { BK.cancel = true; });
 B('bkFontFile').addEventListener('change', async () => {
@@ -9292,7 +9530,7 @@ M('mtGo').addEventListener('click', async () => {
       if(d.title && it.fmt !== 'cbz' && bt !== d.title && !(it.fmt.startsWith('xtc') && enc8.encode(d.title).length > XLIM.title)) throw new Error('The saved file did not keep the new title.');
       if((it.fmt === 'xtc' || it.fmt === 'xtch') && !it.cover){ if(blob.size !== f.size) throw new Error('The size changed, so the file was not used.'); }
       if((it.fmt === 'xtc' || it.fmt === 'xtch') && it.cover){ const L = await xtcLayout(new File([blob], f.name)); if(it.cvSel.value === 'add' && L.n !== it.info.n + 1 && it.info.n) throw new Error('The page count did not come out right, so the file was not used.'); }
-      const ext = (/\.[^.]+$/.exec(f.name) || [''])[0]; let nm = stemOf(f.name) + (M('mtSuffix').checked ? ' (updated)' : ''), u = nm, k = 2; while(used.has((u + ext).toLowerCase())) u = nm + ' (' + (k++) + ')'; used.add((u + ext).toLowerCase());
+      const ext = (/\.[^.]+$/.exec(f.name) || [''])[0]; let stem0 = stemOf(f.name); if(M('mtRename').checked){ const g0 = x => (it.el[x] || {}).value || '', x0 = nameFromMeta({title: g0('title'), author: g0('author'), series: g0('series'), vol: g0('volume')}, ordKeysOf('mt')); if(x0) stem0 = x0; } let nm = stem0 + (M('mtSuffix').checked ? ' (updated)' : ''), u = nm, k = 2; while(used.has((u + ext).toLowerCase())) u = nm + ' (' + (k++) + ')'; used.add((u + ext).toLowerCase());
       const diff = blob.size - f.size, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = u + ext;
       a.textContent = 'Download ' + u + ext + ' (' + sz(blob.size) + ', ' + (diff === 0 ? 'same size' : (diff > 0 ? '+' : '') + diff.toLocaleString() + ' bytes') + ')'; links.append(a); ok++;
     }catch(e){ console.warn(e); fails.push(f.name + ': ' + (e && e.message || 'could not be saved') + '.'); }
@@ -9383,7 +9621,7 @@ const running = () => { const c = P('cancel'); return !!(c && !c.hidden); };
 function label(t){ P('cvN').textContent = t; }
 // chapter starts of the first file as 0-based page numbers: your own markers if set, otherwise the file's own chapters
 async function cvChaps(){
-  const f = Array.from(P('file').files)[0]; if(!f) return null;
+  const f = pgCur(); if(!f) return null;
   const st = pgSt(f), rows = CH.on(st.chap) ? CH.norm(st.chap).map(r => ({page: r.page, title: r.title})) : await chSource(f);
   if(!rows || !rows.length) return null;
   const n = cv.total, starts = rows.map(r => r.page - 1).filter(x => x >= 0 && x < n), ends = starts.map((x, i) => (i + 1 < starts.length ? starts[i + 1] : n) - 1);
@@ -9402,7 +9640,7 @@ async function draw(){
   P('cvBack').disabled = cv.idx === 0 && cv.range[0] <= 1; P('cvNext').disabled = cv.idx >= cv.screens.length - 1 && cv.range[1] >= cv.total;
 }
 async function build(){
-  const tok = ++cv.tok, msg = P('cvMsg'), f = Array.from(P('file').files)[0];
+  const tok = ++cv.tok, msg = P('cvMsg'), f = pgCur();
   if(P('stPreview').classList.contains('cvOff')){ cv.dirty = true; return; }
   cv.dirty = false;
   if(!f){ cv.screens = []; label('No preview yet'); msg.textContent = 'Add a file in step 1 to see how the screens will look.'; draw(); return; }
@@ -9449,6 +9687,11 @@ P('cvNext').addEventListener('click', () => { if(cv.idx < cv.screens.length - 1)
 P('cvPage').addEventListener('change', () => { cv.start = Math.max(1, parseInt(P('cvPage').value, 10) || 1); cv.idx = 0; build(); });
 P('cvRefresh').addEventListener('click', () => { cv.start = Math.max(1, parseInt(P('cvPage').value, 10) || 1); build(); });
 P('file').addEventListener('change', () => { cv.start = 1; cv.idx = 0; cv.screens = []; P('cvPage').value = 1; schedule(); });
+// the preview follows the file chosen in the Pages section (and the one in the preview's own File box)
+function cvFileSync(){ const n = Array.from(P('file').files).length, r = P('cvFileRow'); if(r) r.hidden = n < 2; const a = P('cvFile'), b = P('pgFile'); if(!a || !b) return; if(a.options.length !== b.options.length || Array.from(b.options).some((o, i) => a.options[i].textContent !== o.textContent)){ a.innerHTML = ''; Array.from(b.options).forEach(o => a.add(new Option(o.textContent, o.value))); } a.value = b.value; }
+P('pgFile').addEventListener('change', () => { cv.start = 1; cv.idx = 0; cv.screens = []; P('cvPage').value = 1; cvFileSync(); schedule(); });
+P('cvFile').addEventListener('change', () => { const b = P('pgFile'); b.value = P('cvFile').value; b.dispatchEvent(new Event('change', {bubbles: true})); });
+new MutationObserver(cvFileSync).observe(P('pgFile'), {childList: true}); P('file').addEventListener('change', () => setTimeout(cvFileSync, 0)); cvFileSync();
 const root = P('pgComics'); ['change', 'input'].forEach(ev => root.addEventListener(ev, e => { if(e.target.id === 'cvPage' || e.target.id === 'file' || e.target.type === 'file') return; if(running()) return; schedule(); }));
 P('edDlg').addEventListener('close', schedule);
 new IntersectionObserver(es => { cv.vis = es.some(e => e.isIntersecting); if(cv.vis && cv.dirty) { clearTimeout(cv.timer); cv.timer = setTimeout(build, 300); } }).observe(P('stPreview'));
