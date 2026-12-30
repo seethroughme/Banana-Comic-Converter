@@ -814,7 +814,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
     <div class="edBtns" style="margin:6px 0"><button type="button" class="btn2 sm" id="mgSort">Sort by volume number</button><button type="button" class="btn2 sm" id="mgAll">Tick all</button><button type="button" class="btn2 sm" id="mgNone">Tick none</button></div>
     <ol id="mgList" class="mgList"></ol>
     <div class="f"><label for="mgName">Name of the merged file</label><input type="text" id="mgName" placeholder="" autocomplete="off"></div>
-    <label class="chk"><input type="checkbox" id="mgVolCh" checked><span>Start a new chapter at each volume</span></label>
+    <div class="f"><label for="mgChap">Chapter names in the merged file</label><select id="mgChap"><option value="num" selected>Chapter 1, 2, 3 … (continuous across volumes)</option><option value="series">Series name 1, 2, 3 … (continuous)</option><option value="keep">Keep each volume’s own chapter names (with the volume)</option></select><small>File names are never used as chapter names. Each volume still starts a new chapter.</small></div>
     <small id="mgInfo"></small>
   </div>
 </div></details>
@@ -828,7 +828,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <section class="step" id="stDevice"><div class="stH" data-help="Device and reading"><span class="num">2</span><span class="stitle">Choose your reader</span><span class="ssum" id="sumDevice"></span></div>
 <div class="stBody">
   <div class="f"><label for="preset">Which reader do you have?</label>
-    <select id="preset" hidden><optgroup label="Micro eReader"><option selected value="480,800" data-col="bw" data-in="4.26">Xteink X4 / X4 Pro (480&times;800)</option><option value="528,792" data-col="bw" data-in="3.68">Xteink X3 (528&times;792)</option><option value="480,800" data-col="bw" data-in="3.97">Boox Picco (480&times;800)</option><option value="480,800" data-col="bw" data-in="3.97">Metalio E Ink 4 (480&times;800)</option><option value="684,1216" data-col="bw" data-in="4.7">Metalio E Ink 4 Plus (684&times;1216)</option><option value="552,768" data-col="bw" data-in="3.98">Eegoread A4 (552&times;768)</option></optgroup><optgroup label="Kindle"><option value="1072,1448" data-col="bw" data-in="6">Kindle 6" basic (1072&times;1448)</option><option value="1236,1648" data-col="bw" data-in="6.8">Kindle Paperwhite 6.8" (1236&times;1648)</option><option value="1264,1680" data-col="bw" data-in="7">Kindle Oasis 7" (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kindle Colorsoft 7" (1264&times;1680, colour)</option><option value="1860,2480" data-col="bw" data-in="10.2">Kindle Scribe 10.2" (1860&times;2480)</option></optgroup><optgroup label="Kobo"><option value="1072,1448" data-col="bw" data-in="6">Kobo Clara BW (1072&times;1448)</option><option value="1072,1448" data-col="color" data-in="6">Kobo Clara Colour (1072&times;1448, colour)</option><option value="1264,1680" data-col="bw" data-in="7">Kobo Libra 2 (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kobo Libra Colour (1264&times;1680, colour)</option><option value="1440,1920" data-col="bw" data-in="8">Kobo Sage 8" (1440&times;1920)</option><option value="1404,1872" data-col="bw" data-in="10.3">Kobo Elipsa 10.3" (1404&times;1872)</option></optgroup><optgroup label="Boox"><option value="1072,1448" data-col="bw" data-in="6">Boox Go 6 (1072&times;1448)</option><option value="824,1648" data-col="bw" data-in="6.13">Boox Palma (824&times;1648)</option><option value="1404,1872" data-col="bw" data-in="10.3">Boox Note Air 10.3" (1404&times;1872)</option><option value="1860,2480" data-col="bw" data-in="10.3">Boox Tab Ultra (1860&times;2480)</option><option value="1264,1680" data-col="color" data-in="7">Boox Go Color 7 (1264&times;1680, colour)</option><option value="1860,2480" data-col="color" data-in="10.3">Boox Tab Ultra C (1860&times;2480, colour)</option></optgroup><optgroup label="PocketBook"><option value="758,1024" data-col="bw" data-in="6">PocketBook Verse / Basic Lux (758&times;1024)</option><option value="1072,1448" data-col="bw" data-in="6">PocketBook Verse Pro / Touch HD 3 (1072&times;1448)</option><option value="1264,1680" data-col="bw" data-in="7">PocketBook Era (1264&times;1680)</option><option value="1404,1872" data-col="bw" data-in="7.8">PocketBook InkPad 4 (1404&times;1872)</option><option value="825,1200" data-col="bw" data-in="9.7">PocketBook InkPad Lite (825&times;1200)</option><option value="1404,1872" data-col="bw" data-in="10.3">PocketBook InkPad X (1404&times;1872)</option><option value="1072,1448" data-col="color" data-in="6">PocketBook Color / Verse Pro Color (1072&times;1448, colour)</option><option value="1264,1680" data-col="color" data-in="7">PocketBook Era Color (1264&times;1680, colour)</option><option value="1404,1872" data-col="color" data-in="7.8">PocketBook InkPad Color 3 (1404&times;1872, colour)</option></optgroup><optgroup label="Phone, tablet and other"><option value="1080,1920" data-col="color" data-in="6">Phone or tablet screen (1080&times;1920, colour)</option><option value="758,1024" data-col="bw" data-in="6">Older 6" e-ink (758&times;1024)</option><option value="">Custom (enter size)</option></optgroup></select>
+    <select id="preset" hidden><optgroup label="Micro eReader"><option selected value="480,800" data-col="bw" data-in="4.26">Xteink X4 / X4 Pro (480&times;800)</option><option value="528,792" data-col="bw" data-in="3.68">Xteink X3 (528&times;792)</option><option value="688,1144" data-col="bw" data-in="4.3" data-g="16">Xteink X4 Ultra (688&times;1144, 16 greys)</option><option value="480,800" data-col="bw" data-in="3.97">Boox Picco (480&times;800)</option><option value="480,800" data-col="bw" data-in="3.97">Metalio E Ink 4 (480&times;800)</option><option value="684,1216" data-col="bw" data-in="4.7">Metalio E Ink 4 Plus (684&times;1216)</option><option value="552,768" data-col="bw" data-in="3.98">Eegoread A4 (552&times;768)</option></optgroup><optgroup label="Kindle"><option value="1072,1448" data-col="bw" data-in="6">Kindle 6" basic (1072&times;1448)</option><option value="1236,1648" data-col="bw" data-in="6.8">Kindle Paperwhite 6.8" (1236&times;1648)</option><option value="1264,1680" data-col="bw" data-in="7">Kindle Oasis 7" (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kindle Colorsoft 7" (1264&times;1680, colour)</option><option value="1860,2480" data-col="bw" data-in="10.2">Kindle Scribe 10.2" (1860&times;2480)</option></optgroup><optgroup label="Kobo"><option value="1072,1448" data-col="bw" data-in="6">Kobo Clara BW (1072&times;1448)</option><option value="1072,1448" data-col="color" data-in="6">Kobo Clara Colour (1072&times;1448, colour)</option><option value="1264,1680" data-col="bw" data-in="7">Kobo Libra 2 (1264&times;1680)</option><option value="1264,1680" data-col="color" data-in="7">Kobo Libra Colour (1264&times;1680, colour)</option><option value="1440,1920" data-col="bw" data-in="8">Kobo Sage 8" (1440&times;1920)</option><option value="1404,1872" data-col="bw" data-in="10.3">Kobo Elipsa 10.3" (1404&times;1872)</option></optgroup><optgroup label="Boox"><option value="1072,1448" data-col="bw" data-in="6">Boox Go 6 (1072&times;1448)</option><option value="824,1648" data-col="bw" data-in="6.13">Boox Palma (824&times;1648)</option><option value="1404,1872" data-col="bw" data-in="10.3">Boox Note Air 10.3" (1404&times;1872)</option><option value="1860,2480" data-col="bw" data-in="10.3">Boox Tab Ultra (1860&times;2480)</option><option value="1264,1680" data-col="color" data-in="7">Boox Go Color 7 (1264&times;1680, colour)</option><option value="1860,2480" data-col="color" data-in="10.3">Boox Tab Ultra C (1860&times;2480, colour)</option></optgroup><optgroup label="PocketBook"><option value="758,1024" data-col="bw" data-in="6">PocketBook Verse / Basic Lux (758&times;1024)</option><option value="1072,1448" data-col="bw" data-in="6">PocketBook Verse Pro / Touch HD 3 (1072&times;1448)</option><option value="1264,1680" data-col="bw" data-in="7">PocketBook Era (1264&times;1680)</option><option value="1404,1872" data-col="bw" data-in="7.8">PocketBook InkPad 4 (1404&times;1872)</option><option value="825,1200" data-col="bw" data-in="9.7">PocketBook InkPad Lite (825&times;1200)</option><option value="1404,1872" data-col="bw" data-in="10.3">PocketBook InkPad X (1404&times;1872)</option><option value="1072,1448" data-col="color" data-in="6">PocketBook Color / Verse Pro Color (1072&times;1448, colour)</option><option value="1264,1680" data-col="color" data-in="7">PocketBook Era Color (1264&times;1680, colour)</option><option value="1404,1872" data-col="color" data-in="7.8">PocketBook InkPad Color 3 (1404&times;1872, colour)</option></optgroup><optgroup label="Phone, tablet and other"><option value="1080,1920" data-col="color" data-in="6">Phone or tablet screen (1080&times;1920, colour)</option><option value="758,1024" data-col="bw" data-in="6">Older 6" e-ink (758&times;1024)</option><option value="">Custom (enter size)</option></optgroup></select>
 <div id="devGrid"></div></div>
 
   <div class="f" id="sizeRow"><span>Screen size (portrait W &times; H)</span><span class="inl"><input type="number" id="cw" value="480" min="200"> &times; <input type="number" id="ch" value="800" min="200"></span> <label>Diagonal <input type="number" id="cin" value="6" min="2" max="14" step="0.1" style="width:4.5em"> in</label></div>
@@ -1099,7 +1099,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <label class="bkDrop" id="bkDrop"><input type="file" id="bkFile" multiple accept=".epub,.fb2,.txt,.text,.html,.htm,.xhtml,.pdf,application/pdf" hidden><b>Drop books here, or click to browse</b><span>EPUB, FB2, TXT, HTML or PDF. A PDF is read as text by default; scanned PDFs and fixed layouts can be kept as page pictures under Text and page layout. Copy-protected (DRM) books cannot be converted. MOBI, AZW3 and DOCX are not supported yet.</span></label>
 <ul id="bkList"></ul></div></section>
 <section class="step" id="bkDevice"><div class="stH" data-help="Books: Reader"><span class="num">2</span><span class="stitle">Choose your Xteink and file type</span><span class="ssum" id="bkSum2"></span></div><div class="stBody">
-<div class="f"><label for="bkDev">Which Xteink?</label><select id="bkDev"><option value="x4">Xteink X4 / X4 Pro (480&times;800)</option><option value="x3">Xteink X3 (528&times;792)</option><option value="custom">Custom size</option></select></div>
+<div class="f"><label for="bkDev">Which Xteink?</label><select id="bkDev"><option value="x4">Xteink X4 / X4 Pro (480&times;800)</option><option value="x3">Xteink X3 (528&times;792)</option><option value="x4u">Xteink X4 Ultra (688&times;1144, 16 greys)</option><option value="custom">Custom size</option></select></div>
 <div id="bkCustom" hidden><div class="f"><label>Custom size (portrait, pixels)</label><span><input type="number" id="bkW" value="480" min="200"> &times; <input type="number" id="bkH" value="800" min="200"></span></div></div>
 <div class="f"><label for="bkOri">Reading position</label><select id="bkOri"><option value="port">Portrait (held upright)</option><option value="land">Landscape (turned sideways)</option></select></div>
 <div class="lab2">File type</div>
@@ -1320,7 +1320,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
 <dialog id="newDlg">
   <h2>&#127820; What's new</h2>
   <small>Recent updates to Banana Converter. You can open this again from the What's new button at the top.</small>
-  <ul class="nl"><li><b>Merge volumes</b> – In Comics, with 2 or more files, Files &gt; Merge volumes joins the ticked files into one output file. Pick the files, put them in reading order with the arrows, name the result. Each file keeps its page edits, hidden pages and chapters, and can start its own chapter.</li><li><b>Russian</b> – Pick Русский in the language list. Shortcut keys follow the language too: in Russian they use Russian words' first letters, and they work on a Russian or an English keyboard. Spanish, Portuguese and French get their own letters as well; any key you set yourself stays as you set it.</li><li><b>Keyboard shortcuts you can change</b> – Open Help, or the Keys button in the panel editor, and set your own key for every editor action, the zoom choices and the Books page keys. Clear or reset any of them.</li><li><b>Preview follows the file you pick</b> – With several files, the live preview shows the one chosen in Pages or in the new File to preview box. In Classic, the progress bar now stays on screen while converting.</li><li><b>Sharper text with Moiré</b> – The Moiré blur and sharpening now work on screentone areas only, so text and line edges stay crisp.</li></ul>
+  <ul class="nl"><li><b>Xteink X4 Ultra</b> – Pick it in the reader list (Comics and Books): 688&times;1144 with 16 greys. Its guide under Recommended Settings suggests EPUB, which keeps all 16 greys, with lighter darkening and sharpening than the 4-grey readers.</li><li><b>Better names</b> – <i>Rename from the metadata</i> can now use Year and Publisher as well, and the name of a merged file uses the series from the details you looked up online.</li><li><b>Merge volumes</b> – In Comics, with 2 or more files, Files &gt; Merge volumes joins the ticked files into one output file. Pick the files, put them in reading order with the arrows, name the result. Each file keeps its page edits, hidden pages and chapters. Chapters are numbered continuously (Chapter 1, 2, 3 …) across all volumes, or use the series name; file names are never used.</li><li><b>Russian</b> – Pick Русский in the language list. Shortcut keys follow the language too: in Russian they use Russian words' first letters, and they work on a Russian or an English keyboard. Spanish, Portuguese and French get their own letters as well; any key you set yourself stays as you set it.</li><li><b>Keyboard shortcuts you can change</b> – Open Help, or the Keys button in the panel editor, and set your own key for every editor action, the zoom choices and the Books page keys. Clear or reset any of them.</li><li><b>Preview follows the file you pick</b> – With several files, the live preview shows the one chosen in Pages or in the new File to preview box. In Classic, the progress bar now stays on screen while converting.</li><li><b>Sharper text with Moiré</b> – The Moiré blur and sharpening now work on screentone areas only, so text and line edges stay crisp.</li></ul>
   <div class="nbar"><button type="button" class="btn2" id="newClose">Got it</button></div>
 </dialog>
 <dialog id="kbDlg" class="kbDlg" aria-labelledby="kbH">
@@ -1379,7 +1379,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
     <h2>Quick start</h2>
     <ol>
       <li><b>Add your books.</b> Drop EPUB, FB2, TXT, HTML or PDF files on the box, or click it to browse. Click a book in the list (or use the Book menu under the preview) to choose which one the preview, cover and metadata apply to.</li>
-      <li><b>Choose your Xteink and file type.</b> Pick the X4, the X3 or a custom screen size, portrait or landscape, then tick <b>XTCH</b> (4 greys, smooth text) and/or <b>XTC</b> (black and white, smaller files).</li>
+      <li><b>Choose your Xteink and file type.</b> Pick the X4, the X3, the X4 Ultra (16 greys) or a custom screen size, portrait or landscape, then tick <b>XTCH</b> (4 greys, smooth text) and/or <b>XTC</b> (black and white, smaller files).</li>
       <li><b>Text and page layout.</b> Set the font, size, spacing, margins, header and footer. For PDFs, choose how the PDF is read (see below). Every change updates the preview.</li>
       <li><b>Cover page.</b> Keep, replace or adjust the cover so it looks good in grey or black and white.</li>
       <li><b>Metadata.</b> Check or edit the title, author and other details, and choose how the output files are named.</li>
@@ -1497,7 +1497,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
     <ul>
       <li><b>XTCH</b> is a 4-level gray container for Xteink devices. Landscape pages are stored sideways in the portrait file, so you turn the device to read them. Options: <i>landscape page rotation</i> (switch it if pages look upside-down), <i>dither style</i> (Floyd-Steinberg smooth, Atkinson crisper, Ordered pattern, or None), and an experimental <i>cover thumbnail</i> that has not been tested on devices. The format follows a community description and is untested on some devices.</li>
       <li><b>EPUB</b> is fixed-layout with a chapter table of contents and full metadata. <b>CBZ</b> is plain image pages plus a ComicInfo.xml with metadata.</li>
-      <li>Output files keep your original file name plus the file type. Tick <i>Add portrait / landscape / mixed to the file names</i> in Step 3 to add the shape; with more than one shape ticked it is added automatically so files do not clash. <i>Rename output files from the metadata</i> (Step 3) builds the name from title, volume, author or series. Choose what goes First, Second, Third and Fourth from the dropdowns; each field can be used once.</li>
+      <li>Output files keep your original file name plus the file type. Tick <i>Add portrait / landscape / mixed to the file names</i> in Step 3 to add the shape; with more than one shape ticked it is added automatically so files do not clash. <i>Rename output files from the metadata</i> (Step 3) builds the name from title, volume, author, series, year or publisher (the fields you typed or looked up online). Choose what goes First, Second, Third and Fourth from the dropdowns; each field can be used once.</li>
     </ul>
     <h2>Zoom and splitting (Smart mode)</h2>
     <p>These are the only two settings that show a screen whole first and then enlarged pieces of it. Each adds extra pages.</p>
@@ -1575,7 +1575,7 @@ html:root #newDlg ul.nl{list-style:disc;padding-left:1.2em;margin:10px 0}html:ro
   <div id="tab-settings" class="tabBody" hidden>
     <h2>All settings, in tab order</h2>
     <p>The sections follow the Desktop mode tabs. In Classic look the same settings sit under the steps and <b>More options</b>.</p>
-    <h3>Files</h3><p>CBZ, CBR, EPUB, ZIP and PDF; drag and drop or browse; batches get their own outputs; unreadable pages are skipped and counted in the summary. <b>Pages</b> lets you reorder pages, hide ads or credits, and pick a cover. <b>Merge volumes</b> (shown with 2 or more files) joins the ticked files into one output file: tick the files, put them in reading order with the arrows, name the result, and choose whether each volume starts a new chapter. Each file keeps its own page edits, hidden pages and chapters, and files you leave unticked are converted on their own. With several files, the live preview has a <i>File to preview</i> box to pick which one it shows. Chapters have their own tab.</p>
+    <h3>Files</h3><p>CBZ, CBR, EPUB, ZIP and PDF; drag and drop or browse; batches get their own outputs; unreadable pages are skipped and counted in the summary. <b>Pages</b> lets you reorder pages, hide ads or credits, and pick a cover. <b>Merge volumes</b> (shown with 2 or more files) joins the ticked files into one output file: tick the files, put them in reading order with the arrows, name the result, and choose the chapter names: Chapter 1, 2, 3 … continuously across the volumes, the series name with numbers, or each volume’s own chapters. Each file keeps its own page edits, hidden pages and chapters, and files you leave unticked are converted on their own. With several files, the live preview has a <i>File to preview</i> box to pick which one it shows. Chapters have their own tab.</p>
     <h3>Reader</h3><p>Reading direction and your reader, chosen from a list grouped by brand (Micro eReader, Kindle, Kobo, Boox, PocketBook, phone and other), or Custom with portrait width &times; height and screen diagonal. <i>Not sure? Test it on your comic</i> checks the direction.</p>
     <h3>Output</h3><p>File formats grouped by where they are used (Xteink readers, any reader, phones), screen shapes, colour or black and white, and the screen orientation, which only shows when a screen-sized format is ticked. <b>Look of the pages</b> has Dark mode (black gutters) and Keep panel size. Also here: format options (XTCH and XTC, one image per panel, webtoon PDF, mixed shape and covers), file names with the option to add the shape, the file size estimate, and splitting into parts. Nothing is ticked on first use; later visits restore your last choices.</p>
     <h3>Panels</h3><p>Conversion mode (Smart panels or Simple page split). Smart mode: the panel editor buttons, gap colour, long-panel split and threshold, dense page zoom, overlap, max panels per screen (up to 6 on larger screens), arrangement, auto-rotate and minimum scale kept. Simple mode: parts per page, overlap and show-whole-page-first. Manhwa mode cuts scrollable webtoon files by screen height and avoids cutting speech bubbles.</p>
@@ -4799,8 +4799,8 @@ async function openMerged(vf){   // one source made of several volumes, read one
     getMeta: async () => { try{ return await subs[0].s.getMeta(); }catch(e){ return {}; } },
     chapterOf: i => { const [j, l] = at(i), c = subs[j].s.chapterOf(l); return {key: j + ':' + c.key, title: c.title}; }};
 }
-function makeMerged(files, name, volCh){
-  const vf = {name: name + '.cbz', size: files.reduce((a, f) => a + f.size, 0), lastModified: 0, _parts: files, _volCh: volCh};
+function makeMerged(files, name, chapMode){
+  const vf = {name: name + '.cbz', size: files.reduce((a, f) => a + f.size, 0), lastModified: 0, _parts: files, _chap: chapMode || 'num'};
   vf._vlabel = (f, j) => { const r = parseName(f.name); return r.vol ? 'Vol. ' + r.vol : f.name.replace(/\.[^.]+$/, '') || 'Volume ' + (j + 1); };
   return vf;
 }
@@ -4914,8 +4914,12 @@ async function convertFile(file, idx, total, S, opts){
         found.set(gi, {key: j + ':' + c.key, title: c.title});
       }
       const kinds = new Set(Array.from(found.values()).map(x => x.key));
-      for(const [gi, c] of found) chapMap.set(gi, {key: c.key, title: !file._volCh ? c.title : kinds.size <= 1 ? vl : vl + ' \u2013 ' + c.title});
+      for(const [gi, c] of found) chapMap.set(gi, {key: c.key, title: kinds.size <= 1 ? vl : vl + ' \u2013 ' + c.title});
     });
+    if(file._chap !== 'keep'){   // continuous numbers across all volumes, never file names
+      const ser = (meta.series || '').trim() || parseName(file._parts[0].name).title || base; let n = 0, last = null;
+      for(const gi of loopOrder){ const c = chapMap.get(gi); if(!c) continue; if(c.key !== last){ n++; last = c.key; } chapMap.set(gi, {key: c.key, title: file._chap === 'series' ? ser + ' ' + n : 'Chapter ' + n}); }
+    }
   } else
   { const cst = pgState.get(edFileKey(file));
     if(cst && CH.on(cst.chap)){
@@ -5030,7 +5034,7 @@ async function run(){
   cancelFlag = false; runStart = Date.now(); $('eta').textContent = ''; $('cancel').hidden = false; $('cancel').disabled = false;
   try{
     const S = readSettings(), MP = mgPlan(), items = [];
-    if(MP) items.push({file: makeMerged(MP.group, MP.name, MP.volCh), metaIdx: files.indexOf(MP.group[0])});
+    if(MP) items.push({file: makeMerged(MP.group, MP.name, MP.chap), metaIdx: files.indexOf(MP.group[0])});
     files.forEach((f, ix) => { if(!MP || !MP.group.includes(f)) items.push({file: f, metaIdx: files.length > 1 ? ix : null}); });
     if(MP) log(`Merging ${MP.group.length} files into one: ${MP.group.map(f => f.name).join(' + ')}`);
     for(let f = 0; f < items.length; f++){
@@ -5112,7 +5116,7 @@ function mgSync(){
 function mgGroup(){ const have = mgSync(); return MG.order.filter(k => MG.sel.has(k)).map(k => have.get(k)); }
 function mgAutoName(g){
   if(!g.length) return 'Merged';
-  const t = parseName(g[0].name).title || g[0].name.replace(/\.[^.]+$/, ''), v = g.map(mgNum);
+  const ix = mgFiles().indexOf(g[0]), se = ix >= 0 ? document.getElementById('bm_series_' + ix) : null, t = (se && se.value.trim()) || parseName(g[0].name).title || g[0].name.replace(/\.[^.]+$/, ''), v = g.map(mgNum);
   if(v.every(x => x != null)){ const a = Math.min(...v), b = Math.max(...v); return a === b ? t : `${t} (Vol. ${a}\u2013${b})`; }
   return t + ' (merged)';
 }
@@ -5120,7 +5124,7 @@ function mgPlan(){
   if(!$('mgOn') || !$('mgOn').checked || mgFiles().length < 2) return null;
   const g = mgGroup(); if(g.length < 2) return null;
   const nm = ($('mgName').value || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').trim().replace(/^\.+|\.+$/g, '') || mgAutoName(g);
-  return {group: g, name: nm, volCh: $('mgVolCh').checked};
+  return {group: g, name: nm, chap: $('mgChap').value};
 }
 function mgRender(){
   const files = mgFiles(), sec = $('secMerge'); if(!sec) return;
@@ -5144,7 +5148,7 @@ function mgRender(){
 }
 $('mgOn').addEventListener('change', mgRender);
 $('mgName').addEventListener('input', mgRender);
-$('mgVolCh').addEventListener('change', mgRender);
+$('mgChap').addEventListener('change', mgRender); $('batchMeta').addEventListener('input', mgRender); $('batchMeta').addEventListener('change', mgRender); $('secMerge').addEventListener('toggle', mgRender);
 $('mgSort').addEventListener('click', () => { const have = mgSync(), sel = MG.order.filter(k => MG.sel.has(k)), un = MG.order.filter(k => !MG.sel.has(k)); MG.order = mgSortNat(sel.map(k => have.get(k))).map(mgKey).concat(mgSortNat(un.map(k => have.get(k))).map(mgKey)); mgRender(); });
 $('mgAll').addEventListener('click', () => { MG.order.forEach(k => MG.sel.add(k)); mgRender(); });
 $('mgNone').addEventListener('click', () => { MG.sel.clear(); mgRender(); });
@@ -6816,6 +6820,10 @@ function stripReload(){
        why:'A small screen with few pixels and 4 greys. It gains the most from careful cutting, sharpening and pre-darkened tones, and it needs small files.',
        grp:'2', ratio:'0.85', sharp:'0.6', contrast:1, auto:1, gamma:'1.5', moire:'0.35', qual:'80', keep:0, strip:1,
        tips:['Xteink: XTC is black and white and small. XTCH keeps 4 greys for smoother shading, in a bigger file.','Wide panels? Tick Mixed under screen orientation as well.','Xteink dither: Floyd-Steinberg suits shaded art, Atkinson is crisper for line art.','Boox Picco, Metalio and Eegoread list EPUB (and TXT) as their comic-capable formats, so they get EPUB here. Try one short sample first to check that picture pages show.','Big volumes: use Split into parts (about 150 screens per file) if the reader runs out of memory.']},
+    U:{n:'Micro eReader, 16 greys', who:'Xteink X4 Ultra (688\u00d71144, 16 greys)',
+       why:'More pixels and 16 shades of grey, so shading and fine lines come out smoother than on a 4-grey screen. It needs less darkening and less sharpening, and EPUB or CBZ keep every grey that XTC (black and white) and XTCH (4 greys) would throw away.',
+       grp:'3', ratio:'0.8', sharp:'0.4', contrast:1, auto:0, gamma:'1.25', moire:'0.35', qual:'85', keep:0, strip:1,
+       tips:['Skip XTC and XTCH for this reader: they cut the picture down to 2 or 4 greys, and the screen can show 16.','Wide panels? Tick Mixed under screen orientation as well.','Faded or yellowed scans: turn on Auto-levels. If shading looks too pale, lower Darken midtones to Off.','Try one short sample first, then raise Max panels per screen to 4 if the text stays readable.']},
     B:{n:'6 in sharp mono', who:'Kindle 6 in and Paperwhite, Kobo Clara BW, Boox Go 6, PocketBook Verse Pro',
        why:'A sharp 300 ppi screen that is still small. Panels stay readable with up to 3 to a screen, and light sharpening is enough.',
        grp:'3', ratio:'0.75', sharp:'0.5', contrast:1, auto:0, gamma:'1.25', moire:'0', qual:'80', keep:0, strip:1,
@@ -6852,14 +6860,14 @@ function stripReload(){
     const name = o && o.value ? (o.dataset.en || o.textContent).replace(/\s*\(.*$/, '').trim() : 'Custom size';
     const inch = typeof devIn === 'function' ? devIn() : 6, w = o && o.value ? parseInt(o.value) : (+rEl('cw').value || 480), col = o && o.value ? o.dataset.col === 'color' : rEl('colorCol').checked;
     let g;
-    if(/^Phone/.test(name)) g = 'H'; else if(lbl === 'Micro eReader' || (!(o && o.value) && inch <= 5)) g = 'A'; else if(/Palma/.test(name)) g = 'G'; else if(col) g = 'F';
+    if(o && o.dataset && o.dataset.g === '16') g = 'U'; else if(/^Phone/.test(name)) g = 'H'; else if(lbl === 'Micro eReader' || (!(o && o.value) && inch <= 5)) g = 'A'; else if(/Palma/.test(name)) g = 'G'; else if(col) g = 'F';
     else if(w < 900) g = 'E'; else if(inch >= 9 || /InkPad 4/.test(name)) g = 'D'; else if(inch >= 6.9) g = 'C'; else g = 'B';
-    return {g, name, brand: /^Xteink/.test(name) || (g === 'A' && !(o && o.value)) ? 'x' : /Kindle/.test(name) ? 'k' : /Picco|Metalio|Eegoread/.test(name) ? 'e' : 'c'};
+    return {g, name, brand: /Xteink X4 Ultra/.test(name) ? 'u' : /^Xteink/.test(name) || (g === 'A' && !(o && o.value)) ? 'x' : /Kindle/.test(name) ? 'k' : /Picco|Metalio|Eegoread/.test(name) ? 'e' : 'c'};
   }
   const lv = {'1':'Off','1.25':'Light','1.5':'Medium','1.65':'Medium-strong','1.8':'Strong','1.15':'Light','1.3':'Medium','0':'Off','0.35':'Light','0.6':'Strong'};
   function recRows(g, dv){
-    const d = RG[g], col = !!d.col, fmt = dv.brand === 'x' ? 'fXtc' : dv.brand === 'k' || dv.brand === 'e' ? 'fEpub' : 'fCbz', fn = {fXtc:'XTC', fEpub:'EPUB', fCbz:'CBZ'}[fmt], R = [];
-    R.push({l:'File type', t:fn + (fmt === 'fXtc' ? ' (XTCH for better greyscale)' : fmt === 'fEpub' ? (dv.brand === 'e' ? (/Picco/.test(dv.name) ? ' (the safe choice; CBZ and PDF are not listed)' : ' (their firmware reads EPUB, not CBZ)') : ' (Kindles read EPUB best)') : ' (EPUB also works)'), set:{fX:false, fXtc:fmt === 'fXtc', fEpub:fmt === 'fEpub', fCbz:fmt === 'fCbz', fPanelImg:false, fPdf:false}});
+    const d = RG[g], col = !!d.col, fmt = dv.brand === 'x' ? 'fXtc' : dv.brand === 'k' || dv.brand === 'e' || dv.brand === 'u' ? 'fEpub' : 'fCbz', fn = {fXtc:'XTC', fEpub:'EPUB', fCbz:'CBZ'}[fmt], R = [];
+    R.push({l:'File type', t:fn + (fmt === 'fXtc' ? ' (XTCH for better greyscale)' : fmt === 'fEpub' ? (dv.brand === 'u' ? ' (keeps all 16 greys; XTC is black and white and XTCH only 4 greys)' : dv.brand === 'e' ? (/Picco/.test(dv.name) ? ' (the safe choice; CBZ and PDF are not listed)' : ' (their firmware reads EPUB, not CBZ)') : ' (Kindles read EPUB best)') : ' (EPUB also works)'), set:{fX:false, fXtc:fmt === 'fXtc', fEpub:fmt === 'fEpub', fCbz:fmt === 'fCbz', fPanelImg:false, fPdf:false}});
     R.push({l:'Colour', t:col ? 'Colour' : 'Black and white', set:{colorBw:!col, colorCol:col}});
     R.push({l:'Screen orientation', t:'Portrait' + (g === 'A' ? ' (Mixed for wide panels)' : ''), set:{oPort:true, oLand:false, oMix:false}});
     R.push({l:'Cutting method', t:'Smart panels', set:{modeSmart:true}});
@@ -7015,7 +7023,7 @@ function stripReload(){
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 
 /* ---------- what's new pop-up: shown once per version, and from the What's new button ---------- */
-const WN_VER = '2026-12-29a', WN_KEY = 'bcc_wn';
+const WN_VER = '2026-12-30a', WN_KEY = 'bcc_wn';
 function wnSeen(set){
   try{ if(set) localStorage.setItem(WN_KEY, WN_VER); else return localStorage.getItem(WN_KEY) === WN_VER; }catch(e){}
   return false;
@@ -7089,16 +7097,19 @@ $('preset').addEventListener('change', () => { grpUpdate(); setTimeout(lastSave,
 document.addEventListener('change', e => { const id = e.target && e.target.id; if(id === 'pkGrid' || e.target.name === 'dir') pkSync(); if(/^color(Bw|Col)$/.test(id || '') || LAST_C.includes(id) || LAST_V.includes(id) || id === 'maxGroup') lastSave(); });
 $('cw').addEventListener('input', lastSave); $('ch').addEventListener('input', lastSave);
 document.querySelectorAll('input[name=dir]').forEach(r => r.addEventListener('change', lastSave));
+(function(){   // more name fields, filled from what you typed or looked up online
+  ['m', 'bk', 'mt'].forEach(pre => [1, 2, 3, 4].forEach(i => { const e = document.getElementById(pre + 'Ord' + i); if(!e || e.querySelector('option[value=year]')) return; [['year', 'Year'], ['publisher', 'Publisher']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; e.append(o); }); }));
+})();
 function ordKeys(){ return ['mOrd1', 'mOrd2', 'mOrd3', 'mOrd4'].map(id => $(id).value).filter(Boolean); }
 function metaFileName(m, base){
   if(!$('mRename').checked) return base;
   const vol = m.volume ? (/^\d+(\.\d+)?$/.test(String(m.volume).trim()) ? 'Vol ' + String(m.volume).trim().padStart(2, '0') : String(m.volume).trim()) : '';
-  const t = {title: m.title, author: m.author, series: m.series, vol};
+  const t = {title: m.title, author: m.author, series: m.series, vol, year: m.year, publisher: m.publisher};
   const n = ordKeys().map(k => t[k]).filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g, '').trim();
   return n || base;
 }
 (function(){   // name order: each field only once, with a live example
-  const ids = ['mOrd1', 'mOrd2', 'mOrd3', 'mOrd4'], nm = {title: 'Title', vol: 'Vol 02', author: 'Author', series: 'Series'};
+  const ids = ['mOrd1', 'mOrd2', 'mOrd3', 'mOrd4'], nm = {title: 'Title', vol: 'Vol 02', author: 'Author', series: 'Series', year: '2012', publisher: 'Publisher'};
   const prev = () => { const k = ordKeys(); $('ordPrev').textContent = k.length ? 'Example: ' + k.map(x => nm[x]).join(' - ') + '.cbz' : 'Nothing picked: the original file name is kept.'; };
   ids.forEach(id => $(id).addEventListener('change', () => {
     const v = $(id).value;
@@ -7111,12 +7122,12 @@ function metaFileName(m, base){
 function nameFromMeta(m, keys){
   const v = m.vol != null && m.vol !== '' ? m.vol : m.volume, vs = v ? String(v).trim() : '';
   const vol = vs ? (/^\d+(\.\d+)?$/.test(vs) ? 'Vol ' + vs.padStart(2, '0') : vs) : '';
-  const t = {title: m.title, author: m.author, series: m.series, vol};
+  const t = {title: m.title, author: m.author, series: m.series, vol, year: m.year, publisher: m.publisher};
   return keys.map(k => t[k]).filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
 }
 function ordKeysOf(pre){ return [1, 2, 3, 4].map(i => document.getElementById(pre + 'Ord' + i).value).filter(Boolean); }
 function ordWire(pre, rn, ext){   // same name choices as Comics, for Books, Papers and Metadata mode
-  const g = id => document.getElementById(id), ids = [1, 2, 3, 4].map(i => pre + 'Ord' + i), nm = {title: 'Title', vol: 'Vol 02', author: 'Author', series: 'Series'};
+  const g = id => document.getElementById(id), ids = [1, 2, 3, 4].map(i => pre + 'Ord' + i), nm = {title: 'Title', vol: 'Vol 02', author: 'Author', series: 'Series', year: '2012', publisher: 'Publisher'};
   const sync = () => { g(pre + 'OrderRow').hidden = g(pre + 'OrderNote').hidden = !g(rn).checked; };
   const prev = () => { const k = ordKeysOf(pre); g(pre + 'OrdPrev').textContent = k.length ? 'Example: ' + k.map(x => nm[x]).join(' - ') + ext : 'Nothing picked: the original file name is kept.'; };
   g(rn).addEventListener('change', sync); sync();
@@ -8029,7 +8040,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', 
 const isPaper = () => document.documentElement.dataset.kind === 'papers';
 const cur = () => (BK.cur && BK.files.includes(BK.cur)) ? BK.cur : (BK.files[0] || null);
 function S(){
-  const dev = B('bkDev').value, dims = dev === 'x3' ? [528, 792] : dev === 'custom' ? [nv('bkW', 480), nv('bkH', 800)] : [480, 800], land = B('bkOri').value === 'land';
+  const dev = B('bkDev').value, dims = dev === 'x3' ? [528, 792] : dev === 'x4u' ? [688, 1144] : dev === 'custom' ? [nv('bkW', 480), nv('bkH', 800)] : [480, 800], land = B('bkOri').value === 'land';
   const W = land ? dims[1] : dims[0], H = land ? dims[0] : dims[1], hd = B('bkHdr').value, ft = B('bkFtr').value;
   const mt = nv('bkMT', 28) + (hd !== 'none' ? 24 : 0), mb = nv('bkMB', 28) + (ft !== 'none' ? 26 : 0), ml = nv('bkML', 22), mr = nv('bkMR', 22);
   const fv = B('bkFont').value;
@@ -9660,7 +9671,7 @@ M('mtGo').addEventListener('click', async () => {
       if(d.title && it.fmt !== 'cbz' && bt !== d.title && !(it.fmt.startsWith('xtc') && enc8.encode(d.title).length > XLIM.title)) throw new Error('The saved file did not keep the new title.');
       if((it.fmt === 'xtc' || it.fmt === 'xtch') && !it.cover){ if(blob.size !== f.size) throw new Error('The size changed, so the file was not used.'); }
       if((it.fmt === 'xtc' || it.fmt === 'xtch') && it.cover){ const L = await xtcLayout(new File([blob], f.name)); if(it.cvSel.value === 'add' && L.n !== it.info.n + 1 && it.info.n) throw new Error('The page count did not come out right, so the file was not used.'); }
-      const ext = (/\.[^.]+$/.exec(f.name) || [''])[0]; let stem0 = stemOf(f.name); if(M('mtRename').checked){ const g0 = x => (it.el[x] || {}).value || '', x0 = nameFromMeta({title: g0('title'), author: g0('author'), series: g0('series'), vol: g0('volume')}, ordKeysOf('mt')); if(x0) stem0 = x0; } let nm = stem0 + (M('mtSuffix').checked ? ' (updated)' : ''), u = nm, k = 2; while(used.has((u + ext).toLowerCase())) u = nm + ' (' + (k++) + ')'; used.add((u + ext).toLowerCase());
+      const ext = (/\.[^.]+$/.exec(f.name) || [''])[0]; let stem0 = stemOf(f.name); if(M('mtRename').checked){ const g0 = x => (it.el[x] || {}).value || '', x0 = nameFromMeta({title: g0('title'), author: g0('author'), series: g0('series'), vol: g0('volume'), year: g0('year'), publisher: g0('publisher')}, ordKeysOf('mt')); if(x0) stem0 = x0; } let nm = stem0 + (M('mtSuffix').checked ? ' (updated)' : ''), u = nm, k = 2; while(used.has((u + ext).toLowerCase())) u = nm + ' (' + (k++) + ')'; used.add((u + ext).toLowerCase());
       const diff = blob.size - f.size, a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = u + ext;
       a.textContent = 'Download ' + u + ext + ' (' + sz(blob.size) + ', ' + (diff === 0 ? 'same size' : (diff > 0 ? '+' : '') + diff.toLocaleString() + ' bytes') + ')'; links.append(a); ok++;
     }catch(e){ console.warn(e); fails.push(f.name + ': ' + (e && e.message || 'could not be saved') + '.'); }
